@@ -3,7 +3,7 @@ import aurelienDavidAvatar from "./speakers/aurelien-david.jpg"
 import camilleLawrenceAvatar from "./speakers/camille-lawrence.jpg"
 import gabrielaColomboAvatar from "./speakers/gabriela-colombo.jpg"
 import ivanJancicAvatar from "../amsterdam/speakers/ivan-jancic.jpg"
-import pascalSennAvatar from "../amsterdam/speakers/pascal-senn.jpg"
+import michaelStaibAvatar from "../amsterdam/speakers/michael-staib.jpg"
 import davidStuttAvatar from "../london/speakers/david-stutt.jpg"
 import zeljkoKozinaAvatar from "../london/speakers/zeljko-kozina.jpg"
 
@@ -44,6 +44,7 @@ export const parisSessions: EventSession[] = [
             service: "linkedin",
             url: "https://www.linkedin.com/in/camillelawrence/",
           },
+          { service: "github", url: "https://github.com/gocamille" },
         ],
       },
     ],
@@ -64,13 +65,14 @@ export const parisSessions: EventSession[] = [
         id: 6102,
         name: "Gabriela Colombo",
         company: "Swapcard",
-        jobtitle: "Software Engineer II",
+        jobtitle: "Software Engineer",
         avatar: gabrielaColomboAvatar,
         socialurls: [
           {
             service: "linkedin",
             url: "https://www.linkedin.com/in/gabrielacolomboalveslongo/",
           },
+          { service: "github", url: "https://github.com/Gabicolombo" },
         ],
       },
     ],
@@ -97,6 +99,7 @@ export const parisSessions: EventSession[] = [
             service: "linkedin",
             url: "https://www.linkedin.com/in/davidstutt/",
           },
+          { service: "github", url: "https://github.com/Aenimus" },
         ],
       },
     ],
@@ -114,15 +117,16 @@ export const parisSessions: EventSession[] = [
     speakers: [
       {
         id: 6105,
-        name: "Pascal Senn",
+        name: "Michael Staib",
         company: "ChilliCream",
-        jobtitle: "COO",
-        avatar: pascalSennAvatar,
+        jobtitle: "CEO",
+        avatar: michaelStaibAvatar,
         socialurls: [
           {
             service: "linkedin",
-            url: "https://www.linkedin.com/in/pascal-senn-90899a15a/",
+            url: "https://www.linkedin.com/in/michael-staib-31519571/",
           },
+          { service: "github", url: "https://github.com/michaelstaib" },
         ],
       },
     ],
@@ -140,7 +144,7 @@ export const parisSessions: EventSession[] = [
     speakers: [
       {
         id: 6101,
-        name: "Aurelien David",
+        name: "Aurélien David",
         company: "Pennylane",
         jobtitle: "Engineering Manager",
         avatar: aurelienDavidAvatar,
@@ -149,6 +153,7 @@ export const parisSessions: EventSession[] = [
             service: "linkedin",
             url: "https://www.linkedin.com/in/aurel-spyl/",
           },
+          { service: "github", url: "https://github.com/spyl94" },
         ],
       },
     ],
@@ -172,6 +177,7 @@ export const parisSessions: EventSession[] = [
         avatar: zeljkoKozinaAvatar,
         socialurls: [
           { service: "linkedin", url: "https://www.linkedin.com/in/zkozina/" },
+          { service: "github", url: "https://github.com/zkozina" },
         ],
       },
     ],
@@ -204,9 +210,14 @@ export const parisSessions: EventSession[] = [
         id: 6108,
         name: "Bart Rijksen",
         company: "HEMA",
-        jobtitle: "",
+        jobtitle: "Data Scientist",
         avatar: bartRijksenAvatar,
-        socialurls: [],
+        socialurls: [
+          {
+            service: "linkedin",
+            url: "https://www.linkedin.com/in/bart-rijksen-877785a/",
+          },
+        ],
       },
     ],
   },
