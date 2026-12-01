@@ -1,0 +1,13 @@
+{
+  "name": "graphql-org-benchmarks",
+  "type": "module",
+  "description": "Tools for comparing two builds of graphql.org. Installed separately so the site itself does not depend on them: pnpm install --ignore-workspace",
+  "private": true,
+  "devDependencies": {
+    "@types/pngjs": "^6.0.5",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.6.0",
+    "pixelmatch": "^7.2.0",
+    "pngjs": "^7.0.0"
+  }
+}

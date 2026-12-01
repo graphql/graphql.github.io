@@ -1,0 +1,16 @@
+/
+/learn/
+/learn/queries/
+/learn/federation/
+/blog/
+/blog/2026-06-15-introducing-graphql-js-v17/
+/faq/
+/faq/general/
+/community/foundation/
+/community/tools-and-libraries/
+/brand/
+/codeofconduct/
+/users/
+/tags/announcements/
+/community/official-channels/
+/community/contribute/essential-links/
