@@ -1,0 +1,23 @@
+# Representative pages, one or more per page type.
+/
+/learn/
+/learn/queries/
+/learn/federation/
+/faq/
+/blog/
+/blog/2026-06-15-introducing-graphql-js-v17/
+/community/tools-and-libraries/
+/community/events/
+/community/team/
+/resources/
+/resources/frontend/
+/ai/
+/conf/2026/
+/conf/2026/schedule/
+/conf/2026/speakers/
+/conf/2025/
+/conf/2024/
+/conf/2023/
+/day/
+/day/2026/paris/
+/brand/

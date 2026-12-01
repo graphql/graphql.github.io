@@ -1,0 +1,2033 @@
+{
+  "label": "next",
+  "origin": "http://localhost:3200",
+  "viewport": "390x844",
+  "measuredAt": "2026-12-01T21:09:15.269Z",
+  "note": "Sizes in bytes. brotli = quality 5, gzip = level 6, computed from the response body.",
+  "results": [
+    {
+      "route": "/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 243417,
+          "gzip": 45725,
+          "brotli": 38968
+        },
+        "script": {
+          "requests": 10,
+          "raw": 1183759,
+          "gzip": 356352,
+          "brotli": 326199
+        },
+        "stylesheet": {
+          "requests": 2,
+          "raw": 305525,
+          "gzip": 51170,
+          "brotli": 43855
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 10,
+          "raw": 3385002,
+          "gzip": 3385002,
+          "brotli": 3385002
+        },
+        "other": {
+          "requests": 2,
+          "raw": 14218,
+          "gzip": 1893,
+          "brotli": 1703
+        },
+        "total": {
+          "requests": 28,
+          "raw": 5283573,
+          "gzip": 3991794,
+          "brotli": 3947379
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 243417,
+          "gzip": 45725,
+          "brotli": 38968
+        },
+        "script": {
+          "requests": 27,
+          "raw": 2075690,
+          "gzip": 623193,
+          "brotli": 578439
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 312813,
+          "gzip": 53600,
+          "brotli": 46093
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 11,
+          "raw": 3415034,
+          "gzip": 3415034,
+          "brotli": 3415034
+        },
+        "other": {
+          "requests": 18,
+          "raw": 1662538,
+          "gzip": 106273,
+          "brotli": 79514
+        },
+        "total": {
+          "requests": 63,
+          "raw": 7861144,
+          "gzip": 4395477,
+          "brotli": 4309700
+        }
+      },
+      "domNodes": 2141
+    },
+    {
+      "route": "/learn/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 126483,
+          "gzip": 19653,
+          "brotli": 15424
+        },
+        "script": {
+          "requests": 16,
+          "raw": 1304794,
+          "gzip": 382560,
+          "brotli": 350776
+        },
+        "stylesheet": {
+          "requests": 1,
+          "raw": 291307,
+          "gzip": 49297,
+          "brotli": 42153
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 14,
+          "raw": 707546,
+          "gzip": 696731,
+          "brotli": 696396
+        },
+        "other": {
+          "requests": 8,
+          "raw": 14218,
+          "gzip": 2013,
+          "brotli": 1709
+        },
+        "total": {
+          "requests": 43,
+          "raw": 2596000,
+          "gzip": 1301906,
+          "brotli": 1258110
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 126483,
+          "gzip": 19653,
+          "brotli": 15424
+        },
+        "script": {
+          "requests": 23,
+          "raw": 1542835,
+          "gzip": 422619,
+          "brotli": 387851
+        },
+        "stylesheet": {
+          "requests": 1,
+          "raw": 291307,
+          "gzip": 49297,
+          "brotli": 42153
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 14,
+          "raw": 707546,
+          "gzip": 696731,
+          "brotli": 696396
+        },
+        "other": {
+          "requests": 16,
+          "raw": 16605,
+          "gzip": 2943,
+          "brotli": 2436
+        },
+        "total": {
+          "requests": 58,
+          "raw": 2836428,
+          "gzip": 1342895,
+          "brotli": 1295912
+        }
+      },
+      "domNodes": 1085
+    },
+    {
+      "route": "/learn/queries/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 100644,
+          "gzip": 20737,
+          "brotli": 17412
+        },
+        "script": {
+          "requests": 18,
+          "raw": 1990700,
+          "gzip": 596704,
+          "brotli": 554093
+        },
+        "stylesheet": {
+          "requests": 2,
+          "raw": 298595,
+          "gzip": 51727,
+          "brotli": 44391
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 3,
+          "raw": 620152,
+          "gzip": 619474,
+          "brotli": 619447
+        },
+        "other": {
+          "requests": 6,
+          "raw": 14218,
+          "gzip": 1973,
+          "brotli": 1707
+        },
+        "total": {
+          "requests": 33,
+          "raw": 3175961,
+          "gzip": 1442267,
+          "brotli": 1388702
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 100644,
+          "gzip": 20737,
+          "brotli": 17412
+        },
+        "script": {
+          "requests": 27,
+          "raw": 2224267,
+          "gzip": 651730,
+          "brotli": 605859
+        },
+        "stylesheet": {
+          "requests": 2,
+          "raw": 298595,
+          "gzip": 51727,
+          "brotli": 44391
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 3,
+          "raw": 620152,
+          "gzip": 619474,
+          "brotli": 619447
+        },
+        "other": {
+          "requests": 16,
+          "raw": 16605,
+          "gzip": 2943,
+          "brotli": 2436
+        },
+        "total": {
+          "requests": 52,
+          "raw": 3411915,
+          "gzip": 1498263,
+          "brotli": 1441197
+        }
+      },
+      "domNodes": 2656
+    },
+    {
+      "route": "/learn/federation/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 106832,
+          "gzip": 21132,
+          "brotli": 17404
+        },
+        "script": {
+          "requests": 16,
+          "raw": 1319033,
+          "gzip": 381731,
+          "brotli": 349549
+        },
+        "stylesheet": {
+          "requests": 1,
+          "raw": 291307,
+          "gzip": 49297,
+          "brotli": 42153
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 3,
+          "raw": 620264,
+          "gzip": 619471,
+          "brotli": 619440
+        },
+        "other": {
+          "requests": 7,
+          "raw": 14218,
+          "gzip": 1993,
+          "brotli": 1708
+        },
+        "total": {
+          "requests": 31,
+          "raw": 2503306,
+          "gzip": 1225276,
+          "brotli": 1181906
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 106832,
+          "gzip": 21132,
+          "brotli": 17404
+        },
+        "script": {
+          "requests": 29,
+          "raw": 1648780,
+          "gzip": 466386,
+          "brotli": 429782
+        },
+        "stylesheet": {
+          "requests": 1,
+          "raw": 291307,
+          "gzip": 49297,
+          "brotli": 42153
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 3,
+          "raw": 620264,
+          "gzip": 619471,
+          "brotli": 619440
+        },
+        "other": {
+          "requests": 24,
+          "raw": 4954404,
+          "gzip": 312973,
+          "brotli": 233672
+        },
+        "total": {
+          "requests": 61,
+          "raw": 7773239,
+          "gzip": 1620911,
+          "brotli": 1494103
+        }
+      },
+      "domNodes": 1239
+    },
+    {
+      "route": "/faq/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 118716,
+          "gzip": 23105,
+          "brotli": 19258
+        },
+        "script": {
+          "requests": 10,
+          "raw": 1205914,
+          "gzip": 360787,
+          "brotli": 330384
+        },
+        "stylesheet": {
+          "requests": 1,
+          "raw": 291307,
+          "gzip": 49297,
+          "brotli": 42153
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 1,
+          "raw": 615738,
+          "gzip": 615738,
+          "brotli": 615738
+        },
+        "other": {
+          "requests": 2,
+          "raw": 14218,
+          "gzip": 1893,
+          "brotli": 1703
+        },
+        "total": {
+          "requests": 18,
+          "raw": 2397545,
+          "gzip": 1202472,
+          "brotli": 1160888
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 118716,
+          "gzip": 23105,
+          "brotli": 19258
+        },
+        "script": {
+          "requests": 16,
+          "raw": 1272008,
+          "gzip": 382684,
+          "brotli": 351016
+        },
+        "stylesheet": {
+          "requests": 1,
+          "raw": 291307,
+          "gzip": 49297,
+          "brotli": 42153
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 1,
+          "raw": 615738,
+          "gzip": 615738,
+          "brotli": 615738
+        },
+        "other": {
+          "requests": 9,
+          "raw": 16605,
+          "gzip": 2803,
+          "brotli": 2429
+        },
+        "total": {
+          "requests": 31,
+          "raw": 2466026,
+          "gzip": 1225279,
+          "brotli": 1182246
+        }
+      },
+      "domNodes": 1037
+    },
+    {
+      "route": "/blog/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 271393,
+          "gzip": 20972,
+          "brotli": 15943
+        },
+        "script": {
+          "requests": 15,
+          "raw": 1218968,
+          "gzip": 365880,
+          "brotli": 334994
+        },
+        "stylesheet": {
+          "requests": 1,
+          "raw": 291307,
+          "gzip": 49297,
+          "brotli": 42153
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 2,
+          "raw": 1008194,
+          "gzip": 1008194,
+          "brotli": 1008194
+        },
+        "other": {
+          "requests": 10,
+          "raw": 22332,
+          "gzip": 3970,
+          "brotli": 3531
+        },
+        "total": {
+          "requests": 32,
+          "raw": 2963846,
+          "gzip": 1599965,
+          "brotli": 1556467
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 271393,
+          "gzip": 20972,
+          "brotli": 15943
+        },
+        "script": {
+          "requests": 118,
+          "raw": 2534037,
+          "gzip": 731403,
+          "brotli": 674380
+        },
+        "stylesheet": {
+          "requests": 1,
+          "raw": 291307,
+          "gzip": 49297,
+          "brotli": 42153
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 2,
+          "raw": 1008194,
+          "gzip": 1008194,
+          "brotli": 1008194
+        },
+        "other": {
+          "requests": 125,
+          "raw": 51781,
+          "gzip": 12473,
+          "brotli": 9525
+        },
+        "total": {
+          "requests": 250,
+          "raw": 4308364,
+          "gzip": 1973991,
+          "brotli": 1901847
+        }
+      },
+      "domNodes": 2804
+    },
+    {
+      "route": "/blog/2026-06-15-introducing-graphql-js-v17/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 73198,
+          "gzip": 17831,
+          "brotli": 14796
+        },
+        "script": {
+          "requests": 11,
+          "raw": 1183427,
+          "gzip": 354906,
+          "brotli": 324820
+        },
+        "stylesheet": {
+          "requests": 1,
+          "raw": 291307,
+          "gzip": 49297,
+          "brotli": 42153
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 1,
+          "raw": 615738,
+          "gzip": 615738,
+          "brotli": 615738
+        },
+        "other": {
+          "requests": 4,
+          "raw": 17413,
+          "gzip": 2861,
+          "brotli": 2588
+        },
+        "total": {
+          "requests": 21,
+          "raw": 2332735,
+          "gzip": 1192285,
+          "brotli": 1151747
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 73198,
+          "gzip": 17831,
+          "brotli": 14796
+        },
+        "script": {
+          "requests": 20,
+          "raw": 1354336,
+          "gzip": 409446,
+          "brotli": 376344
+        },
+        "stylesheet": {
+          "requests": 1,
+          "raw": 291307,
+          "gzip": 49297,
+          "brotli": 42153
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 1,
+          "raw": 615738,
+          "gzip": 615738,
+          "brotli": 615738
+        },
+        "other": {
+          "requests": 14,
+          "raw": 19800,
+          "gzip": 3831,
+          "brotli": 3317
+        },
+        "total": {
+          "requests": 40,
+          "raw": 2506031,
+          "gzip": 1247795,
+          "brotli": 1204000
+        }
+      },
+      "domNodes": 832
+    },
+    {
+      "route": "/community/tools-and-libraries/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 3625890,
+          "gzip": 233534,
+          "brotli": 133013
+        },
+        "script": {
+          "requests": 13,
+          "raw": 1234362,
+          "gzip": 375581,
+          "brotli": 344887
+        },
+        "stylesheet": {
+          "requests": 1,
+          "raw": 291307,
+          "gzip": 49297,
+          "brotli": 42153
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 1,
+          "raw": 615738,
+          "gzip": 615738,
+          "brotli": 615738
+        },
+        "other": {
+          "requests": 4,
+          "raw": 1660151,
+          "gzip": 105223,
+          "brotli": 78781
+        },
+        "total": {
+          "requests": 23,
+          "raw": 7579100,
+          "gzip": 1531025,
+          "brotli": 1366224
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 3625890,
+          "gzip": 233534,
+          "brotli": 133013
+        },
+        "script": {
+          "requests": 20,
+          "raw": 1356771,
+          "gzip": 411444,
+          "brotli": 378723
+        },
+        "stylesheet": {
+          "requests": 1,
+          "raw": 291307,
+          "gzip": 49297,
+          "brotli": 42153
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 1,
+          "raw": 615738,
+          "gzip": 615738,
+          "brotli": 615738
+        },
+        "other": {
+          "requests": 42,
+          "raw": 51040528,
+          "gzip": 3205453,
+          "brotli": 2391818
+        },
+        "total": {
+          "requests": 68,
+          "raw": 57081886,
+          "gzip": 4667118,
+          "brotli": 3713097
+        }
+      },
+      "domNodes": 17646
+    },
+    {
+      "route": "/community/events/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 1043798,
+          "gzip": 81727,
+          "brotli": 50073
+        },
+        "script": {
+          "requests": 23,
+          "raw": 1270147,
+          "gzip": 394937,
+          "brotli": 375364
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 3,
+          "raw": 676223,
+          "gzip": 676223,
+          "brotli": 676223
+        },
+        "other": {
+          "requests": 5,
+          "raw": 528721,
+          "gzip": 135773,
+          "brotli": 122490
+        },
+        "total": {
+          "requests": 38,
+          "raw": 3961322,
+          "gzip": 1489595,
+          "brotli": 1417906
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 1043798,
+          "gzip": 81727,
+          "brotli": 50073
+        },
+        "script": {
+          "requests": 26,
+          "raw": 1327352,
+          "gzip": 414494,
+          "brotli": 393878
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 8,
+          "raw": 840447,
+          "gzip": 840447,
+          "brotli": 840447
+        },
+        "other": {
+          "requests": 20,
+          "raw": 9025255,
+          "gzip": 824224,
+          "brotli": 573386
+        },
+        "total": {
+          "requests": 61,
+          "raw": 12679285,
+          "gzip": 2361827,
+          "brotli": 2051540
+        }
+      },
+      "domNodes": 1097
+    },
+    {
+      "route": "/community/team/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 194279,
+          "gzip": 27235,
+          "brotli": 18821
+        },
+        "script": {
+          "requests": 23,
+          "raw": 1270147,
+          "gzip": 394937,
+          "brotli": 375364
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 2,
+          "raw": 674068,
+          "gzip": 674068,
+          "brotli": 674068
+        },
+        "other": {
+          "requests": 4,
+          "raw": 1146127,
+          "gzip": 127533,
+          "brotli": 99253
+        },
+        "total": {
+          "requests": 36,
+          "raw": 3727054,
+          "gzip": 1424708,
+          "brotli": 1361262
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 194279,
+          "gzip": 27235,
+          "brotli": 18821
+        },
+        "script": {
+          "requests": 26,
+          "raw": 1327352,
+          "gzip": 414494,
+          "brotli": 393878
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 2,
+          "raw": 674068,
+          "gzip": 674068,
+          "brotli": 674068
+        },
+        "other": {
+          "requests": 18,
+          "raw": 9562524,
+          "gzip": 797546,
+          "brotli": 534846
+        },
+        "total": {
+          "requests": 53,
+          "raw": 12200656,
+          "gzip": 2114278,
+          "brotli": 1815369
+        }
+      },
+      "domNodes": 788
+    },
+    {
+      "route": "/resources/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 188551,
+          "gzip": 34247,
+          "brotli": 22274
+        },
+        "script": {
+          "requests": 25,
+          "raw": 1304193,
+          "gzip": 407562,
+          "brotli": 387479
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 2,
+          "raw": 690484,
+          "gzip": 690484,
+          "brotli": 690484
+        },
+        "other": {
+          "requests": 8,
+          "raw": 1671283,
+          "gzip": 188764,
+          "brotli": 156391
+        },
+        "total": {
+          "requests": 42,
+          "raw": 4296944,
+          "gzip": 1521992,
+          "brotli": 1450384
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 188551,
+          "gzip": 34247,
+          "brotli": 22274
+        },
+        "script": {
+          "requests": 32,
+          "raw": 1531347,
+          "gzip": 479842,
+          "brotli": 456373
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 2,
+          "raw": 690484,
+          "gzip": 690484,
+          "brotli": 690484
+        },
+        "other": {
+          "requests": 36,
+          "raw": 11176974,
+          "gzip": 1060520,
+          "brotli": 771558
+        },
+        "total": {
+          "requests": 77,
+          "raw": 14029789,
+          "gzip": 2466028,
+          "brotli": 2134445
+        }
+      },
+      "domNodes": 697
+    },
+    {
+      "route": "/resources/frontend/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 238928,
+          "gzip": 32579,
+          "brotli": 22840
+        },
+        "script": {
+          "requests": 26,
+          "raw": 1455813,
+          "gzip": 452779,
+          "brotli": 430686
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 3,
+          "raw": 705140,
+          "gzip": 705140,
+          "brotli": 705140
+        },
+        "other": {
+          "requests": 7,
+          "raw": 1334887,
+          "gzip": 166118,
+          "brotli": 136330
+        },
+        "total": {
+          "requests": 43,
+          "raw": 4177201,
+          "gzip": 1557551,
+          "brotli": 1488752
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 238928,
+          "gzip": 32579,
+          "brotli": 22840
+        },
+        "script": {
+          "requests": 29,
+          "raw": 1513018,
+          "gzip": 472336,
+          "brotli": 449200
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 3,
+          "raw": 705140,
+          "gzip": 705140,
+          "brotli": 705140
+        },
+        "other": {
+          "requests": 28,
+          "raw": 13797623,
+          "gzip": 1161228,
+          "brotli": 780741
+        },
+        "total": {
+          "requests": 67,
+          "raw": 16697142,
+          "gzip": 2572218,
+          "brotli": 2151677
+        }
+      },
+      "domNodes": 980
+    },
+    {
+      "route": "/ai/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 266032,
+          "gzip": 41549,
+          "brotli": 26826
+        },
+        "script": {
+          "requests": 26,
+          "raw": 1386762,
+          "gzip": 419092,
+          "brotli": 398083
+        },
+        "stylesheet": {
+          "requests": 4,
+          "raw": 296857,
+          "gzip": 50129,
+          "brotli": 42880
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 2,
+          "raw": 1008194,
+          "gzip": 1008194,
+          "brotli": 1008194
+        },
+        "other": {
+          "requests": 7,
+          "raw": 1433697,
+          "gzip": 169262,
+          "brotli": 138010
+        },
+        "total": {
+          "requests": 43,
+          "raw": 4543194,
+          "gzip": 1839878,
+          "brotli": 1765645
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 266032,
+          "gzip": 41549,
+          "brotli": 26826
+        },
+        "script": {
+          "requests": 33,
+          "raw": 2143628,
+          "gzip": 652505,
+          "brotli": 617784
+        },
+        "stylesheet": {
+          "requests": 5,
+          "raw": 304145,
+          "gzip": 52559,
+          "brotli": 45118
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 2,
+          "raw": 1008194,
+          "gzip": 1008194,
+          "brotli": 1008194
+        },
+        "other": {
+          "requests": 22,
+          "raw": 9896125,
+          "gzip": 850195,
+          "brotli": 583837
+        },
+        "total": {
+          "requests": 66,
+          "raw": 13769776,
+          "gzip": 2756654,
+          "brotli": 2433411
+        }
+      },
+      "domNodes": 1964
+    },
+    {
+      "route": "/conf/2026/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 359622,
+          "gzip": 71956,
+          "brotli": 40643
+        },
+        "script": {
+          "requests": 31,
+          "raw": 1480398,
+          "gzip": 469650,
+          "brotli": 446331
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 11,
+          "raw": 4919786,
+          "gzip": 4722871,
+          "brotli": 4726334
+        },
+        "other": {
+          "requests": 5,
+          "raw": 812689,
+          "gzip": 154510,
+          "brotli": 139012
+        },
+        "total": {
+          "requests": 54,
+          "raw": 8014928,
+          "gzip": 5619922,
+          "brotli": 5546076
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 359622,
+          "gzip": 71956,
+          "brotli": 40643
+        },
+        "script": {
+          "requests": 34,
+          "raw": 1538262,
+          "gzip": 489235,
+          "brotli": 464865
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 12,
+          "raw": 4938510,
+          "gzip": 4741595,
+          "brotli": 4745058
+        },
+        "other": {
+          "requests": 8,
+          "raw": 1053559,
+          "gzip": 206951,
+          "brotli": 187025
+        },
+        "total": {
+          "requests": 61,
+          "raw": 8332386,
+          "gzip": 5710672,
+          "brotli": 5631347
+        }
+      },
+      "domNodes": 875
+    },
+    {
+      "route": "/conf/2026/schedule/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 583645,
+          "gzip": 84671,
+          "brotli": 61249
+        },
+        "script": {
+          "requests": 32,
+          "raw": 1496910,
+          "gzip": 475352,
+          "brotli": 451750
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 4,
+          "raw": 2739956,
+          "gzip": 2739956,
+          "brotli": 2739956
+        },
+        "other": {
+          "requests": 6,
+          "raw": 749423,
+          "gzip": 138177,
+          "brotli": 125508
+        },
+        "total": {
+          "requests": 49,
+          "raw": 6012367,
+          "gzip": 3639091,
+          "brotli": 3572219
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 583645,
+          "gzip": 84671,
+          "brotli": 61249
+        },
+        "script": {
+          "requests": 36,
+          "raw": 1578556,
+          "gzip": 503466,
+          "brotli": 478467
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 4,
+          "raw": 2739956,
+          "gzip": 2739956,
+          "brotli": 2739956
+        },
+        "other": {
+          "requests": 168,
+          "raw": 7762151,
+          "gzip": 1827710,
+          "brotli": 1732356
+        },
+        "total": {
+          "requests": 215,
+          "raw": 13106741,
+          "gzip": 5356738,
+          "brotli": 5205784
+        }
+      },
+      "domNodes": 2687
+    },
+    {
+      "route": "/conf/2026/speakers/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 601014,
+          "gzip": 73343,
+          "brotli": 41618
+        },
+        "script": {
+          "requests": 32,
+          "raw": 1504180,
+          "gzip": 478179,
+          "brotli": 454514
+        },
+        "stylesheet": {
+          "requests": 4,
+          "raw": 292402,
+          "gzip": 49608,
+          "brotli": 42395
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 11,
+          "raw": 2798354,
+          "gzip": 2798354,
+          "brotli": 2798354
+        },
+        "other": {
+          "requests": 7,
+          "raw": 729490,
+          "gzip": 166378,
+          "brotli": 151792
+        },
+        "total": {
+          "requests": 58,
+          "raw": 6077092,
+          "gzip": 3717514,
+          "brotli": 3640325
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 601014,
+          "gzip": 73343,
+          "brotli": 41618
+        },
+        "script": {
+          "requests": 35,
+          "raw": 1562044,
+          "gzip": 497764,
+          "brotli": 473048
+        },
+        "stylesheet": {
+          "requests": 4,
+          "raw": 292402,
+          "gzip": 49608,
+          "brotli": 42395
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 80,
+          "raw": 3301658,
+          "gzip": 3301658,
+          "brotli": 3301658
+        },
+        "other": {
+          "requests": 85,
+          "raw": 4130683,
+          "gzip": 897010,
+          "brotli": 839786
+        },
+        "total": {
+          "requests": 208,
+          "raw": 10039453,
+          "gzip": 4971035,
+          "brotli": 4850157
+        }
+      },
+      "domNodes": 1675
+    },
+    {
+      "route": "/conf/2025/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 378550,
+          "gzip": 67005,
+          "brotli": 38709
+        },
+        "script": {
+          "requests": 29,
+          "raw": 1468013,
+          "gzip": 464589,
+          "brotli": 441413
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 17,
+          "raw": 15411054,
+          "gzip": 15214139,
+          "brotli": 15217602
+        },
+        "other": {
+          "requests": 4,
+          "raw": 821326,
+          "gzip": 144807,
+          "brotli": 128734
+        },
+        "total": {
+          "requests": 57,
+          "raw": 18521376,
+          "gzip": 16091475,
+          "brotli": 16020214
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 378550,
+          "gzip": 67005,
+          "brotli": 38709
+        },
+        "script": {
+          "requests": 35,
+          "raw": 1514222,
+          "gzip": 480592,
+          "brotli": 456588
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290781,
+          "gzip": 49283,
+          "brotli": 42104
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 19,
+          "raw": 15439956,
+          "gzip": 15243041,
+          "brotli": 15246504
+        },
+        "other": {
+          "requests": 7,
+          "raw": 1141240,
+          "gzip": 209572,
+          "brotli": 181691
+        },
+        "total": {
+          "requests": 68,
+          "raw": 18916401,
+          "gzip": 16201145,
+          "brotli": 16117248
+        }
+      },
+      "domNodes": 1053
+    },
+    {
+      "route": "/conf/2024/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 410125,
+          "gzip": 68080,
+          "brotli": 36307
+        },
+        "script": {
+          "requests": 29,
+          "raw": 1172966,
+          "gzip": 363311,
+          "brotli": 344920
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290935,
+          "gzip": 49328,
+          "brotli": 42144
+        },
+        "font": {
+          "requests": 1,
+          "raw": 34512,
+          "gzip": 34512,
+          "brotli": 34512
+        },
+        "image": {
+          "requests": 3,
+          "raw": 1303442,
+          "gzip": 1303442,
+          "brotli": 1303442
+        },
+        "other": {
+          "requests": 4,
+          "raw": 616841,
+          "gzip": 121881,
+          "brotli": 109138
+        },
+        "total": {
+          "requests": 41,
+          "raw": 3828821,
+          "gzip": 1940554,
+          "brotli": 1870463
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 410125,
+          "gzip": 68080,
+          "brotli": 36307
+        },
+        "script": {
+          "requests": 33,
+          "raw": 1195227,
+          "gzip": 369630,
+          "brotli": 350849
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290935,
+          "gzip": 49328,
+          "brotli": 42144
+        },
+        "font": {
+          "requests": 1,
+          "raw": 34512,
+          "gzip": 34512,
+          "brotli": 34512
+        },
+        "image": {
+          "requests": 11,
+          "raw": 1797057,
+          "gzip": 1781203,
+          "brotli": 1780947
+        },
+        "other": {
+          "requests": 9,
+          "raw": 892019,
+          "gzip": 188510,
+          "brotli": 170682
+        },
+        "total": {
+          "requests": 58,
+          "raw": 4619875,
+          "gzip": 2491263,
+          "brotli": 2415441
+        }
+      },
+      "domNodes": 1288
+    },
+    {
+      "route": "/conf/2023/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 194208,
+          "gzip": 36807,
+          "brotli": 22651
+        },
+        "script": {
+          "requests": 35,
+          "raw": 1311584,
+          "gzip": 384128,
+          "brotli": 363784
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290935,
+          "gzip": 49328,
+          "brotli": 42144
+        },
+        "font": {
+          "requests": 1,
+          "raw": 34512,
+          "gzip": 34512,
+          "brotli": 34512
+        },
+        "image": {
+          "requests": 6,
+          "raw": 998834,
+          "gzip": 998834,
+          "brotli": 998834
+        },
+        "other": {
+          "requests": 8,
+          "raw": 1247117,
+          "gzip": 246617,
+          "brotli": 216602
+        },
+        "total": {
+          "requests": 54,
+          "raw": 4077190,
+          "gzip": 1750226,
+          "brotli": 1678527
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 194208,
+          "gzip": 36807,
+          "brotli": 22651
+        },
+        "script": {
+          "requests": 37,
+          "raw": 1319221,
+          "gzip": 386886,
+          "brotli": 366364
+        },
+        "stylesheet": {
+          "requests": 3,
+          "raw": 290935,
+          "gzip": 49328,
+          "brotli": 42144
+        },
+        "font": {
+          "requests": 1,
+          "raw": 34512,
+          "gzip": 34512,
+          "brotli": 34512
+        },
+        "image": {
+          "requests": 26,
+          "raw": 2234613,
+          "gzip": 1908574,
+          "brotli": 1909642
+        },
+        "other": {
+          "requests": 15,
+          "raw": 1563470,
+          "gzip": 334802,
+          "brotli": 299462
+        },
+        "total": {
+          "requests": 83,
+          "raw": 5636959,
+          "gzip": 2750909,
+          "brotli": 2674775
+        }
+      },
+      "domNodes": 468
+    },
+    {
+      "route": "/day/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 295832,
+          "gzip": 24217,
+          "brotli": 15358
+        },
+        "script": {
+          "requests": 32,
+          "raw": 1398852,
+          "gzip": 438571,
+          "brotli": 416822
+        },
+        "stylesheet": {
+          "requests": 4,
+          "raw": 292402,
+          "gzip": 49610,
+          "brotli": 42394
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 19,
+          "raw": 808750,
+          "gzip": 808750,
+          "brotli": 808750
+        },
+        "other": {
+          "requests": 7,
+          "raw": 1379026,
+          "gzip": 204516,
+          "brotli": 175718
+        },
+        "total": {
+          "requests": 66,
+          "raw": 4326514,
+          "gzip": 1677316,
+          "brotli": 1610694
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 295832,
+          "gzip": 24217,
+          "brotli": 15358
+        },
+        "script": {
+          "requests": 35,
+          "raw": 1432537,
+          "gzip": 449611,
+          "brotli": 427335
+        },
+        "stylesheet": {
+          "requests": 4,
+          "raw": 292402,
+          "gzip": 49610,
+          "brotli": 42394
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 19,
+          "raw": 808750,
+          "gzip": 808750,
+          "brotli": 808750
+        },
+        "other": {
+          "requests": 11,
+          "raw": 2109822,
+          "gzip": 314897,
+          "brotli": 264832
+        },
+        "total": {
+          "requests": 73,
+          "raw": 5090995,
+          "gzip": 1798737,
+          "brotli": 1710321
+        }
+      },
+      "domNodes": 768
+    },
+    {
+      "route": "/day/2026/paris/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 516433,
+          "gzip": 44615,
+          "brotli": 25488
+        },
+        "script": {
+          "requests": 30,
+          "raw": 1391012,
+          "gzip": 435842,
+          "brotli": 414192
+        },
+        "stylesheet": {
+          "requests": 4,
+          "raw": 292402,
+          "gzip": 49610,
+          "brotli": 42394
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 8,
+          "raw": 2898133,
+          "gzip": 2898133,
+          "brotli": 2898133
+        },
+        "other": {
+          "requests": 4,
+          "raw": 1073199,
+          "gzip": 110846,
+          "brotli": 89011
+        },
+        "total": {
+          "requests": 50,
+          "raw": 6322831,
+          "gzip": 3690698,
+          "brotli": 3620870
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 516433,
+          "gzip": 44615,
+          "brotli": 25488
+        },
+        "script": {
+          "requests": 32,
+          "raw": 1412087,
+          "gzip": 442635,
+          "brotli": 420673
+        },
+        "stylesheet": {
+          "requests": 4,
+          "raw": 292402,
+          "gzip": 49610,
+          "brotli": 42394
+        },
+        "font": {
+          "requests": 3,
+          "raw": 151652,
+          "gzip": 151652,
+          "brotli": 151652
+        },
+        "image": {
+          "requests": 19,
+          "raw": 2983205,
+          "gzip": 2983205,
+          "brotli": 2983205
+        },
+        "other": {
+          "requests": 13,
+          "raw": 1608342,
+          "gzip": 222777,
+          "brotli": 189903
+        },
+        "total": {
+          "requests": 72,
+          "raw": 6964121,
+          "gzip": 3894494,
+          "brotli": 3813315
+        }
+      },
+      "domNodes": 1337
+    },
+    {
+      "route": "/brand/",
+      "initial": {
+        "document": {
+          "requests": 1,
+          "raw": 59450,
+          "gzip": 14356,
+          "brotli": 12017
+        },
+        "script": {
+          "requests": 10,
+          "raw": 1190230,
+          "gzip": 355558,
+          "brotli": 325391
+        },
+        "stylesheet": {
+          "requests": 2,
+          "raw": 293694,
+          "gzip": 50087,
+          "brotli": 42873
+        },
+        "font": {
+          "requests": 4,
+          "raw": 169232,
+          "gzip": 169232,
+          "brotli": 169232
+        },
+        "image": {
+          "requests": 19,
+          "raw": 720321,
+          "gzip": 663224,
+          "brotli": 662362
+        },
+        "other": {
+          "requests": 2,
+          "raw": 14218,
+          "gzip": 1893,
+          "brotli": 1703
+        },
+        "total": {
+          "requests": 38,
+          "raw": 2447145,
+          "gzip": 1254350,
+          "brotli": 1213578
+        }
+      },
+      "full": {
+        "document": {
+          "requests": 1,
+          "raw": 59450,
+          "gzip": 14356,
+          "brotli": 12017
+        },
+        "script": {
+          "requests": 16,
+          "raw": 1272008,
+          "gzip": 382684,
+          "brotli": 351016
+        },
+        "stylesheet": {
+          "requests": 2,
+          "raw": 293694,
+          "gzip": 50087,
+          "brotli": 42873
+        },
+        "font": {
+          "requests": 4,
+          "raw": 169232,
+          "gzip": 169232,
+          "brotli": 169232
+        },
+        "image": {
+          "requests": 26,
+          "raw": 746158,
+          "gzip": 672897,
+          "brotli": 671648
+        },
+        "other": {
+          "requests": 9,
+          "raw": 16605,
+          "gzip": 2803,
+          "brotli": 2429
+        },
+        "total": {
+          "requests": 58,
+          "raw": 2557147,
+          "gzip": 1292059,
+          "brotli": 1249215
+        }
+      },
+      "domNodes": 1014
+    }
+  ]
+}

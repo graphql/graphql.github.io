@@ -1,0 +1,26 @@
+{
+  "a": "http://localhost:3200",
+  "b": "http://127.0.0.1:4321",
+  "measuredAt": "2026-12-01T22:59:55.091Z",
+  "pages": 941,
+  "identical": 941,
+  "fields": [
+    "status",
+    "resolved",
+    "title",
+    "canonical",
+    "h1",
+    "description",
+    "og:title",
+    "og:description",
+    "og:image",
+    "og:type",
+    "og:url",
+    "twitter:card",
+    "twitter:title",
+    "twitter:image",
+    "robots"
+  ],
+  "byField": {},
+  "examples": {}
+}
