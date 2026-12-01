@@ -1,19 +1,34 @@
-import { Metadata } from "next"
+import type { Metadata } from "@/lib/metadata"
 import { speakers } from "../_data"
 import { Hero } from "../components/hero"
 import { Button } from "../../_design-system/button"
 import { GET_TICKETS_LINK } from "../links"
 import { SpeakerCard } from "../components/speaker-card"
 import { CtaCardSection } from "../components/cta-card-section"
-import { HERO_MARQUEE_ITEMS } from "../utils"
-import { MarqueeRows } from "../components/marquee-rows"
 import { FAQ } from "../faq"
+import { metadata as layoutMetadata } from "../layout-metadata"
 
 export const metadata: Metadata = {
   title: "Speakers",
+  openGraph: {
+    ...layoutMetadata.openGraph,
+    images: [
+      {
+        url: "/conf/2025/speakers/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+      },
+    ],
+  },
 }
 
-export default function Page() {
+export default function Page({
+  marquee,
+}: {
+  /** The hydrated `<MarqueeRows>`, passed as a slot by the route. */
+  marquee?: React.ReactNode
+}) {
   const year = "2025"
 
   return (
@@ -54,9 +69,7 @@ export default function Page() {
               Sold out
             </Button>
           </CtaCardSection>
-          <div className="py-8">
-            <MarqueeRows variant="secondary" items={HERO_MARQUEE_ITEMS} />
-          </div>
+          <div className="py-8">{marquee}</div>
         </div>
       </div>
     </main>

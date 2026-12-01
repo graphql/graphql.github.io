@@ -1,7 +1,7 @@
 "use client"
 
 import { clsx } from "clsx"
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 
 import ArrowDown from "@/app/conf/_design-system/pixelarticons/arrow-down.svg?svgr"
 import { arrowsMoveSideways } from "@/app/conf/_design-system/utils/arrows-move-sideways"

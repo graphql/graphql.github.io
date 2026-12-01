@@ -1,4 +1,4 @@
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 import { ReactNode } from "react"
 import { clsx } from "clsx"
 
@@ -20,7 +20,8 @@ export function Footer({
   location,
 }: {
   links: (FooterLink | FooterLink[])[]
-  logo: ReactNode
+  /** `layout.astro` passes it as the `logo` slot, which types cannot see. */
+  logo?: ReactNode
   date?: ReactNode
   location?: ReactNode
 }) {

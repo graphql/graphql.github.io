@@ -3,7 +3,7 @@ title: GraphQL for Users
 description: The following resources are intended to help users and implementers. Find something useful? Please add it to the list!
 ---
 
-import { Callout } from 'nextra/components'
+import { Callout } from "@/components/docs"
 
 <Callout type="warning">
 Please note that the GraphQL Foundation does not provide support or services, and cannot recommend one vendor's product over another.

@@ -1,6 +1,6 @@
 "use client"
 
-import type { StaticImageData } from "next/image"
+import type { StaticImageData } from "@/lib/image"
 import { useEffect, useState } from "react"
 
 const _cache = new Map<string, HTMLImageElement>()
@@ -38,5 +38,14 @@ export function ImageLoaded({
     }
   }, [src, fetchPriority])
 
-  return <div data-loaded={alreadyLoaded || loaded} {...rest} />
+  return (
+    <div
+      data-loaded={alreadyLoaded || loaded}
+      // Lets `src/layouts/page-scripts.astro` flip `data-loaded` when this
+      // is rendered as static HTML, without hydration.
+      data-image-loaded={src}
+      data-fetch-priority={fetchPriority}
+      {...rest}
+    />
+  )
 }

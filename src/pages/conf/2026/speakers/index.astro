@@ -1,0 +1,18 @@
+---
+import { MarqueeRows } from "@/app/conf/2026/components/marquee-rows"
+import Layout from "@/app/conf/2026/layout.astro"
+import SpeakersPage, { metadata } from "@/app/conf/2026/speakers/page"
+import { HERO_MARQUEE_ITEMS } from "@/app/conf/2026/utils"
+---
+
+<Layout metadata={metadata}>
+  <SpeakersPage>
+    {/* Hydrated: the rows scroll and can be dragged. */}
+    <MarqueeRows
+      slot="marquee"
+      client:visible
+      variant="secondary"
+      items={HERO_MARQUEE_ITEMS}
+    />
+  </SpeakersPage>
+</Layout>

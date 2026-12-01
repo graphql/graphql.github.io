@@ -1,0 +1,92 @@
+---
+import { Button } from "@/app/conf/_design-system/button"
+import { schedule } from "@/app/conf/2025/_data"
+import { CtaCardSection } from "@/app/conf/2025/components/cta-card-section"
+import { Hero } from "@/app/conf/2025/components/hero"
+import { MarqueeRows } from "@/app/conf/2025/components/marquee-rows"
+import { FAQ } from "@/app/conf/2025/faq"
+import Layout from "@/app/conf/2025/layout.astro"
+import { metadata as layoutMetadata } from "@/app/conf/2025/layout-metadata"
+import { GET_TICKETS_LINK } from "@/app/conf/2025/links"
+import {
+  ScheduleList,
+  type FiltersConfig,
+} from "@/app/conf/2025/schedule/_components/schedule-list"
+import { eventsColors, HERO_MARQUEE_ITEMS } from "@/app/conf/2025/utils"
+import type { Metadata } from "@/lib/metadata"
+
+const year = "2025"
+
+const FILTERS: FiltersConfig = {
+  event_type: "Session Format",
+  event_subtype: "Talk Category",
+  audience: "Audience",
+}
+
+const metadata: Metadata = {
+  title: "Schedule",
+  openGraph: {
+    ...layoutMetadata.openGraph,
+    images: [
+      {
+        url: "/conf/2025/schedule/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+      },
+    ],
+  },
+}
+---
+
+<Layout metadata={metadata}>
+  <main class="gql-all-anchors-focusable bg-neu-50 dark:bg-neu-0">
+    <Hero pageName="Schedule" year={year}>
+      <div class="mt-[18px] flex gap-4">
+        <Button disabled className="opacity-55" href={GET_TICKETS_LINK}>
+          Sold out
+        </Button>
+        <Button variant="tertiary" href={`/conf/${year}/speakers`}>
+          See the speakers
+        </Button>
+      </div>
+    </Hero>
+    <div class="gql-container gql-section 2xl:!px-24">
+      {/* Hydrated: filters, "add to calendar" menus and the current-time marker. */}
+      <ScheduleList
+        client:paint
+        eventsColors={eventsColors}
+        year={year}
+        scheduleData={schedule}
+        filterFields={FILTERS}
+      />
+    </div>
+    <div class="gql-conf-navbar-strip border-t border-neu-200 bg-neu-0 py-8 text-neu-900 before:bg-white/40 dark:border-neu-100 before:dark:bg-blk/30 xl:py-16">
+      <div class="gql-container">
+        <FAQ />
+
+        <CtaCardSection
+          title="Get your ticket"
+          description="Join three transformative days of expert insights and innovation to shape the next decade of APIs!"
+        >
+          <Button
+            disabled
+            className="opacity-55"
+            variant="primary"
+            href={GET_TICKETS_LINK}
+          >
+            Sold out
+          </Button>
+        </CtaCardSection>
+        <div class="py-8">
+          {/* Hydrated: the rows scroll and can be dragged. */}
+          <MarqueeRows
+            client:visible
+            variant="secondary"
+            items={HERO_MARQUEE_ITEMS}
+          />
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>

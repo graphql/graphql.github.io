@@ -1,0 +1,49 @@
+---
+import { ByTheNumbers } from "@/app/(main)/ai/components/by-the-numbers"
+import { CTACommunity } from "@/app/(main)/ai/components/cta-community"
+import { Hero } from "@/app/(main)/ai/components/hero"
+import { SchemaGrid } from "@/app/(main)/ai/components/hero-schema-grid"
+import { HowItWorks } from "@/app/(main)/ai/components/how-it-works"
+import { InteractiveDemo } from "@/app/(main)/ai/components/interactive-demo"
+import { UseCases } from "@/app/(main)/ai/components/use-cases"
+import { WhyGraphQLAI } from "@/app/(main)/ai/components/why-graphql-ai"
+import { NavbarFixed } from "@/components/navbar/navbar-fixed"
+import MainLayout from "@/layouts/main-layout.astro"
+import { withSocialImage } from "@/social-metadata"
+
+const description =
+  "How AI agents use GraphQL: schema introspection for tool discovery, typed inputs and outputs, and field selection that keeps responses to what was asked for."
+---
+
+<MainLayout
+  metadata={withSocialImage("/ai/", {
+    title: "GraphQL for AI Agents, MCP, and LLM Tools",
+    description,
+    alternates: { canonical: "/ai/" },
+    openGraph: {
+      title: "GraphQL for AI Agents, MCP, and LLM Tools",
+      description,
+      url: "/ai/",
+      type: "article",
+    },
+  })}
+>
+  <main class="gql-all-anchors-focusable bg-neu-0">
+    <NavbarFixed />
+    {/* Hydrated: the hero background, drifting nodes drawn on a canvas. */}
+    <Hero>
+      <SchemaGrid client:paint />
+    </Hero>
+    <WhyGraphQLAI />
+    <ByTheNumbers />
+    {/*
+      Hydrated: prompt picker, typing animation and the live editor. On load,
+      because the hero's main button jumps straight here; the component waits
+      for the viewport itself before it loads the editor.
+    */}
+    <InteractiveDemo client:paint />
+    <HowItWorks />
+    <UseCases />
+    <CTACommunity />
+  </main>
+</MainLayout>

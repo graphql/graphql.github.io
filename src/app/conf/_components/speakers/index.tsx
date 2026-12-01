@@ -4,9 +4,9 @@ import marcImage from "public/img/conf/speakers/marcandre.jpg"
 import iditImage from "public/img/conf/speakers/idit.jpg"
 import uriImage from "public/img/conf/speakers/uri.jpg"
 import { LinkedInIcon, TwitterIcon } from "@/icons"
-import NextImage from "next/image"
-import type { StaticImageData } from "next/image"
-import NextLink from "next/link"
+import NextImage from "@/lib/image"
+import type { StaticImageData } from "@/lib/image"
+import NextLink from "@/lib/link"
 
 interface Speaker {
   name: string

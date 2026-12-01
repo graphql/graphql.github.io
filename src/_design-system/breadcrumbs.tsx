@@ -1,7 +1,7 @@
 import { Fragment } from "react"
 import { clsx } from "clsx"
-import NextLink from "next/link"
-import type { Item } from "nextra/normalize-pages"
+import NextLink from "@/lib/link"
+import type { Item } from "@/components/docs/normalize-pages"
 
 import CaretDown from "@/app/conf/_design-system/pixelarticons/caret-down.svg?svgr"
 

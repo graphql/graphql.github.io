@@ -1,0 +1,43 @@
+---
+/**
+ * For the `head` slot of the 2023 and 2024 conference layouts.
+ *
+ * Those two sites predate the colour tokens and the dark theme: they never
+ * loaded `colors.css` and never had a theme class on `<html>`, so a `neu-*`
+ * utility on them resolves to nothing (transparent background, inherited
+ * text colour) in both colour schemes. The base layout provides both for
+ * every page, so they are taken away again here to keep the two sites
+ * rendering as they always have.
+ */
+---
+
+<script is:inline>
+  document.documentElement.classList.remove("light", "dark")
+  document.documentElement.style.colorScheme = ""
+</script>
+<style is:inline>
+  html:root {
+    --color-pri-lightest: initial;
+    --color-pri-lighter: initial;
+    --color-pri-light: initial;
+    --color-pri-base: initial;
+    --color-pri-dark: initial;
+    --color-pri-darker: initial;
+    --color-sec-lighter: initial;
+    --color-sec-light: initial;
+    --color-sec-base: initial;
+    --color-sec-dark: initial;
+    --color-sec-darker: initial;
+    --color-neu-0: initial;
+    --color-neu-50: initial;
+    --color-neu-100: initial;
+    --color-neu-200: initial;
+    --color-neu-300: initial;
+    --color-neu-400: initial;
+    --color-neu-500: initial;
+    --color-neu-600: initial;
+    --color-neu-700: initial;
+    --color-neu-800: initial;
+    --color-neu-900: initial;
+  }
+</style>

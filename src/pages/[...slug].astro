@@ -1,0 +1,47 @@
+---
+/**
+ * Every prose page under `src/content` — Learn, FAQ, Community, blog posts
+ * and the standalone pages (brand, code of conduct, …).
+ */
+import { getCollection, render } from "astro:content"
+import title from "title"
+
+import BlogPostHeader from "@/components/blog-page/blog-post-header.astro"
+import { docsMdxComponents } from "@/components/docs/mdx-components"
+import DocsLayout from "@/layouts/docs-layout.astro"
+
+export async function getStaticPaths() {
+  const pages = await getCollection("pages")
+  return pages.map(entry => ({
+    // `learn/index` is served at /learn/
+    params: { slug: entry.id.replace(/(^|\/)index$/, "") || undefined },
+    props: { entry },
+  }))
+}
+
+const { entry } = Astro.props
+const { Content, remarkPluginFrontmatter } = await render(entry)
+const fileName = entry.id.split("/").at(-1)!
+const pageTitle =
+  entry.data.title ||
+  remarkPluginFrontmatter.h1 ||
+  title(fileName.replaceAll(/[-_]/g, " "), { special: ["SSR"] })
+---
+
+<DocsLayout
+  title={pageTitle}
+  frontMatter={entry.data}
+  filePath={entry.filePath!}
+  toc={remarkPluginFrontmatter.toc}
+>
+  {entry.id.startsWith("blog/") && (
+    <BlogPostHeader
+      slot="top"
+      title={pageTitle}
+      byline={entry.data.byline!}
+      tags={entry.data.tags!}
+      date={new Date(entry.data.date!)}
+    />
+  )}
+  <Content components={docsMdxComponents} />
+</DocsLayout>

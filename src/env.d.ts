@@ -1,37 +1,38 @@
-declare module "*.mdx" {
-  import type { FC } from "react"
-  import type { GetStaticPaths } from "next"
-  import type { MDXComponents } from "nextra/mdx"
-  const ReactComponent: FC<{ components?: MDXComponents }>
+/// <reference types="astro/client" />
+
+interface ImportMetaEnv {
+  /** URL of the image optimizer endpoint. */
+  readonly PUBLIC_IMAGE_OPTIMIZER?: string
+}
+
+declare module "virtual:page-map" {
+  import type { PageMapItem } from "@/components/docs/normalize-pages"
+  export const pageMap: PageMapItem[]
+}
+
+declare module "virtual:page-map/nav" {
+  import type { PageMapItem } from "@/components/docs/normalize-pages"
+  export const pageMap: PageMapItem[]
+}
+
+// An MDX file as a React component (see `plugins/react-mdx.ts`).
+declare module "*.mdx?react" {
+  import type { ComponentType, FC } from "react"
+  const ReactComponent: FC<
+    { components?: Record<string, ComponentType<any> | string> } & Record<
+      string,
+      unknown
+    >
+  >
   export default ReactComponent
-  export const getStaticPaths: GetStaticPaths
 }
 
 declare module "*.svg?svgr" {
-  const content: React.FC<React.SVGProps<SVGElement>>
-  export default content
-}
-
-declare module "*?raw" {
-  const content: string
+  const content: React.FC<React.SVGProps<SVGElement> & { title?: string }>
   export default content
 }
 
 declare module "*.svg?resource" {
   const url: string
   export default url
-}
-
-// We're importing a transitive dependency to avoid a bug.
-declare module "next-themes" {
-  export function ThemeProvider(props: {
-    attribute: "class" | "data-theme" | "style"
-    children: React.ReactNode
-  }): JSX.Element
-
-  export function useTheme(): {
-    theme: string | undefined
-    setTheme: (theme: string) => void
-    resolvedTheme: string
-  }
 }

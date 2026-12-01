@@ -45,7 +45,7 @@ The website is deployed via [Vercel](https://vercel.com) on merges to the `sourc
    `pnpm i`
 3. Run the site locally:  
    `pnpm dev`
-4. Open http://localhost:3000 to view it in the browser.
+4. Open http://localhost:4321 to view it in the browser.
 
 ## How to Contribute
 

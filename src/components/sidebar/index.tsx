@@ -5,11 +5,16 @@
  */
 
 import cn, { clsx } from "clsx"
-import type { Heading } from "nextra"
-import { Button } from "nextra/components"
-import { useFSRoute, useMounted } from "nextra/hooks"
-import { ArrowRightIcon } from "nextra/icons"
-import type { Item, MenuItem, PageItem } from "nextra/normalize-pages"
+import { Button } from "@/components/docs/button"
+import { useRoute as useFSRoute } from "@/lib/navigation"
+import { useMounted } from "@/lib/use-mounted"
+import { ArrowRightIcon } from "@/components/docs/icons"
+import type {
+  Heading,
+  Item,
+  MenuItem,
+  PageItem,
+} from "@/components/docs/normalize-pages"
 import type { FocusEventHandler, ReactElement } from "react"
 import {
   createContext,
@@ -24,9 +29,9 @@ import {
 import scrollIntoView from "scroll-into-view-if-needed"
 import {
   useActiveAnchor,
-  useThemeConfig,
-  ActiveAnchor,
-} from "nextra-theme-docs"
+  type ActiveAnchor,
+} from "@/components/docs/active-anchor"
+import { themeConfig } from "@/components/docs/theme-config"
 import { Collapse } from "@/components/collapse"
 
 import ArrowBarLeft from "@/app/conf/_design-system/pixelarticons/arrow-bar-left.svg?svgr"
@@ -36,7 +41,7 @@ import CaretDownIcon from "@/app/conf/_design-system/pixelarticons/caret-down.sv
 
 import { renderComponent } from "../utils/render-component"
 import { ThemeSwitch } from "../theme-switch"
-import { Flexsearch } from "../flexsearch"
+import { SiteSearch } from "../site-search"
 import { useMenu } from "../use-menu"
 
 const TreeState: Record<string, boolean> = Object.create(null)
@@ -98,7 +103,6 @@ function FolderImpl({ item, anchors, onFocus }: FolderProps): ReactElement {
 
   const { setMenu } = useMenu()
   const { theme } = item as Item
-  const themeConfig = useThemeConfig()
 
   const open =
     TreeState[item.route] === undefined
@@ -144,7 +148,9 @@ function FolderImpl({ item, anchors, onFocus }: FolderProps): ReactElement {
     const routes = Object.fromEntries(
       (menu.children || []).map(route => [route.name, route]),
     )
-    item.children = Object.entries(menu.items || {}).map(([key, item]) => {
+    ;(item as { children?: unknown }).children = Object.entries(
+      menu.items || {},
+    ).map(([key, item]) => {
       if (typeof item === "string") item = { title: item }
       if (!item.title) item.title = key
 
@@ -422,7 +428,6 @@ export function Sidebar({
     }
   }, [menu])
 
-  const themeConfig = useThemeConfig()
   const hasI18n = themeConfig.i18n.length > 0
   const hasMenu =
     themeConfig.darkMode || hasI18n || themeConfig.sidebar.toggleButton
@@ -457,7 +462,7 @@ export function Sidebar({
         ref={containerRef}
       >
         <div className="px-4 pt-4 md:hidden">
-          <Flexsearch
+          <SiteSearch
             className="block select-none text-sm text-neu-500"
             setMenu={setMenu}
           />
@@ -525,8 +530,6 @@ export function SidebarFooter({
   className?: string
   hiddenOnMobile?: boolean
 }) {
-  const themeConfig = useThemeConfig()
-
   return (
     <div
       className={cn(

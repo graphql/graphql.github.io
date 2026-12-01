@@ -1,19 +1,24 @@
 // todo: paste table of contents from Nextra and customize styles
 
 import { clsx } from "clsx"
-import { type Heading } from "nextra"
-import { removeLinks } from "nextra/remove-links"
-import { useActiveAnchor, useThemeConfig } from "nextra-theme-docs"
+import type { Heading } from "@/components/docs/normalize-pages"
+import { removeLinks } from "@/components/docs/remove-links"
+import { useActiveAnchor } from "@/components/docs/active-anchor"
+import {
+  getEditUrl,
+  getFeedbackUrl,
+  themeConfig,
+} from "@/components/docs/theme-config"
 import { useEffect, useRef, type ReactElement } from "react"
 import scrollIntoView from "scroll-into-view-if-needed"
 
 import { Anchor } from "../app/conf/_design-system/anchor"
-import { renderComponent } from "./utils/render-component"
 import { BackToTop } from "./back-to-top"
 
 export type TableOfContentsProps = {
   toc: Heading[]
   filePath: string
+  pageTitle: string
 }
 
 const linkClassName = clsx(
@@ -25,18 +30,12 @@ const linkClassName = clsx(
 export function TableOfContents({
   toc,
   filePath,
+  pageTitle,
 }: TableOfContentsProps): ReactElement {
   const activeAnchor = useActiveAnchor()
   const tocRef = useRef<HTMLUListElement>(null)
-  const themeConfig = useThemeConfig()
 
   const hasHeadings = toc.length > 0
-  const hasMetaInfo = Boolean(
-    themeConfig.feedback.content ||
-      themeConfig.editLink.component ||
-      themeConfig.toc.extraContent ||
-      themeConfig.toc.backToTop,
-  )
 
   const activeSlug = Object.entries(activeAnchor).find(
     ([, { isActive }]) => isActive,
@@ -68,7 +67,7 @@ export function TableOfContents({
       {hasHeadings && (
         <>
           <p className="typography-menu mb-4 text-xs">
-            {renderComponent(themeConfig.toc.title)}
+            {themeConfig.toc.title}
           </p>
           <ul ref={tocRef}>
             {toc.map(({ id, value, depth }) => (
@@ -98,39 +97,32 @@ export function TableOfContents({
         </>
       )}
 
-      {hasMetaInfo && (
-        <div
-          className={clsx(
-            hasHeadings &&
-              "nextra-toc-footer mt-8 bg-[rgb(var(--nextra-bg))] pt-8",
-            "sticky bottom-0 flex flex-col items-start gap-2 pb-8",
-            "-mx-1 px-1", // to hide focused toc links
-          )}
+      <div
+        className={clsx(
+          hasHeadings &&
+            "nextra-toc-footer mt-8 bg-[rgb(var(--nextra-bg))] pt-8",
+          "sticky bottom-0 flex flex-col items-start gap-2 pb-8",
+          "-mx-1 px-1", // to hide focused toc links
+        )}
+      >
+        <Anchor
+          className={linkClassName}
+          href={getFeedbackUrl(pageTitle) as `http${string}`}
         >
-          {themeConfig.feedback.content ? (
-            <Anchor
-              className={linkClassName}
-              href={themeConfig.feedback.useLink()}
-            >
-              {renderComponent(themeConfig.feedback.content)}
-            </Anchor>
-          ) : null}
+          {themeConfig.feedback.content}
+        </Anchor>
 
-          {renderComponent(themeConfig.editLink.component, {
-            filePath,
-            className: linkClassName,
-            children: renderComponent(themeConfig.editLink.content),
-          })}
+        <a
+          className={clsx("nextra-focus", linkClassName)}
+          href={getEditUrl(filePath)}
+        >
+          {themeConfig.editLink.content}
+        </a>
 
-          {renderComponent(themeConfig.toc.extraContent)}
-
-          {themeConfig.toc.backToTop && (
-            <BackToTop className={linkClassName} hidden={activeIndex < 2}>
-              {renderComponent(themeConfig.toc.backToTop)}
-            </BackToTop>
-          )}
-        </div>
-      )}
+        <BackToTop className={linkClassName} hidden={activeIndex < 2}>
+          {null}
+        </BackToTop>
+      </div>
     </div>
   )
 }

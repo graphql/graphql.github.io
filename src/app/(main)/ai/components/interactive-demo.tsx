@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react"
 import { useInView } from "motion/react"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/dynamic"
 
 import { SectionLabel } from "@/app/conf/_design-system/section-label"
 import { Button } from "@/app/conf/_design-system/button"

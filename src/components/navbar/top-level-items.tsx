@@ -1,6 +1,8 @@
-import { normalizePages } from "nextra/normalize-pages"
-import type { Folder, PageMapItem } from "nextra"
-import meta from "../../pages/_meta"
+import {
+  normalizePages,
+  type PageMapItem,
+} from "@/components/docs/normalize-pages"
+import meta from "../../content/_meta"
 
 /**
  * Convert _meta.tsx format to PageMapItem[] format that normalizePages expects
@@ -19,7 +21,9 @@ export function normalizeMetaToItems(meta: Record<string, any>, parent = "/") {
         }
       }
 
-      const item: PageMapItem = {
+      const item: Extract<PageMapItem, { name: string }> & {
+        frontMatter?: Record<string, unknown>
+      } = {
         name,
         route: config.route || route,
       }
@@ -29,7 +33,7 @@ export function normalizeMetaToItems(meta: Record<string, any>, parent = "/") {
       }
 
       if (config.type === "menu" && config.items) {
-        ;(item as Folder<PageMapItem>).children = normalizeMetaToItems(
+        ;(item as { children?: unknown }).children = normalizeMetaToItems(
           config.items,
           item.route,
         ).directories

@@ -6,7 +6,7 @@ import containerQueries from "@tailwindcss/container-queries"
 import browserPlugin from "@igorkowalczyk/is-browser"
 
 const config: Config = {
-  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}", "./theme.config.tsx"],
+  content: ["./src/**/*.{astro,js,ts,jsx,tsx,mdx}"],
   theme: {
     container: {
       center: true,

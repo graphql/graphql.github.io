@@ -1,0 +1,38 @@
+---
+title: GraphQL | The API language for humans and agents
+---
+
+import { NavbarFixed } from "@/components/navbar/navbar-fixed"
+import { DataColocation } from "@/components/index-page/data-colocation"
+import { FivePillars } from "@/components/index-page/five-pillars"
+import { GraphQLAdvantages } from "@/components/index-page/graphql-advantages"
+import { Hero } from "@/components/index-page/hero"
+import { HowItWorks } from "@/components/index-page/how-it-works"
+import { JoinTheCommunity } from "@/components/index-page/join-the-community"
+import { PoweredByCommunity } from "@/components/index-page/powered-by-community"
+import { ProvenSolution } from "@/components/index-page/proven-solution"
+import { QuotesFromTheIndustry } from "@/components/index-page/quotes-from-the-industry"
+import { TrustedBy } from "@/components/index-page/trusted-by"
+import { UseCases } from "@/components/index-page/use-cases"
+import { WhatIsGraphQL } from "@/components/index-page/what-is-graphql"
+
+{/*
+  Sections without a `client:` directive are plain HTML. The interactive ones
+  are islands that hydrate when they scroll into view.
+*/}
+
+<div className="gql-all-anchors-focusable bg-neu-0">
+  <Hero />
+  <TrustedBy />
+  <WhatIsGraphQL client:visible />
+  <HowItWorks client:visible />
+  <ProvenSolution />
+  <FivePillars />
+  <PoweredByCommunity />
+  <GraphQLAdvantages client:visible />
+  <DataColocation client:visible />
+  <UseCases client:visible />
+  <QuotesFromTheIndustry />
+  <JoinTheCommunity />
+  <NavbarFixed />
+</div>

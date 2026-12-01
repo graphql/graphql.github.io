@@ -1,54 +1,73 @@
 import fs from "node:fs/promises"
 import path from "node:path"
-import { compileMdx } from "nextra/compile"
+
+import matter from "gray-matter"
 import { toString } from "hast-util-to-string"
-import { type Root } from "hast"
-import { type Plugin } from "unified"
+import rehypeRaw from "rehype-raw"
+import remarkGfm from "remark-gfm"
+import remarkMdx from "remark-mdx"
+import remarkParse from "remark-parse"
+import remarkRehype from "remark-rehype"
+import remarkSmartypants from "remark-smartypants"
 import RSS from "rss"
+import { unified } from "unified"
 
 const SITE_URL = "https://graphql.org"
+const BLOG_DIR = "./src/content/blog"
 
-const rehypeEnhanceFrontmatter: Plugin<[], Root> = () => (tree, file) => {
-  const { frontMatter } = file.data as {
-    frontMatter: Record<string, string | Date>
-  }
-
-  tree = {
+/** Plain text of a post, without code blocks, for the feed description. */
+async function describe(content: string, isMdx: boolean) {
+  const processor = unified()
+    .use(remarkParse)
+    .use(isMdx ? [remarkMdx] : [])
+    .use(remarkGfm)
+    .use(remarkSmartypants)
+    .use(remarkRehype, {
+      allowDangerousHtml: true,
+      passThrough: [
+        "mdxjsEsm",
+        "mdxJsxFlowElement",
+        "mdxJsxTextElement",
+        "mdxFlowExpression",
+        "mdxTextExpression",
+      ],
+    })
+    .use(isMdx ? [] : [rehypeRaw])
+  const tree = await processor.run(processor.parse(content))
+  return toString({
     ...tree,
-    children: tree.children.filter(node => (node as any).tagName !== "pre"),
-  }
-
-  const [filePath] = file.history
-
-  frontMatter.description = toString(tree as any).trimStart()
-  frontMatter.fileName = path.parse(filePath).name
-  frontMatter.date = new Date(frontMatter.date)
+    children: tree.children.filter(
+      node => (node as { tagName?: string }).tagName !== "pre",
+    ),
+  } as never).trimStart()
 }
 
 export async function GET() {
-  const files = await fs.readdir("./src/pages/blog")
+  const files = await fs.readdir(BLOG_DIR)
 
   const blogs = await Promise.all(
     files
       .filter(filename => /\.mdx?$/.test(filename))
       .map(async filename => {
-        const filePath = path.join("./src/pages/blog", filename)
-        const content = await fs.readFile(filePath, "utf8")
-        return await compileMdx(content, {
-          filePath,
-          mdxOptions: {
-            rehypePlugins: [rehypeEnhanceFrontmatter],
-          },
-        })
+        const filePath = path.join(BLOG_DIR, filename)
+        const { data, content } = matter(await fs.readFile(filePath, "utf8"))
+        return {
+          title: data.title as string,
+          tags: data.tags as string[],
+          byline: data.byline as string,
+          date: new Date(data.date),
+          fileName: path.parse(filePath).name,
+          description: await describe(content, filename.endsWith(".mdx")),
+        }
       }),
   )
 
-  blogs.sort((a, b) => b.frontMatter.date - a.frontMatter.date)
+  blogs.sort((a, b) => b.date.getTime() - a.date.getTime())
 
   const feed = new RSS({
     title: "Blog | GraphQL",
     description: "Blog | GraphQL",
-    generator: "Next.js",
+    generator: "Astro",
     feed_url: `${SITE_URL}/blog/rss.xml`,
     site_url: SITE_URL,
     // managingEditor: "info@graphql.org",
@@ -56,18 +75,18 @@ export async function GET() {
     copyright: `Copyright © ${new Date().getFullYear()} The GraphQL Foundation. All rights reserved.`,
     language: "en-US",
     // Published date as last blog post date
-    pubDate: blogs[0].frontMatter.date.toUTCString(),
+    pubDate: blogs[0].date.toUTCString(),
     ttl: 60,
   })
 
-  for (const { frontMatter } of blogs) {
+  for (const blog of blogs) {
     feed.item({
-      title: frontMatter.title,
-      description: frontMatter.description.slice(0, 139) + "…",
-      url: `${SITE_URL}/blog/${frontMatter.fileName}`,
-      categories: frontMatter.tags,
-      author: frontMatter.byline,
-      date: frontMatter.date.toUTCString(),
+      title: blog.title,
+      description: blog.description.slice(0, 139) + "…",
+      url: `${SITE_URL}/blog/${blog.fileName}`,
+      categories: blog.tags,
+      author: blog.byline,
+      date: blog.date.toUTCString(),
     })
   }
 

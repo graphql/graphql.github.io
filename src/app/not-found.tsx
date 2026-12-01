@@ -1,13 +1,12 @@
 "use client"
 
-import { usePathname } from "next/navigation"
-import { useMounted } from "nextra/hooks"
+import { usePathname } from "@/lib/navigation"
+import { useMounted } from "@/lib/use-mounted"
 
 import { StripesDecoration } from "@/app/conf/_design-system/stripes-decoration"
 import stripesMask from "@/components/404-page/image.webp"
 
 import { Button } from "./conf/_design-system/button"
-import MainLayout from "./(main)/layout"
 import { NavbarFixed } from "@/components/navbar/navbar-fixed"
 
 export default function NotFoundPage() {
@@ -29,7 +28,7 @@ export default function NotFoundPage() {
   }/issues/new?title=${encodeURIComponent(title)}&labels=${labels}`
 
   return (
-    <MainLayout>
+    <>
       <NavbarFixed />
       <div className="relative">
         <Stripes />
@@ -46,7 +45,7 @@ export default function NotFoundPage() {
           </div>
         </div>
       </div>
-    </MainLayout>
+    </>
   )
 }
 

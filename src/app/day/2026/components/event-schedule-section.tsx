@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
-import Image from "next/image"
-import NextLink from "next/link"
-import type { StaticImageData } from "next/image"
+import Image from "@/lib/image"
+import NextLink from "@/lib/link"
+import type { StaticImageData } from "@/lib/image"
 import clsx from "clsx"
 
 import { Tag } from "@/app/conf/_design-system/tag"
