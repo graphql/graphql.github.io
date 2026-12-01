@@ -1,11 +1,11 @@
-import { Metadata } from "next"
+import type { Metadata } from "@/lib/metadata"
 
 import { Button } from "@/app/conf/_design-system/button"
 
 import { Hero, HeroStripes } from "../components/hero"
 import { NavbarPlaceholder } from "../components/navbar"
 
-import NextImage from "next/image"
+import NextImage from "@/lib/image"
 import WGImage from "./attendees.jpg"
 
 export const metadata: Metadata = {

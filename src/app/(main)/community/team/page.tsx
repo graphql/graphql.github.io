@@ -1,4 +1,4 @@
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/dynamic"
 import type { ReactNode } from "react"
 
 import { withSocialImage } from "@/social-metadata"

@@ -1,0 +1,87 @@
+---
+import { schedule } from "@/app/conf/2023/_data"
+import Layout from "@/app/conf/2023/layout.astro"
+import { eventsColors } from "@/app/conf/2023/utils"
+import { filterCategories2023 } from "@/app/conf/_components/schedule/filter-categories"
+import { ScheduleList } from "@/app/conf/_components/schedule/schedule-list"
+import type { ScheduleSession } from "@/app/conf/_api/sched-types"
+
+// The list is an island and its props are serialized into the page, so it
+// gets only the fields it reads. Being a copy also matters: rendering the list
+// sorts the sessions and trims their names in place, which must not reach the
+// pages built after this one.
+const scheduleData = schedule.map(session => ({
+  id: session.id,
+  name: session.name,
+  event_start: session.event_start,
+  event_type: session.event_type,
+  venue: session.venue,
+  audience: session.audience,
+  company: session.company,
+  speakers: session.speakers?.map(speaker => ({ name: speaker.name })),
+})) as ScheduleSession[]
+---
+
+<Layout metadata={{ title: "Schedule" }}>
+  <div class="container">
+    <div class="prose max-w-full py-10 text-white lg:prose-lg">
+      <h1 class="!text-white">GraphQLConf 2023 Schedule</h1>
+      <section class="mx-0 my-8 px-0">
+        <div class="mb-1.5 flex gap-8">
+          <span class="flex items-center">
+            <svg
+              class="mb-0.5 mr-3"
+              width="20"
+              height="20"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 448 512"
+              fill="currentColor"
+            >
+              <path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H64C28.7 64 0 92.7 0 128v16 48V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V192 144 128c0-35.3-28.7-64-64-64H344V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H152V24zM48 192H400V448c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192z"></path>
+            </svg>
+            September 19-21, 2023
+          </span>
+          <span class="flex items-center">
+            <svg
+              class="mb-0.5 mr-3"
+              width="20px"
+              height="20px"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 384 512"
+              fill="currentColor"
+            >
+              <path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"></path>
+            </svg>
+            San Francisco Bay Area, CA
+          </span>
+        </div>
+        <h3 class="!text-white">Important Notes</h3>
+        <ul>
+          <li>All session times are in Pacific Daylight Time (UTC -7).</li>
+          <li>Timing of sessions and room locations are subject to change.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="conf-block bg-[#f4f6f8]">
+    <div class="container">
+      <a
+        href="https://graphqlconf23.sched.com"
+        target="_blank"
+        rel="noreferrer"
+        class="underline underline-offset-2"
+      >
+        🔗 Bookmark sessions &amp; plan your days on Sched
+      </a>
+      {/* Hydrated: the filters above the list narrow it down in place. */}
+      <ScheduleList
+        client:paint
+        filterCategories={filterCategories2023}
+        eventsColors={eventsColors}
+        year="2023"
+        scheduleData={scheduleData}
+      />
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,112 @@
+---
+import {
+  asRgbString,
+  MAP_COLORS,
+} from "@/app/(main)/community/events/map/map-colors"
+import fostLogo from "@/app/day/2026/assets/fost-logo.avif"
+import { NavbarPlaceholder } from "@/app/day/2026/components/navbar"
+import { PastSpeakersSection } from "@/app/day/2026/components/past-speakers"
+import { EVENTS } from "@/app/day/events-data"
+import { EventsMap } from "@/app/day/events-map"
+import { GallerySection } from "@/app/day/gallery-section"
+import Layout from "@/app/day/layout.astro"
+import Image from "@/lib/image"
+import Link from "@/lib/link"
+import { withSocialImage } from "@/social-metadata"
+
+const NUMBER_OF_CITIES_SPELLED_OUT = "seven"
+if (import.meta.env.DEV && EVENTS.length !== 7) {
+  throw new Error(
+    "EVENTS is expected to be 7, please update the NUMBER_OF_CITIES_SPELLED_OUT variable",
+  )
+}
+
+const metadata = withSocialImage("/day/", {
+  title: "GraphQL Day 2026",
+  openGraph: { siteName: "GraphQL Day" },
+  description:
+    "Community-organized GraphQL events at FOST conferences worldwide.",
+})
+---
+
+<Layout metadata={metadata}>
+  <NavbarPlaceholder className="top-0 bg-[#FBFCF4] before:bg-[#FBFCF4]/30 dark:bg-[#181A12] dark:before:bg-blk/40" />
+  <main>
+    <header
+      class="bg-[--sea] [--sea:--sea-light] dark:[--sea:--sea-dark]"
+      style={{
+        "--sea-dark": asRgbString(MAP_COLORS.dark.sea),
+        "--sea-light": asRgbString(MAP_COLORS.light.sea),
+      }}
+    >
+      <div class="gql-container relative isolate">
+        {/* Hydrated: the hero is a WebGL map with hover and click on its markers. */}
+        <EventsMap client:paint>
+          <div class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[--sea] to-transparent lg:bg-gradient-to-r lg:from-[--sea] lg:to-transparent lg:to-40%"></div>
+        </EventsMap>
+        <div class="gql-container pointer-events-none absolute inset-0 z-20 flex flex-col justify-end px-4 max-md:flex-col-reverse lg:justify-center lg:px-12 xl:px-24">
+          <div class="pointer-events-auto flex h-full flex-col py-4 md:pb-12 lg:max-w-md lg:py-8 xl:max-w-2xl">
+            <div class="flex-1"></div>
+            <h1 class="typography-d1 mb-4 text-neu-900">GraphQL Day</h1>
+            <p class="typography-body-lg text-balance text-neu-700 dark:text-neu-400">
+              Community-organized GraphQL events at conferences worldwide.
+            </p>
+            <div class="flex-1 max-md:hidden"></div>
+            <div class="mt-4 flex h-fit items-center gap-2 lg:mt-8">
+              <div class="typography-body-sm text-neu-700 dark:text-neu-400">
+                hosted at
+              </div>
+              <a
+                href="https://www.joinfost.io"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src={fostLogo}
+                  alt="FOST"
+                  width={80}
+                  height={24}
+                  placeholder="blur"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="gql-container gql-section">
+      <h2 class="typography-h2 mb-6 md:mt-6">GraphQL Days in 2026</h2>
+      <p class="typography-body-md text-neu-700 dark:text-neu-400">
+        Started in Paris. Now in {NUMBER_OF_CITIES_SPELLED_OUT} cities
+        worldwide. Whether you're deep in production or just getting started,
+        this is your chance to connect, share best practices, and see what's
+        new.
+      </p>
+      <div class="mt-8 flex flex-col gap-4">
+        {EVENTS.map(event => (
+          <Link
+            href={event.href}
+            className="group flex items-center justify-between gap-6 border border-neu-200 p-6 ring-inset ring-neu-400 hover:bg-sec-base/[.035] hover:ring-1 focus:outline-none focus:ring-1 dark:border-neu-50 dark:ring-neu-100 md:p-8"
+          >
+            <div class="flex flex-col gap-2">
+              <h3 class="typography-h2 mt-1 [text-box:trim-both_cap_alphabetic]">
+                {event.city}
+              </h3>
+              <p class="typography-body-md mt-6 text-neu-700 [text-box:trim-both_cap_alphabetic]">
+                {event.date}, 2026
+              </p>
+            </div>
+            <span class="typography-body-md hidden self-start text-pri-base dark:text-pri-light sm:block">
+              GraphQL Day @ FOST {event.city}
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+
+    {/* Marquees hydrate a screen ahead, so they are already moving when scrolled to. */}
+    <PastSpeakersSection client:visible={{ rootMargin: "100%" }} />
+    <GallerySection client:visible={{ rootMargin: "100%" }} />
+  </main>
+</Layout>

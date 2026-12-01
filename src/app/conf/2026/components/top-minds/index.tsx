@@ -1,7 +1,7 @@
 import clsx from "clsx"
 import { HTMLAttributes } from "react"
-import Image from "next/image"
-import type { StaticImageData } from "next/image"
+import Image from "@/lib/image"
+import type { StaticImageData } from "@/lib/image"
 
 import { Button } from "@/app/conf/_design-system/button"
 import { StripesDecoration } from "@/app/conf/_design-system/stripes-decoration"

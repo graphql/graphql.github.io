@@ -1,5 +1,4 @@
-import { Metadata } from "next"
-import { notFound } from "next/navigation"
+import type { Metadata } from "@/lib/metadata"
 import { metadata as layoutMetadata } from "@/app/conf/2023/layout"
 import React from "react"
 import { SessionList } from "@/app/conf/_components/schedule/session-list"
@@ -9,8 +8,9 @@ import {
 } from "@/app/conf/_components/speakers/social-media"
 import { Avatar } from "@/app/conf/_components/speakers/avatar"
 import { speakers, schedule } from "@/app/conf/2023/_data"
+import { alt, contentType, size } from "./opengraph-image"
 import { ChevronLeftIcon } from "@/icons"
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 import { eventsColors } from "../../utils"
 import { filterCategories2023 } from "@/app/conf/_components/schedule/filter-categories"
 
@@ -27,6 +27,16 @@ export function generateMetadata({ params }: SpeakerProps): Metadata {
     title: speaker.name,
     description: speaker.about,
     keywords: [...layoutMetadata.keywords, ...keywords],
+    openGraph: {
+      images: [
+        {
+          url: `/conf/2023/speakers/${speaker.username}/opengraph-image.png`,
+          ...size,
+          type: contentType,
+          alt,
+        },
+      ],
+    },
   }
 }
 
@@ -37,7 +47,7 @@ export function generateStaticParams() {
 export default function SpeakerPage({ params }: SpeakerProps) {
   const speaker = speakers.find(s => s.username === params.id)
   if (!speaker) {
-    notFound()
+    throw new Error(`Speaker "${params.id}" not found for details page`)
   }
 
   const s = schedule

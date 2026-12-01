@@ -1,5 +1,5 @@
 import { clsx } from "clsx"
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 
 import { BlogCard, BlogCardArrow, BlogCardFooterContent } from "./blog-card"
 import { BlogCardPicture } from "./blog-card-picture"

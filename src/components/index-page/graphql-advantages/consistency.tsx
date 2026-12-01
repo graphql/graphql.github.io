@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react"
-import { Code } from "nextra/components"
+import { Code } from "@/components/docs/code"
 
 import { LandingPagePre, Query, Schema } from "../../code-blocks"
 

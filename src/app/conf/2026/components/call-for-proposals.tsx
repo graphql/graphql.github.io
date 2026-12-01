@@ -2,7 +2,7 @@
 
 import clsx from "clsx"
 import { useState, useEffect, Fragment } from "react"
-import Link from "next/link"
+import Link from "@/lib/link"
 
 import ArrowDownIcon from "@/app/conf/_design-system/pixelarticons/arrow-down.svg?svgr"
 import { Button } from "@/app/conf/_design-system/button"

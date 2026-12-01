@@ -5,7 +5,6 @@ import grayMatter from "gray-matter"
 import { Button } from "@/app/conf/_design-system/button"
 import PlayIcon from "@/app/conf/_design-system/pixelarticons/play.svg?svgr"
 
-import { BlogCategoryLinks } from "./blog-category-links"
 import { BlogPostListItem } from "./blog-post-list-item"
 import { blogCategories } from "@/components/blog-page/blog-categories"
 import { Eyebrow } from "@/_design-system/eyebrow"
@@ -27,13 +26,13 @@ let cachedBlogFrontMatters: BlogFrontMatterWithFile[] | null = null
 async function getBlogFrontMatters() {
   if (cachedBlogFrontMatters) return cachedBlogFrontMatters
 
-  const files = await fs.readdir("./src/pages/blog")
+  const files = await fs.readdir("./src/content/blog")
 
   const blogs = await Promise.all(
     files
       .filter(filename => /\.mdx?$/.test(filename))
       .map(async (filename: string) => {
-        const filePath = path.join("./src/pages/blog", filename)
+        const filePath = path.join("./src/content/blog", filename)
         const content = await fs.readFile(filePath, "utf8")
         const { data } = grayMatter(content)
         const frontMatter = data as BlogFrontMatter
@@ -55,7 +54,8 @@ async function getBlogFrontMatters() {
   return cachedBlogFrontMatters
 }
 
-export async function BlogSection() {
+/** `children` is the category picker, which is hydrated on its own. */
+export async function BlogSection({ children }: { children: React.ReactNode }) {
   const blogs = await getBlogFrontMatters()
   const blogPosts = blogCategories
     .flatMap(tag => blogs.filter(blog => blog.tags?.includes(tag)).slice(0, 5))
@@ -75,7 +75,7 @@ export async function BlogSection() {
         <h2 className="typography-h2">The GraphQL Blog</h2>
       </header>
 
-      <BlogCategoryLinks />
+      {children}
 
       <ul className="flex grid-flow-row grid-cols-[auto_1fr] grid-rows-5 flex-col *:border-b dark:*:border-neu-100 sm:mt-4 md:grid md:grid-cols-[auto_1fr_auto_auto_auto]">
         {blogPosts.map(post => (

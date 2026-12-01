@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+import type { Metadata } from "@/lib/metadata"
 import { speakers } from "@/app/conf/2023/_data"
 import { Speaker } from "@/app/conf/_components/speakers/speaker"
 

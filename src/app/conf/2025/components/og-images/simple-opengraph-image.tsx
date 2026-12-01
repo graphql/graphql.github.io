@@ -1,4 +1,4 @@
-import { ImageResponse } from "next/og"
+import { ImageResponse } from "@/lib/image-response"
 
 import { loadFontsForOG } from "@/app/fonts/og/load-fonts-for-og"
 
@@ -8,10 +8,6 @@ export const contentType = "image/png"
 export const size = {
   width: 1200,
   height: 630,
-}
-
-export function generateStaticParams() {
-  return [{}]
 }
 
 export async function SimpleOpengraphImage({

@@ -1,0 +1,30 @@
+---
+/**
+ * Layout for pages outside the content tree that use the main site chrome:
+ * navbar, the site menu (a popover on small screens) and footer.
+ */
+import { Footer } from "@/components/footer"
+import { NavbarIsland } from "@/components/navbar/navbar-island"
+import { SidebarIsland } from "@/components/sidebar/sidebar-island"
+import type { Metadata } from "@/lib/metadata"
+
+import Base from "./base.astro"
+
+interface Props {
+  metadata?: Metadata
+}
+
+const { metadata } = Astro.props
+const pathname = Astro.url.pathname
+---
+
+<Base variant="app" metadata={metadata}>
+  <slot name="head" slot="head" />
+  <NavbarIsland pathname={pathname} client:paint />
+  <SidebarIsland pathname={pathname} asPopover client:paint />
+  <div class="isolate bg-neu-0 text-neu-900 antialiased">
+    <slot />
+  </div>
+  {/* Hydrated for its theme switcher; nothing in it is needed before idle. */}
+  <Footer client:paint />
+</Base>

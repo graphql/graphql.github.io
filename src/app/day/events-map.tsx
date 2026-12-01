@@ -7,7 +7,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react"
-import { useTheme } from "next-themes"
+import { useTheme } from "@/lib/theme"
 
 import {
   bootMeetupsMap,
@@ -22,13 +22,11 @@ import {
 } from "@/app/(main)/community/events/map/map-colors"
 
 import { EVENTS, EventMapItem } from "./events-data"
+import landMaskUrl from "../(main)/community/events/map/land-mask.png?url"
 
 const CELL_SIZE = 8
 const SQUARE_SIZE = 6
-const LAND_MASK_URL = new URL(
-  "../(main)/community/events/map/land-mask.png",
-  import.meta.url,
-).toString()
+const LAND_MASK_URL = landMaskUrl
 const ASPECT_RATIO = 1.65
 
 type ThemeVariant = keyof typeof MAP_COLORS
@@ -43,7 +41,7 @@ type MapStatus = "loading" | "ready" | "error"
 
 export function EventsMap({ children }: { children: React.ReactNode }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const handleRef = useRef<MapHandle>()
+  const handleRef = useRef<MapHandle>(undefined)
   const { resolvedTheme } = useTheme()
   const [activeEventId, setActiveEventId] = useState<string | null>(null)
   const themeColors = useMemo(
@@ -142,10 +140,12 @@ export function EventsMap({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
+  // `status`: the theme is only known after hydration, by which time the
+  // engine is already booting with the colors of the first render.
   useEffect(() => {
     if (!handleRef.current) return
     handleRef.current.setThemeColors(themeColors)
-  }, [themeColors])
+  }, [themeColors, status])
 
   return (
     <div

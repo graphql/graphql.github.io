@@ -1,18 +1,16 @@
-import { Metadata } from "next"
+import type { Metadata } from "@/lib/metadata"
 import React from "react"
-import Image from "next/image"
+import Image from "@/lib/image"
 import clsx from "clsx"
 
-import { SchedSpeaker, ScheduleSession } from "@/app/conf/2023/types"
+import { SchedSpeaker } from "@/app/conf/2023/types"
 import { Button } from "@/app/conf/_design-system/button"
 
 import { previousEditionSessions, speakers, speakerSessions } from "../../_data"
-import { metadata as layoutMetadata } from "../../layout"
-import { HERO_MARQUEE_ITEMS } from "../../utils"
+import { metadata as layoutMetadata } from "../../layout-metadata"
 import { BackLink } from "../../schedule/_components/back-link"
 import { NavbarPlaceholder } from "../../components/navbar"
 import { CtaCardSection } from "../../components/cta-card-section"
-import { MarqueeRows } from "../../components/marquee-rows"
 import { GET_TICKETS_LINK } from "../../links"
 import { SpeakerTags } from "../../components/speaker-tags"
 import { SpeakerLinks } from "../../components/speaker-links"
@@ -38,6 +36,17 @@ export function generateMetadata({ params }: SpeakerProps): Metadata {
     title: speaker.name,
     description: speaker.about,
     keywords: [...layoutMetadata.keywords, ...keywords],
+    openGraph: {
+      ...layoutMetadata.openGraph,
+      images: [
+        {
+          url: `/conf/2026/speakers/${params.id}/opengraph-image.png`,
+          width: 1200,
+          height: 630,
+          type: "image/png",
+        },
+      ],
+    },
   }
 }
 
@@ -45,7 +54,19 @@ export function generateStaticParams() {
   return speakers.map(s => ({ id: s.username }))
 }
 
-export default function SpeakerPage({ params }: SpeakerProps) {
+export default function SpeakerPage({
+  params,
+  sessions,
+  marquee,
+}: SpeakerProps & {
+  /**
+   * A `<LongSessionCard>` for each of the speaker's sessions this year,
+   * passed as a slot by the route, which hydrates their calendar menus.
+   */
+  sessions?: React.ReactNode
+  /** The hydrated `<MarqueeRows>`, passed as a slot by the route. */
+  marquee?: React.ReactNode
+}) {
   const speaker = speakers.find(s => s.username === params.id)
 
   if (!speaker) {
@@ -92,10 +113,9 @@ export default function SpeakerPage({ params }: SpeakerProps) {
                     <h3 className="typography-h2 my-8 px-2 sm:px-3 lg:my-16">
                       2026 Sessions
                     </h3>
-                    <SpeakerSessions
-                      sessions={currentYearSessions}
-                      className="-mx-px -mb-px"
-                    />
+                    <SpeakerSessions className="-mx-px -mb-px">
+                      {sessions}
+                    </SpeakerSessions>
                   </>
                 )}
 
@@ -105,10 +125,11 @@ export default function SpeakerPage({ params }: SpeakerProps) {
                     <h3 className="typography-h2 my-8 px-2 sm:px-3 lg:my-16">
                       Sessions from previous editions
                     </h3>
-                    <SpeakerSessions
-                      sessions={previousSessions}
-                      className="-mx-px -mb-px"
-                    />
+                    <SpeakerSessions className="-mx-px -mb-px">
+                      {previousSessions.map(session => (
+                        <LongSessionCard key={session.id} session={session} />
+                      ))}
+                    </SpeakerSessions>
                   </>
                 )}
               </div>
@@ -131,9 +152,7 @@ export default function SpeakerPage({ params }: SpeakerProps) {
                 Get tickets
               </Button>
             </CtaCardSection>
-            <div className="py-8">
-              <MarqueeRows variant="secondary" items={HERO_MARQUEE_ITEMS} />
-            </div>
+            <div className="py-8">{marquee}</div>
           </div>
         </div>
       </main>
@@ -196,10 +215,10 @@ async function SpeakerHeader({
 }
 
 function SpeakerSessions({
-  sessions,
+  children,
   className,
 }: {
-  sessions: ScheduleSession[]
+  children: React.ReactNode
   className?: string
 }) {
   return (
@@ -209,9 +228,7 @@ function SpeakerSessions({
         className,
       )}
     >
-      {sessions.map(session => (
-        <LongSessionCard key={session.id} session={session} />
-      ))}
+      {children}
     </div>
   )
 }

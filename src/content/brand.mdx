@@ -1,6 +1,6 @@
-import { Rubik } from 'next/font/google'
-import NextImage from 'next/image'
-import { useState } from 'react'
+import { Font } from "astro:assets"
+import NextImage from "@/lib/image"
+import { AgreeActions } from "@/components/brand/agree-actions"
 import graphqlLogo from '../../public/img/logo.svg'
 import graphqlLogoWhite from '../../public/img/brand/logos/logo-white.svg'
 import graphqlLogoBlack from '../../public/img/brand/logos/logo-black.svg'
@@ -8,10 +8,7 @@ import graphqlLogoDontColor from '../../public/img/brand/logo-dont/dont-color.sv
 import graphqlLogoDontGradient from '../../public/img/brand/logo-dont/dont-gradient.svg'
 import graphqlLogoDontWordmark from '../../public/img/brand/logo-dont/dont-color-wordmark.svg'
 
-export const font = Rubik({
-  weight: ['300'],
-  subsets: ['latin']
-})
+<Font cssVariable="--font-rubik" />
 
 # GraphQL Logo & Brand Guidelines
 
@@ -36,10 +33,10 @@ Please email [info@graphql.org](mailto:info@graphql.org?subject=Trademark%20Requ
 The word "GraphQL" may only be used to refer to the GraphQL project
 and technologies which conform to the [GraphQL specification](https://spec.graphql.org).
 
-<style global jsx>{`
+<style>{`
 .rhodamine-sample {
-  font-family: ${font.style.fontFamily};
-  font-weight: ${font.style.fontWeight};
+  font-family: var(--font-rubik);
+  font-weight: 300;
   padding: 1em;
 }
 .rhodamine-sample a { color: inherit; }
@@ -209,37 +206,4 @@ appear on any color background with the appropriate logo color.
 
 ---
 
-<AgreeActions/>
-
-export function AgreeActions() {
-  const [agree, setAgree] = useState(false);
-  return (
-    <div className="flex items-center flex-col gap-5 bg-zinc-100 dark:bg-zinc-800 p-5 border rounded">
-      <div className="flex gap-2">
-        <input
-          id="agree"
-          type="checkbox"
-          checked={agree}
-          onChange={(event) => setAgree(event.target.checked)}
-        />
-        <label htmlFor="agree" className="cursor-pointer">
-          I have read and accept the brand and trademark guidelines.
-        </label>
-      </div>
-      <a
-        {...(agree
-          ? { href: "/img/brand/graphql-brand-assets.zip" }
-          : { className: "cursor-not-allowed text-gray-500 dark:text-gray-400" })}
-      >
-          Download Logo Files
-      </a>
-      <a
-        {...(agree
-          ? { href: "mailto:info@graphql.org?subject=Trademark%20Request" }
-          : { className: "cursor-not-allowed text-gray-500 dark:text-gray-400" })}
-      >
-          Request Permission
-      </a>
-    </div>
-  );
-}
+<AgreeActions client:visible />

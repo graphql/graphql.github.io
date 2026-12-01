@@ -2,7 +2,7 @@
 
 import { ReactElement, useEffect, useState } from "react"
 import { clsx } from "clsx"
-import { usePathname } from "next/navigation"
+import { PathnameProvider, usePathname } from "@/lib/navigation"
 
 import { Badge } from "@/app/conf/_components/badge"
 
@@ -17,7 +17,19 @@ export interface NavbarProps {
   location?: React.ReactNode
 }
 
-export function Navbar({ links, date, location }: NavbarProps): ReactElement {
+/** Island root: `<Navbar pathname={Astro.url.pathname} client:paint />`. */
+export function Navbar({
+  pathname,
+  ...props
+}: NavbarProps & { pathname: string }): ReactElement {
+  return (
+    <PathnameProvider pathname={pathname}>
+      <NavbarContent {...props} />
+    </PathnameProvider>
+  )
+}
+
+function NavbarContent({ links, date, location }: NavbarProps): ReactElement {
   const pathname = usePathname()
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false)
 

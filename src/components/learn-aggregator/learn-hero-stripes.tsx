@@ -32,6 +32,15 @@ export function LearnHeroStripes({
       }}
       {...rest}
     >
+      {/* The mask decides when the largest thing on the page appears: fetch it
+          alongside the stylesheet, as the landing page hero does. */}
+      <link
+        rel="preload"
+        as="image"
+        href={blurBean.src}
+        type="image/webp"
+        fetchPriority="high"
+      />
       <StripesDecoration
         evenClassName="bg-[linear-gradient(180deg,var(--start-1)_-80%,var(--end-1)_102%)]"
         oddClassName="bg-[linear-gradient(180deg,var(--start-2)_-80%,var(--end-2)_102%)]"

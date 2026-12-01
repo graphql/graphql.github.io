@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/day/2026",
+      "destination": "/day/",
+      "permanent": false
+    },
+    {
       "source": "/graphql-js",
       "destination": "https://graphql-js.org",
       "permanent": true
@@ -684,6 +689,29 @@
       "source": "/blog/2026-06-19-graphql-embedding-model-for-agents/",
       "destination": "/blog/2026-07-17-graphql-embedding-model-for-agents",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/swapi-graphql/:path*",
+      "destination": "https://swapi-graphql.netlify.app/:path*"
+    },
+    {
+      "source": "/graphql",
+      "destination": "https://swapi-graphql.netlify.app/graphql"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/graphql",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, OPTIONS"
+        },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type" }
+      ]
     }
   ]
 }

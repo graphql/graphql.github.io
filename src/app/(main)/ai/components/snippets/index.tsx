@@ -1,22 +1,22 @@
 "use client"
 
-import { Code } from "nextra/components"
+import { Code } from "@/components/docs/code"
 
 import { Pre } from "@/components/pre"
 
-import NumbersIntrospection from "./numbers-introspection.mdx"
-import NumbersResponse from "./numbers-response.mdx"
-import NumbersSchema from "./numbers-schema.mdx"
-import StepIntrospection from "./step-introspection.mdx"
-import StepPrompt from "./step-prompt.mdx"
-import StepQuery from "./step-query.mdx"
-import StepResponse from "./step-response.mdx"
-import UseCaseAgents from "./use-case-agents.mdx"
-import UseCaseMcp from "./use-case-mcp.mdx"
-import UseCaseRag from "./use-case-rag.mdx"
-import WhyComposable from "./why-composable.mdx"
-import WhySelfDescribing from "./why-self-describing.mdx"
-import WhyStronglyTyped from "./why-strongly-typed.mdx"
+import NumbersIntrospection from "./numbers-introspection.mdx?react"
+import NumbersResponse from "./numbers-response.mdx?react"
+import NumbersSchema from "./numbers-schema.mdx?react"
+import StepIntrospection from "./step-introspection.mdx?react"
+import StepPrompt from "./step-prompt.mdx?react"
+import StepQuery from "./step-query.mdx?react"
+import StepResponse from "./step-response.mdx?react"
+import UseCaseAgents from "./use-case-agents.mdx?react"
+import UseCaseMcp from "./use-case-mcp.mdx?react"
+import UseCaseRag from "./use-case-rag.mdx?react"
+import WhyComposable from "./why-composable.mdx?react"
+import WhySelfDescribing from "./why-self-describing.mdx?react"
+import WhyStronglyTyped from "./why-strongly-typed.mdx?react"
 
 const components = { pre: Pre, code: Code }
 

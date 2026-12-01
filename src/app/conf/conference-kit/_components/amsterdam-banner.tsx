@@ -7,7 +7,7 @@ import amsterdamImage from "./amsterdam.png"
 import { BannerFrame } from "./banner-frame"
 import { QRCodeSVG } from "./qr-code"
 import { BlobStripes } from "./blob-stripes"
-import Image from "next/image"
+import Image from "@/lib/image"
 import { GraphQLWordmarkLogo } from "@/icons"
 
 export function AmsterdamBanner() {

@@ -1,5 +1,4 @@
-import { notFound } from "next/navigation"
-import { Metadata } from "next"
+import type { Metadata } from "@/lib/metadata"
 import { findBestMatch } from "string-similarity"
 import clsx from "clsx"
 import { getEventTitle } from "./_event_title"
@@ -23,7 +22,7 @@ export function generateMetadata({ params }: SessionProps): Metadata {
     event.event_type,
     event.audience,
     event.event_subtype,
-    ...event.speakers!.map(s => s.name),
+    ...(event.speakers || []).map(s => s.name),
   ].filter(Boolean)
 
   return {
@@ -36,8 +35,11 @@ export function generateMetadata({ params }: SessionProps): Metadata {
   }
 }
 
+// Every session, with speakers or without: the schedule links to all of them.
+// (These used to be the pages built ahead of time, and the rest were rendered
+// on request.)
 export function generateStaticParams() {
-  return schedule.filter(s => s.speakers).map(s => ({ id: s.id }))
+  return schedule.map(s => ({ id: s.id }))
 }
 
 const Tag = ({
@@ -59,10 +61,13 @@ const Tag = ({
   )
 
 export default function SessionPage({ params }: SessionProps) {
-  const event = schedule.find(s => s.id === params.id)
-  if (!event) {
-    notFound()
+  const session = schedule.find(s => s.id === params.id)
+  if (!session) {
+    throw new Error(`Session "${params.id}" not found`)
   }
+  // A copy: its speakers are replaced with their profiles below, and
+  // `schedule` is shared by every page of the build.
+  const event = { ...session }
 
   event.speakers = (event.speakers || []).map(speaker => {
     const s = speakers.find(s => s.username === speaker.username)

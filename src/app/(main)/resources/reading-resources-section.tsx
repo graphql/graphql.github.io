@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/lib/link"
 
 import { Button } from "@/app/conf/_design-system/button"
 import { Eyebrow } from "@/_design-system/eyebrow"

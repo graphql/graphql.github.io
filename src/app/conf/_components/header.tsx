@@ -7,22 +7,24 @@ import {
   useEffect,
   useState,
 } from "react"
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 import { HamburgerIcon, CrossIcon, GraphQLLogo } from "@/icons"
 import { clsx } from "clsx"
-import { usePathname } from "next/navigation"
 import { Badge } from "./badge"
 
 export function Header({
+  pathname,
   links,
   logo,
   is2025,
 }: {
+  /** This is an island: the layout passes `Astro.url.pathname`. */
+  pathname: string
   links: { href: string; children: React.ReactNode; "aria-disabled"?: true }[]
-  logo: ReactNode
+  /** The layout's `logo` slot. */
+  logo?: ReactNode
   is2025?: boolean
 }): ReactElement {
-  const pathname = usePathname()
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false)
 
   const handleDrawerClick = useCallback(() => {

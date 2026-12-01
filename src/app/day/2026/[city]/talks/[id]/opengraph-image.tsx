@@ -1,11 +1,5 @@
 import { findDayTalk, getDayTalkParams } from "../../../day-events"
 import { TalkOpengraphImage } from "../../../components/og-images/talk-opengraph-image"
-export {
-  contentType,
-  size,
-} from "../../../components/og-images/talk-opengraph-image"
-
-export const dynamicParams = false
 
 export function generateStaticParams() {
   return getDayTalkParams()

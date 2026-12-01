@@ -1,6 +1,5 @@
 import { describe, it } from "node:test"
 import { strict as assert } from "node:assert"
-import { NextRequest } from "next/server"
 
 import { GET } from "./route"
 
@@ -8,7 +7,7 @@ import contributorData from "../../../../scripts/sync-landing-schema/data.json"
 
 describe("Contributors API", () => {
   it("returns 400 when project parameter is missing", async () => {
-    const request = new NextRequest("http://localhost:3000/api/contributors")
+    const request = new Request("http://localhost:3000/api/contributors")
     const response = await GET(request)
 
     assert.strictEqual(response.status, 400)
@@ -19,7 +18,7 @@ describe("Contributors API", () => {
   })
 
   it("returns contributors data for synced project", async () => {
-    const request = new NextRequest(
+    const request = new Request(
       "http://localhost:3000/api/contributors?project=GraphQL",
     )
     const response = await GET(request)
@@ -46,7 +45,7 @@ describe("Contributors API", () => {
   })
 
   it("returns empty array for a project we don't have data for", async () => {
-    const request = new NextRequest(
+    const request = new Request(
       "http://localhost:3000/api/contributors?project=NonExistent",
     )
     const response = await GET(request)
@@ -59,7 +58,7 @@ describe("Contributors API", () => {
   })
 
   it("respects first parameter for pagination", async () => {
-    const request = new NextRequest(
+    const request = new Request(
       "http://localhost:3000/api/contributors?project=GraphQL&first=2",
     )
     const response = await GET(request)
@@ -93,7 +92,7 @@ describe("Contributors API", () => {
     // Get first contributor's ID to use as cursor
     const firstContributorId = sortedExpected[0].id
 
-    const request = new NextRequest(
+    const request = new Request(
       `http://localhost:3000/api/contributors?project=GraphQL&first=2&after=${firstContributorId}`,
     )
     const response = await GET(request)

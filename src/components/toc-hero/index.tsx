@@ -6,7 +6,7 @@ export interface TocHeroProps {
   heading: string
   text: React.ReactNode
   children: React.ReactNode
-  decoration: React.ReactNode
+  decoration?: React.ReactNode
   className?: string
 }
 export function TocHero({

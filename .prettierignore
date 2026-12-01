@@ -1,12 +1,22 @@
 public/
 pnpm-lock.yaml
 *.mdx
-!src/pages/blog/2024-04-11-announcing-new-graphql-website/index.mdx
-!src/pages/blog/2024-08-15-graphql-local-initiative.mdx
-!src/pages/community/foundation/community-grant.mdx
-!src/pages/blog/2025-05-31-graphiql-4/index.mdx
-!src/pages/blog/2025-06-10-graphiql-5/index.mdx
-!src/pages/blog/2025-06-19-multioption-inputs-with-oneof/index.mdx
+!src/content/blog/2024-04-11-announcing-new-graphql-website/index.mdx
+!src/content/blog/2024-08-15-graphql-local-initiative.mdx
+!src/content/community/foundation/community-grant.mdx
+!src/content/blog/2025-05-31-graphiql-4/index.mdx
+!src/content/blog/2025-06-10-graphiql-5/index.mdx
+!src/content/blog/2025-06-19-multioption-inputs-with-oneof/index.mdx
 *.jpg
 
 scripts/**/*.json
+
+# build output
+dist/
+.astro/
+.vercel/
+benchmarks/.out/
+
+# local agent worktrees
+.claude/
+benchmarks/results/

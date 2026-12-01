@@ -1,4 +1,4 @@
-import Image, { StaticImageData } from "next/image"
+import Image, { StaticImageData } from "@/lib/image"
 import clsx from "clsx"
 
 import { Marquee } from "@/app/conf/_design-system/marquee"

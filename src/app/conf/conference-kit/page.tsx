@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+import type { Metadata } from "@/lib/metadata"
 import { withSocialImage } from "@/social-metadata"
 
 import { Button } from "../_design-system/button"

@@ -13,19 +13,18 @@ import { CommonQuestionsSection } from '../../components/learn-aggregator/common
 import { TrainingCoursesSection } from '../../components/learn-aggregator/training-courses'
 import { LookingForMore } from "../../components/looking-for-more"
 
+{/*
+  JSX handed to a component as a prop is written as a named slot here:
+  `<Fragment slot="text">` arrives as the `text` prop.
+
+  Keep slot content on one line: MDX turns text on its own lines into
+  paragraphs.
+*/}
+
 <NavbarFixed />
-<TocHero
-  className="mb-4 lg:mb-8"
-  heading="Learn GraphQL"
-  text={
-    <>
-    Get hands-on with the fundamentals of GraphQL. Start with the basics and see how it compares to other technologies.
-    <br className='max-lg:hidden' />{" "}
-    Then move on to best practices for designing better APIs.
-    </>
-  }
-  decoration={<LearnHeroStripes />}
->
+<TocHero className="mb-4 lg:mb-8" heading="Learn GraphQL">
+  <Fragment slot="text">Get hands-on with the fundamentals of GraphQL. Start with the basics and see how it compares to other technologies.<br className='max-lg:hidden' />{" "}Then move on to best practices for designing better APIs.</Fragment>
+  <LearnHeroStripes slot="decoration" />
   <Button href="/learn/introduction" className="lg:w-fit">
     Start with the basics
   </Button>
@@ -35,49 +34,42 @@ import { LookingForMore } from "../../components/looking-for-more"
   />
 </TocHero>
 
-<TeaserSection 
+<TeaserSection
+  client:visible
   id="learn-graphql"
   eyebrow="Learn GraphQL"
   title="Getting started with GraphQL"
   description=
     "In this tutorial-style introduction to GraphQL, you'll learn the core concepts that power every GraphQL API. Follow a step-by-step path from basic queries to advanced features."
-  cta={
-    <Button href="/learn/introduction" className='md:w-fit'>
-      Start learning
-    </Button>
-  }
   firstIconsEager
   items={pagesBySection["getting-started"]}
-/>
+>
+  <Button slot="cta" href="/learn/introduction" className='md:w-fit'>Start learning</Button>
+</TeaserSection>
 
 <TeaserSection
+  client:visible
   id="best-practices"
   eyebrow="Best practices"
   title="Practical guidelines"
   description=
     "Here you'll explore real-world strategies for designing and operating GraphQL APIs. These guides will help you build for scale and safety."
-  cta={
-    <Button href="/learn/best-practices" className='md:w-fit'>
-      Explore all best practices
-    </Button>
-  }
   items={pagesBySection["best-practices"]}
-/>
-
+>
+  <Button slot="cta" href="/learn/best-practices" className='md:w-fit'>Explore all best practices</Button>
+</TeaserSection>
 
 <TeaserSection
+  client:visible
   id="schema-governance"
   eyebrow="Schema governance"
   title="Schema governance"
   description=
     "A healthy GraphQL API starts with a well-governed schema. Learn how to put review processes and automated checks in place so your schema stays consistent, safe, and easy to evolve as your team grows."
-  cta={
-    <Button href="/learn/schema-review" className='md:w-fit'>
-      Explore schema governance
-    </Button>
-  }
   items={pagesBySection["schema-governance"]}
-/>
+>
+  <Button slot="cta" href="/learn/schema-review" className='md:w-fit'>Explore schema governance</Button>
+</TeaserSection>
 
 <TrainingCoursesSection id="tutorials" />
 
@@ -90,4 +82,3 @@ import { LookingForMore } from "../../components/looking-for-more"
     { href: "/community", label: "Community" },
   ]}
 />
-

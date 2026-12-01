@@ -5,17 +5,13 @@ async function findEditorByContent(
   page: Page,
   searchText: string,
 ): Promise<Locator> {
-  const editors = page.locator(".cm-editor")
-
-  for (let i = 0; i < (await editors.count()); i++) {
-    const editor = editors.nth(i)
-    const content = await editor.textContent()
-    if (content && content.includes(searchText)) {
-      return editor
-    }
-  }
-
-  throw new Error(`Could not find GraphQL editor containing "${searchText}"`)
+  // Editors are hydrated after the page has painted: wait for the one we want.
+  const editor = page
+    .locator(".cm-editor")
+    .filter({ hasText: searchText })
+    .first()
+  await editor.waitFor({ timeout: 10000 })
+  return editor
 }
 
 async function typeInQuery(

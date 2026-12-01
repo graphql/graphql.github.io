@@ -174,7 +174,7 @@ export function extractDocumentationExample(source: string, path: string) {
 
 export async function getDocumentationContent(path: string) {
   if (!/^\/(learn|faq)(\/[a-z0-9-]+)*\/$/.test(path)) return null
-  const stem = join(process.cwd(), "src/pages", path.slice(1, -1))
+  const stem = join(process.cwd(), "src/content", path.slice(1, -1))
   let source: string | undefined
   for (const file of [`${stem}.mdx`, join(stem, "index.mdx")]) {
     try {

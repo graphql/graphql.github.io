@@ -103,12 +103,6 @@ export default {
       timestamp: false,
     },
   },
-  tags: {
-    display: "children",
-    theme: {
-      layout: "raw",
-    },
-  },
   ai: {
     type: "page",
     title: <AIEmphasis>AI</AIEmphasis>,

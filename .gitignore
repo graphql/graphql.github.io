@@ -73,3 +73,9 @@ social-banners/
 
 # Personal, per-developer agent instructions
 CLAUDE.local.md
+
+# astro
+dist/
+.astro/
+.vercel/
+benchmarks/.out/

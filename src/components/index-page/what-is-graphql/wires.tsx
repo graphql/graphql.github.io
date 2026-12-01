@@ -12,7 +12,7 @@ import {
 } from "react"
 import { throttle } from "@/app/conf/_design-system/utils/throttle"
 
-import { Code } from "nextra/components"
+import { Code } from "@/components/docs/code"
 
 import { Pre } from "@/components/pre"
 
@@ -27,8 +27,8 @@ import {
   ModemIcon,
   ServerIcon,
 } from "./icons"
-import QueryMdx from "./api-gateway-query.mdx"
-import ResponseMdx from "./api-gateway-response.mdx"
+import QueryMdx from "./api-gateway-query.mdx?react"
+import ResponseMdx from "./api-gateway-response.mdx?react"
 import styles from "./wires.module.css"
 
 const bigScreenClientEdges = [

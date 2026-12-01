@@ -1,0 +1,178 @@
+---
+import { Breadcrumbs } from "@/_design-system/breadcrumbs"
+import { BenefitsSection } from "@/app/(main)/community/events/benefits-section"
+import { BringGraphQLToYourCommunity } from "@/app/(main)/community/events/bring-graphql-to-your-community"
+import blurBean from "@/app/(main)/community/events/events-blur-bean.webp"
+import { EventsList } from "@/app/(main)/community/events/events-list"
+import { GalleryStrip } from "@/app/(main)/community/events/gallery-strip"
+import { getAllEvents } from "@/app/(main)/community/events/get-all-events"
+import { GetYourMeetupNoticedSection } from "@/app/(main)/community/events/get-your-meetup-noticed-section"
+import { MeetupsMap } from "@/app/(main)/community/events/meetups-map"
+import { SubscribeToRssLink } from "@/app/(main)/community/events/subscribe-to-rss-link"
+import { Button } from "@/app/conf/_design-system/button"
+import { StripesDecoration } from "@/app/conf/_design-system/stripes-decoration"
+import { NavbarFixed } from "@/components/navbar/navbar-fixed"
+import { TocHero, TocHeroContents } from "@/components/toc-hero"
+import MainLayout from "@/layouts/main-layout.astro"
+import { withSocialImage } from "@/social-metadata"
+
+const ISSUE_TEMPLATE_LINK =
+  "https://github.com/graphql/community-wg/issues/new?assignees=&labels=event&template=event-submission.yml"
+
+const { upcomingEvents, pastEvents } = await getAllEvents()
+
+// The lists are hydrated, so their events are serialized into the page: send
+// calendar events without their descriptions, which the lists do not show.
+const [upcoming, past] = [upcomingEvents.toReversed(), pastEvents].map(events =>
+  events.map(event =>
+    "start" in event
+      ? {
+          id: event.id,
+          summary: event.summary,
+          location: event.location,
+          start: event.start,
+          end: event.end,
+          htmlLink: event.htmlLink,
+          updated: event.updated,
+          type: event.type,
+          hostedBy: event.hostedBy,
+        }
+      : event,
+  ),
+)
+---
+
+<MainLayout
+  metadata={withSocialImage("/community/events/", {
+    title: "Events",
+    description:
+      "Connect with the GraphQL community through events and meetups around the world.",
+  })}
+>
+  <NavbarFixed />
+  <TocHero
+    heading="Events"
+    text="Connect with the GraphQL community through events and meetups around the world."
+  >
+    <div
+      slot="decoration"
+      role="presentation"
+      class="pointer-events-none absolute inset-0 overflow-visible [--end-1:hsl(var(--color-sec-base))] [--end-2:hsl(var(--color-sec-light))] [--start-1:hsl(var(--color-sec-lighter))] [--start-2:hsl(var(--color-sec-dark))] dark:[--end-1:hsl(var(--color-neu-50))] dark:[--end-2:hsl(var(--color-sec-dark)/.5)] dark:[--start-1:hsl(var(--color-sec-darker))] dark:[--start-2:hsl(var(--color-sec-dark))]"
+      style={{
+        maskImage: `url(${blurBean.src})`,
+        WebkitMaskImage: `url(${blurBean.src})`,
+        maskSize: "2200px 100%",
+        WebkitMaskSize: "2200px 100%",
+        maskPosition: "50% -100px",
+        maskRepeat: "no-repeat",
+        WebkitMaskRepeat: "no-repeat",
+      }}
+    >
+      <StripesDecoration
+        evenClassName="bg-[linear-gradient(180deg_in_hsl,var(--start-1)_-288px,var(--end-1)_100%)]"
+        oddClassName="bg-[linear-gradient(180deg,var(--start-2)_-288px,var(--end-2)_100%)]"
+      />
+    </div>
+    <TocHeroContents
+      className="max-w-screen-md"
+      sections={[
+        "Upcoming events",
+        "Meetups",
+        { name: "Past events", href: "#past-events" },
+        "Events gallery",
+        "Benefits of getting involved",
+        "Get your meetup noticed",
+      ]}
+    />
+  </TocHero>
+  <div class="gql-container">
+    <div class="gql-section xl:mt-8">
+      <Breadcrumbs
+        activePath={[
+          {
+            name: "Community",
+            title: "Community",
+            route: "/community",
+            type: "page",
+            children: [],
+            frontMatter: {},
+          },
+          {
+            name: "Events",
+            title: "Events",
+            route: "/community/events",
+            type: "page",
+            children: [],
+            frontMatter: {},
+          },
+        ]}
+      />
+    </div>
+
+    {upcoming.length > 0 && (
+      <section class="gql-section" id="upcoming-events">
+        <header class="mb-6 flex w-full gap-4 max-md:flex-col lg:mb-12 lg:gap-6">
+          <div class="flex-1">
+            <h2 class="typography-h2">Upcoming events</h2>
+            <p class="typography-body-md col-start-1 mt-4 lg:mt-6">
+              See what’s coming up across the GraphQL ecosystem.
+            </p>
+          </div>
+          <Button
+            className="w-fit self-end max-md:hidden lg:row-span-2"
+            href={ISSUE_TEMPLATE_LINK}
+          >
+            Add a new event
+          </Button>
+        </header>
+        {/* Hydrated: filters, near the top of the page. */}
+        <EventsList events={upcoming} client:paint>
+          <SubscribeToRssLink />
+        </EventsList>
+        <Button className="mt-6 md:hidden" href={ISSUE_TEMPLATE_LINK}>
+          Add a new event
+        </Button>
+      </section>
+    )}
+
+    <BringGraphQLToYourCommunity />
+
+    <section class="gql-section" id="meetups">
+      <h2 class="typography-h2">Meetups</h2>
+      <p class="typography-body-md mt-6">
+        Find and join local GraphQL meetups happening around the world. Select a
+        city to explore upcoming events.
+      </p>
+
+      {/*
+        Hydrated: the WebGL map and the list of cities drive each other. It
+        starts loading a little before it scrolls into view, so readers arrive
+        at a map rather than at its placeholder.
+      */}
+      <MeetupsMap client:visible={{ rootMargin: "600px" }} />
+    </section>
+
+    <section class="gql-section" id="past-events">
+      <h2 class="typography-h2">Past events</h2>
+      <p class="typography-body-md my-6 lg:mb-12">
+        A look back at how the GraphQL community connects and grows together.
+      </p>
+      {/* Hydrated after first paint: ready by the time a reader gets this far down. */}
+      <EventsList events={past} client:paint />
+    </section>
+
+    <h2 class="typography-h2 text-center">Event gallery</h2>
+    <p class="typography-body-md mt-6 text-center">
+      A look back at what’s been happening.
+    </p>
+    {/* Hydrated: the year buttons swap the photos, and the strip can be dragged. */}
+    <GalleryStrip
+      className="[&>:first-child]:mx-auto"
+      id="events-gallery"
+      client:visible
+    />
+
+    <BenefitsSection id="benefits-of-getting-involved" />
+    <GetYourMeetupNoticedSection id="get-your-meetup-noticed" />
+  </div>
+</MainLayout>

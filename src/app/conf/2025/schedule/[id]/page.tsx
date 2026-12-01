@@ -1,9 +1,6 @@
 import React from "react"
-import { notFound } from "next/navigation"
-import { Metadata } from "next"
+import type { Metadata } from "@/lib/metadata"
 import clsx from "clsx"
-
-import { metadata as layoutMetadata } from "@/app/conf/2023/layout"
 
 import { speakers, schedule } from "../../_data"
 import { ScheduleSession } from "../../../2023/types"
@@ -11,16 +8,16 @@ import { ScheduleSession } from "../../../2023/types"
 import { findVideo, SessionVideo } from "./session-video"
 import { NavbarPlaceholder } from "../../components/navbar"
 import { BackLink } from "../_components/back-link"
-import { getEventTitle, HERO_MARQUEE_ITEMS } from "../../utils"
+import { getEventTitle } from "../../utils"
 import { PinIcon } from "@/app/conf/_design-system/pixelarticons/pin-icon"
 import { CalendarIcon } from "@/app/conf/_design-system/pixelarticons/calendar-icon"
 import { SpeakerCard } from "../../components/speaker-card"
 import { Anchor } from "@/app/conf/_design-system/anchor"
-import { MarqueeRows } from "../../components/marquee-rows"
 import { GET_TICKETS_LINK } from "../../links"
 import { CtaCardSection } from "../../components/cta-card-section"
 import { Button } from "@/app/conf/_design-system/button"
 import { SessionTags } from "../../components/session-tags"
+import { metadata as layoutMetadata } from "../../layout-metadata"
 import { formatDescription } from "./format-description"
 import { formatBlockTime } from "../_components/format-block-time"
 import DownloadIcon from "@/app/conf/_design-system/pixelarticons/download.svg?svgr"
@@ -38,13 +35,29 @@ export function generateMetadata({ params }: SessionProps): Metadata {
     event.event_type,
     event.audience,
     event.event_subtype,
-    ...(event.speakers || []).map(s => s.name),
+    // The names as the page shows them, from the list of speakers.
+    ...(event.speakers || []).map(
+      ({ username, name }) =>
+        speakers.find(s => s.username === username)?.name ?? name,
+    ),
   ].filter(Boolean)
 
   return {
     title: event.name,
     description: event.description,
-    keywords: [...layoutMetadata.keywords, ...keywords],
+    // The 2023 layout's keywords, as these pages have always had.
+    keywords: ["GraphQL", "GraphQLConf", "GraphQLConf 2023", ...keywords],
+    openGraph: {
+      ...layoutMetadata.openGraph,
+      images: [
+        {
+          url: `/conf/2025/schedule/${params.id}/opengraph-image.png`,
+          width: 1200,
+          height: 630,
+          type: "image/png",
+        },
+      ],
+    },
   }
 }
 
@@ -52,11 +65,21 @@ export function generateStaticParams() {
   return schedule.filter(s => s.id).map(s => ({ id: s.id }))
 }
 
-export default function SessionPage({ params }: SessionProps) {
-  const session = schedule.find(s => s.id === params.id)
-  if (!session) {
-    notFound()
+export default function SessionPage({
+  params,
+  marquee,
+}: SessionProps & {
+  /** The hydrated `<MarqueeRows>`, passed as a slot by the route. */
+  marquee?: React.ReactNode
+}) {
+  const scheduled = schedule.find(s => s.id === params.id)
+  if (!scheduled) {
+    throw new Error(`Session "${params.id}" not found`)
   }
+
+  // A copy, because its speakers are replaced below and the schedule is shared
+  // with every other page rendered in the same build.
+  const session = { ...scheduled }
 
   session.speakers = (session.speakers || []).map(speaker => {
     const s = speakers.find(s => s.username === speaker.username)
@@ -177,9 +200,7 @@ export default function SessionPage({ params }: SessionProps) {
                 Sold out
               </Button>
             </CtaCardSection>
-            <div className="py-8">
-              <MarqueeRows variant="secondary" items={HERO_MARQUEE_ITEMS} />
-            </div>
+            <div className="py-8">{marquee}</div>
           </div>
         </div>
       </main>
@@ -287,7 +308,9 @@ function SessionDescription({ session }: { session: ScheduleSession }) {
   return (
     <div className="mt-8 flex gap-4 px-2 pb-8 max-lg:flex-col sm:px-3 lg:mt-16 lg:gap-8 xl:pb-16">
       <h3 className="typography-h2 min-w-[320px]">Session description</h3>
-      <p
+      {/* Not a `p`: descriptions can contain lists, and the HTML parser ends a
+          paragraph at the first `<ul>`. */}
+      <div
         className="typography-body-lg whitespace-pre-wrap"
         dangerouslySetInnerHTML={{
           // the description was partially sanitized when syncinc data from sched

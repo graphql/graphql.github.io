@@ -66,16 +66,11 @@ const sponsorSilver: Sponsor[] = [
     icon: (props: React.HTMLAttributes<HTMLDivElement>) => (
       <div {...props} className={clsx(props.className, "relative size-full")}>
         <img
-          src={
-            new URL("/public/img/conf/Sponsors/Meta.svg", import.meta.url).href
-          }
+          src={"/img/conf/Sponsors/Meta.svg"}
           className="absolute inset-0 size-full object-cover dark:hidden"
         />
         <img
-          src={
-            new URL("/public/img/conf/Sponsors/Meta-dark.svg", import.meta.url)
-              .href
-          }
+          src={"/img/conf/Sponsors/Meta-dark.svg"}
           className="absolute inset-0 hidden size-full object-cover dark:block"
         />
       </div>

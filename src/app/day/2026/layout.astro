@@ -1,0 +1,25 @@
+---
+import type { Metadata } from "@/lib/metadata"
+
+import DayLayout from "../layout.astro"
+
+interface Props {
+  metadata?: Metadata
+}
+
+const layoutMetadata: Metadata = {
+  description:
+    "GraphQL Day @ FOST — community-organized GraphQL events at Future of Software Technologies conferences worldwide.",
+  // Was `absolute: ""`. `resolveMetadata` reads `template` only next to
+  // `default`, and every page under this layout sets a title.
+  title: {
+    default: "",
+    template: "%s | GraphQL Day 2026",
+  },
+  keywords: ["GraphQL", "GraphQL Day", "FOST", "Conference", "2026"],
+}
+---
+
+<DayLayout metadata={[layoutMetadata, Astro.props.metadata]}>
+  <slot />
+</DayLayout>

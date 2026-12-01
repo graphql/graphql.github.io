@@ -1,7 +1,7 @@
 /**
  * Renders the /conf/conference-kit/ banners as high-res PNGs and packages
  * them into public/conference-kit/conference-kit.zip. Expects a dev/prod server to
- * already be running on $URL (default http://localhost:3000) — invoke after
+ * already be running on $URL (default http://localhost:4321) — invoke after
  * `pnpm dev` is up, or against a `pnpm start` instance. Override SCALE for
  * print-grade output. SCALE=11 is the practical maximum: headless Chromium's
  * compositor caps GPU textures at 16 384 px, and the banner height at SCALE=12
@@ -22,7 +22,7 @@ import { chromium } from "playwright"
 
 const exec = promisify(execFile)
 
-const URL = process.env.URL ?? "http://localhost:3000"
+const URL = process.env.URL ?? "http://localhost:4321"
 const PAGE = `${URL}/conf/conference-kit/`
 const PUBLIC_DIR = path.resolve(process.cwd(), "public/conference-kit")
 const SCALE = Number(process.env.SCALE ?? 11)

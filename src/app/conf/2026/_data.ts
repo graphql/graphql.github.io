@@ -1,18 +1,20 @@
-import "server-only"
-
 import { SchedSpeaker, ScheduleSession } from "@/app/conf/2023/types"
 import { readSpeakers } from "../_api/sched-data"
 
-const speakersData = require("../../../../scripts/sync-sched/speakers.json")
+import speakersData from "../../../../scripts/sync-sched/speakers.json"
+import schedule2023 from "../../../../scripts/sync-sched/schedule-2023.json"
+import schedule2024 from "../../../../scripts/sync-sched/schedule-2024.json"
+import schedule2025 from "../../../../scripts/sync-sched/schedule-2025.json"
+import schedule2026 from "../../../../scripts/sync-sched/schedule-2026.json"
+
 const equalitySets: string[][] = speakersData.equal || []
 
-export const schedule: ScheduleSession[] =
-  require("../../../../scripts/sync-sched/schedule-2026.json").map(
-    (session: ScheduleSession) => ({
-      ...session,
-      hasSlides: session.files?.length ? "Yes" : "No",
-    }),
-  )
+export const schedule: ScheduleSession[] = (
+  schedule2026 as unknown as ScheduleSession[]
+).map(session => ({
+  ...session,
+  hasSlides: session.files?.length ? "Yes" : "No",
+}))
 
 type SpeakerUsername = SchedSpeaker["username"]
 
@@ -37,15 +39,9 @@ export const previousEditionSessions = new Map<
   ScheduleSession[]
 >()
 
-{
-  const schedule2023 = require("../../../../scripts/sync-sched/schedule-2023.json")
-  const schedule2024 = require("../../../../scripts/sync-sched/schedule-2024.json")
-  const schedule2025 = require("../../../../scripts/sync-sched/schedule-2025.json")
-
-  collectSessionsFromPreviousYears(schedule2023)
-  collectSessionsFromPreviousYears(schedule2024)
-  collectSessionsFromPreviousYears(schedule2025)
-}
+collectSessionsFromPreviousYears(schedule2023 as unknown as ScheduleSession[])
+collectSessionsFromPreviousYears(schedule2024 as unknown as ScheduleSession[])
+collectSessionsFromPreviousYears(schedule2025 as unknown as ScheduleSession[])
 
 function collectSessionsFromPreviousYears(schedule: ScheduleSession[]) {
   for (const session of schedule) {

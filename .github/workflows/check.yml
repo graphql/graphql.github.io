@@ -23,6 +23,9 @@ jobs:
       - name: Run Prettier Check
         run: pnpm format:check
 
+      - name: Type check
+        run: pnpm check
+
       - name: Validate code snippets
         run: pnpm validate:snippets
 

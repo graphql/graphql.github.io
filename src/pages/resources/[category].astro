@@ -1,0 +1,171 @@
+---
+import { Breadcrumbs } from "@/_design-system/breadcrumbs"
+import { BlogPostsSection } from "@/app/(main)/resources/[category]/blog-posts-section"
+import { CardsSection } from "@/app/(main)/resources/[category]/cards-section"
+import {
+  categoriesConfig,
+  sectionKindNames,
+} from "@/app/(main)/resources/[category]/categories-config"
+import { CategoryToolsLibrariesSection } from "@/app/(main)/resources/[category]/category-tools-libraries-section"
+import { CategoryWorkingGroups } from "@/app/(main)/resources/[category]/category-working-groups"
+import { DocsSection } from "@/app/(main)/resources/[category]/docs-section"
+import { ResourcesHero } from "@/app/(main)/resources/resources-hero"
+import { unsafeKeys } from "@/app/conf/_design-system/utils/unsafe-keys"
+import type { Item } from "@/components/docs/normalize-pages"
+import { LookingForMore } from "@/components/looking-for-more"
+import { NavbarFixed } from "@/components/navbar/navbar-fixed"
+import { TocHeroContents } from "@/components/toc-hero"
+import MainLayout from "@/layouts/main-layout.astro"
+import { getResourcesByTag } from "@/resources/data"
+import { groupByKind, topics, type Topic } from "@/resources/types"
+import { withSocialImage } from "@/social-metadata"
+
+export function getStaticPaths() {
+  return topics.map(category => ({ params: { category } }))
+}
+
+const category = Astro.params.category as Topic
+const config = categoriesConfig[category]
+
+const seenTitles = new Set<string>()
+const grouped = groupByKind(
+  (await getResourcesByTag(category)).filter(resource => {
+    const key = resource.title.trim().toLowerCase()
+    if (seenTitles.has(key)) return false
+    seenTitles.add(key)
+    return true
+  }),
+)
+
+let sections = unsafeKeys(config.sections)
+if (sections.length === 0) sections = Array.from(grouped.keys())
+
+const activePath: Item[] = [
+  { name: "Home", route: "/" },
+  { name: "Resource Hub", route: "/resources" },
+  { name: config.heading, route: "" },
+].map(item => ({
+  ...item,
+  title: item.name,
+  type: "page",
+  children: [],
+  frontMatter: {},
+}))
+
+const sectionClassName = "py-8 lg:py-16 xl:py-20 2xl:py-24"
+---
+
+<MainLayout
+  metadata={withSocialImage(`/resources/${category}/`, {
+    title: `${config.heading} Resources`,
+    description: config.subtitle,
+  })}
+>
+  <main class="gql-all-anchors-focusable">
+    <NavbarFixed />
+
+    <ResourcesHero heading={config.heading} text={config.subtitle}>
+      <TocHeroContents
+        sections={sections.map(
+          kind =>
+            sectionKindNames[kind] ??
+            `${kind[0].toUpperCase()}${kind.slice(1)}`,
+        )}
+        className="max-w-[360px] [&:has(li:nth-child(3))]:max-w-[600px]"
+      />
+    </ResourcesHero>
+
+    <section class="gql-container gql-section">
+      <Breadcrumbs activePath={activePath} />
+    </section>
+
+    {sections.map(kind => {
+      const resources = grouped.get(kind) ?? []
+
+      // "event" section uses working group meetings, not resources
+      if (kind !== "event" && resources.length === 0) return null
+
+      if (kind === "tools-and-libraries") {
+        return (
+          <CategoryToolsLibrariesSection
+            category={category}
+            className={sectionClassName}
+          />
+        )
+      }
+
+      if (kind === "blog") {
+        return (
+          // Hydrated: every card draws its cover pattern on a canvas. After
+          // first paint rather than when visible, so the covers are there on
+          // arrival.
+          <BlogPostsSection
+            client:paint
+            title={
+              config.sections.blog?.heading ?? "Insights from the community"
+            }
+            description={
+              config.sections.blog?.text ??
+              "Stay up to date with insights from the GraphQL community."
+            }
+            posts={resources.map(resource => {
+              if (!resource.date) {
+                throw new Error(`Resource ${resource.title} has no .date`)
+              }
+              if (!resource.author) {
+                throw new Error(`Resource ${resource.title} has no .author`)
+              }
+              return {
+                href: resource.url,
+                title: resource.title,
+                author: resource.author,
+                date: resource.date,
+                tags: resource.tags.filter(
+                  tag => tag !== "blog" && tag !== category,
+                ),
+              }
+            })}
+            className={sectionClassName}
+          />
+        )
+      }
+
+      if (kind === "docs") {
+        return (
+          config.sections.docs && (
+            <DocsSection
+              {...config.sections.docs}
+              className={sectionClassName}
+            />
+          )
+        )
+      }
+
+      if (kind === "event") {
+        return (
+          <CategoryWorkingGroups
+            category={category}
+            className={sectionClassName}
+          />
+        )
+      }
+
+      return (
+        <CardsSection
+          section={{ kind, resources }}
+          category={category}
+          className={sectionClassName}
+        />
+      )
+    })}
+
+    <LookingForMore
+      description="Discover even more ways to learn and connect with the GraphQL community."
+      links={[
+        { href: "/community", label: "Community" },
+        { href: "/learn", label: "Learn" },
+      ]}
+      className="my-8 lg:mb-16 lg:mt-12"
+    />
+  </main>
+</MainLayout>
