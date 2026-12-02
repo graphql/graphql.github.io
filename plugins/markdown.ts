@@ -294,11 +294,27 @@ const remarkImages = () => async (tree: any, file: any) => {
   )
 }
 
-/** Internal links written with a file extension: `./queries.mdx` → `./queries`. */
-const remarkStripMarkdownExtension = () => (tree: any) => {
+/**
+ * Links from one content file to another.
+ *
+ * A file extension is dropped (`./queries.mdx` → `./queries`), and a relative
+ * link is resolved against the file it is written in: in `learn/schema.mdx`,
+ * `./queries` means `/learn/queries`. Left as written, a browser would
+ * resolve it against the page's URL, `/learn/schema/`, and end up at
+ * `/learn/schema/queries`.
+ */
+const remarkContentLinks = () => (tree: any, file: any) => {
+  const source = file.path
+    ?.replaceAll("\\", "/")
+    .match(/\/src\/content\/(.+)\.mdx?$/)?.[1]
+  const page = source && "/" + source.replace(/(^|\/)index$/, "")
   visit(tree, "link", (node: any) => {
-    if (/^https?:\/\//.test(node.url)) return
+    if (/^([a-z][a-z\d+.-]*:|\/\/)/i.test(node.url)) return
     node.url = node.url.replace(/\.mdx?(?:(?=[#?])|$)/, "")
+    if (page && /^[^/#?]/.test(node.url)) {
+      const { pathname, search, hash } = new URL(node.url, `http://_${page}`)
+      node.url = pathname + search + hash
+    }
   })
 }
 
@@ -359,7 +375,7 @@ export function remarkPlugins({
     ...(islands ? [remarkImages] : []),
     remarkCustomHeadingId,
     remarkHeadings,
-    remarkStripMarkdownExtension,
+    remarkContentLinks,
   ]
 }
 
