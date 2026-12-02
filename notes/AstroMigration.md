@@ -111,6 +111,11 @@ and of
   remark and rehype plugins, Tailwind and Shiki all carry over.
 - **It is one system.** Content pages and hand-built pages share the same
   layouts, head and fonts. There is no second router to keep in step.
+- **It leaves more doors open.** The output is HTML files and one
+  server function, and Astro maintains adapters for four platforms. Next.js 14
+  can still be hosted in three places. The site stays on Vercel either way;
+  what was tested, and what was not, is under
+  [Where it can run](#where-it-can-run).
 - **It is where comparable sites have gone.**
   [Cloudflare's developer documentation](https://github.com/cloudflare/cloudflare-docs),
   [Express.js](https://github.com/expressjs/expressjs.com) and
@@ -138,7 +143,7 @@ and of
 | Search        | FlexSearch, built by Nextra                   | [Pagefind](https://pagefind.app), behind the same search box                                  |
 | Navigation    | Client-side routing                           | Ordinary page loads, prefetched on hover                                                      |
 | Routing       | Pages Router and App Router                   | One: `src/pages/`                                                                             |
-| Hosting       | Vercel                                        | Vercel; redirects still live in `vercel.json`                                                 |
+| Hosting       | Vercel                                        | Vercel; redirects, proxies and headers still live in `vercel.json`                            |
 | Commands      | `pnpm dev`, `pnpm build`, `pnpm start`        | The same three                                                                                |
 | Patches       | 3                                             | 1 (`mermaid-isomorphic`)                                                                      |
 | Sitemap, RSS  | `next-sitemap` (not served), `/blog/rss.xml`  | `/sitemap.xml` with 941 URLs, `/blog/rss.xml`                                                 |
@@ -148,6 +153,45 @@ folder name. For someone writing components, the one new idea is the island:
 a component is static HTML unless a page gives it a `client:*` directive. The
 rules are in [`CLAUDE.md`](../CLAUDE.md) and
 [`CONTRIBUTING.md`](../CONTRIBUTING.md).
+
+### Where it can run
+
+Nothing about hosting changes with this branch. What changes is what would be
+possible, so that was tried.
+
+| Host                         | Today (Next.js 14)                                                                                                                                                                                                                          | Branch (Astro 7)                                                                                                                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vercel                       | Yes                                                                                                                                                                                                                                         | Yes                                                                                                                                                                              |
+| A Node server                | Yes, all of it: [`next start`](https://nextjs.org/docs/app/guides/self-hosting) applies the redirects and proxies itself                                                                                                                    | Pages, images and endpoints (`pnpm start`). Pattern redirects and the two proxies are rules that Vercel applies; see [What it costs](#what-it-costs)                             |
+| Netlify                      | Through [Netlify's adapter](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/), which supports Next.js from 13.5                                                                                            | Built with Astro's adapter after changing one line of `astro.config.ts`. The build wrote 97 of our redirects to `_redirects`                                                     |
+| Cloudflare                   | No: [OpenNext](https://opennext.js.org/cloudflare) no longer supports Next.js 14                                                                                                                                                            | Not as it is. The build fails: the code that prepares images uses Sharp, which Cloudflare's runtime does not have                                                                |
+| Static hosts (GitHub Pages…) | No: a [static export](https://nextjs.org/docs/14/app/building-your-application/deploying/static-exports) supports neither redirects, rewrites, headers, the default image optimizer nor dynamic routes with a fallback, and we use all five | The pages already are plain files. Three endpoints, image resizing and the rules in `vercel.json` still need a server ([how to remove that](./AfterAstroMigration.md#5-hosting)) |
+
+What follows from that, and what does not:
+
+- **More options, yes.** Astro maintains
+  [adapters for Node.js, Netlify, Vercel and Cloudflare](https://docs.astro.build/en/guides/on-demand-rendering/)
+  and has [deploy guides](https://docs.astro.build/en/guides/deploy/) for 35
+  hosts.
+- **Cheaper, not shown.** What hosting costs depends on the plan the
+  Foundation is on, which this note does not know. The part that was measured
+  is the build: 38% less time and 30% less memory.
+- **Faster, not shown.** Both builds serve prerendered HTML from the same
+  CDN, and no other host was measured.
+- **What ties the site to Vercel is the same before and after:** 139
+  redirects, two proxies to another origin and a CORS rule in `vercel.json`,
+  and the image optimizer. They would have to be translated for any other
+  host. Netlify's redirects
+  [do not support status 307](https://docs.netlify.com/manage/routing/redirects/redirect-options/),
+  and Cloudflare's
+  [cannot proxy to another origin](https://developers.cloudflare.com/workers/static-assets/redirects/).
+- **Size matters on some hosts.** The site deploys as 744 MB in about 2,700
+  files, the largest 22 MiB. That is under
+  [GitHub Pages' 1 GB](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+  and
+  [Cloudflare's 25 MiB per file](https://developers.cloudflare.com/workers/platform/limits/),
+  and over
+  [Azure Static Web Apps' 500 MB](https://learn.microsoft.com/en-us/azure/static-web-apps/quotas).
 
 ## Measurements
 
@@ -334,11 +378,69 @@ For 22 pages, at desktop and mobile widths, in light and dark mode (88 pairs):
 **Pages and metadata.** `benchmarks/head-diff.ts` requested all 941 pages in
 the new sitemap from both builds and compared the status, the URL each ends
 up at, `<title>`, the canonical link, `<h1>`, the description, `robots`, and
-the Open Graph and Twitter tags. All 941 match in every field. The one thing
-the comparison ignores is a trailing slash: the 121 conference speaker pages
-whose ID contains a dot are served without one today and with one on the
-branch, like every other page. Each form redirects to the other, so existing
-links keep working.
+the Open Graph and Twitter tags. All 941 match in every field. It also
+compared the ids of the headings on each page, which is what a link ending in
+`#fields` points at: every id the current site has is there on the branch.
+(The branch adds one, on the title of 65 pages.)
+
+**Every path.** `benchmarks/route-diff.ts` does not trust a sitemap. It takes
+its list from the current site's own build: all 941 pages with and without a
+trailing slash, the 543 generated images and feeds, the 723 files in
+`public/`, the three endpoints, and the source of every redirect and proxy
+rule in `vercel.json`, 3,433 requests in all. It follows each one to where it
+ends, on the current build and on the branch as Vercel would route it, and
+compares status, final address, content type and, for files, the bytes.
+
+2,870 requests end in the same place. The other 563:
+
+- **539 social images** moved from `…/opengraph-image` to
+  `…/opengraph-image.png`. The old address redirects to the new one.
+- **10 requests for a conference session or speaker that does not exist**
+  answer 404. Today they answer 500.
+- **4 exist only as rules.** `/conf/attendee/…` answers 404 on both (the rule
+  is broken today), and `/conf/gallery/` reaches the same photo album through
+  a slightly different hop.
+- **3 are files the current site does not have:** `/sitemap.xml`,
+  `/404.html`, and `index.html` behind a page's address.
+- **7 are cosmetic:** the two feeds name their generator and build date,
+  `favicon.ico` gets a different but equivalent content type (twice),
+  `/day/2026` redirects from a rule instead of from the page (with and
+  without the slash), and `//learn/` is served where it used to redirect to
+  `/learn/`.
+
+The same requests, without the files in `public/`, were then made to
+graphql.org itself instead of a local build of it: 2,710 requests, of which
+2,147 end in the same place. The differences are the same groups, plus three
+addresses that answer 200 on the live site and 404 on the branch
+(`/_meta/`, `/learn/_meta/` and `/500/`, none of them a page).
+
+"As Vercel would route it" needs explaining. The local Node server cannot
+stand in for production here, because pattern redirects, the two proxies and
+the CORS rule are applied by Vercel, not by the site. So the branch was built
+for Vercel (`VERCEL=1`), and `benchmarks/vercel-emulator.ts` served the result
+through the routing table that `vercel build` would produce: the adapter's
+routes merged with `vercel.json` by Vercel's own
+[`@vercel/routing-utils`](https://github.com/vercel/vercel/tree/main/packages/routing-utils).
+It is an emulation, and what it cannot prove is listed under "Not yet
+verified".
+
+This check paid for itself. It found five things that every earlier check had
+missed, all fixed on the branch:
+
+- The public demo API at `/graphql`, the `/swapi-graphql` proxy and their CORS
+  headers would have answered 404. Their rules matched the address without a
+  trailing slash, and Astro's adapter adds the slash before they run.
+- For the same reason, `/foundation/…/` and `/graphql-js/…/` with a trailing
+  slash would have answered 404 instead of redirecting.
+- The 539 old social image addresses had no redirect.
+- Relative links in four content pages (`./requirements`) pointed one folder
+  too deep.
+- The sitemap listed 113 speaker pages at an address that redirects.
+
+**Links.** `benchmarks/link-check.ts` follows every internal link on every
+page. The branch has the same 11 broken links as the current site, no more and
+no fewer; they are listed in
+[what to do after](./AfterAstroMigration.md#links-that-lead-nowhere).
 
 **Tests.** The 117 unit tests pass. Of the 56 end-to-end tests, 53 pass on
 both builds and the same three fail on both; they are tests of the events
@@ -348,6 +450,10 @@ instant it has loaded; they now wait for that explicitly.
 **What is deliberately different.**
 
 - The site now serves `/sitemap.xml` (941 URLs). Today that URL is a 404.
+- Generated social images have a `.png` extension. The old addresses
+  redirect.
+- Nextra's `_meta` files are no longer reachable as pages (`/learn/_meta/`
+  answers 200 today).
 - Search is Pagefind.
 - Twenty 2023 session pages that had no speaker are now built ahead of time;
   an unknown session ID answers 404 where it used to answer 500.
@@ -395,18 +501,42 @@ This is not free, and some of it is permanent.
 - **No typed routes.** Next.js checked internal `href`s at build time
   (`typedRoutes`). Astro does not. `pnpm check:links` still checks the links
   in content.
+- **The local server is no longer the whole site.** `next start` applied
+  every redirect and proxy itself. `pnpm start` applies redirects for fixed
+  addresses only, and always with status 301; pattern redirects, the two
+  proxies and the CORS rule are applied by Vercel. To test those locally
+  there is `benchmarks/vercel-emulator.ts`.
+- **Addresses under `/_next/` stop existing.** They were never stable (they
+  change with the file and with Next.js), but another site or an old link
+  preview that points straight at one of our images there will lose it.
 
 ### Not yet verified
 
-These need a Vercel preview deployment, which the fork does not have:
+These need a Vercel preview deployment, which the fork does not have. One
+command checks the first two against it:
+`benchmarks/route-diff.ts --a https://graphql.org --b https://<preview>`.
 
-- `vercel.json` rewrites, headers and parameterised redirects behind the
-  Astro adapter. Fixed-path redirects are also built into the site and were
-  tested locally; the rest only exist at Vercel's edge.
+- **`vercel.json` behind the Astro adapter.** Vercel's build
+  [merges it](https://github.com/vercel/vercel/blob/main/packages/routing-utils/src/merge.ts)
+  with the routes the adapter writes, and the emulator does the same with the
+  same library. That is strong evidence, not a deployment. Vercel's Astro
+  guide also says that rewriting paths in `vercel.json` is
+  [not officially supported with Astro](https://vercel.com/docs/frameworks/frontend/astro),
+  while its rewrite documentation says rewrites to
+  [another origin work with every framework](https://vercel.com/docs/routing/rewrites);
+  ours are all of the second kind.
+- **The 113 speaker pages with a dot in their ID.** The adapter redirects
+  `/conf/2025/speakers/jane.doe/` to the address without the slash, which is
+  what Next.js does today, so these pages keep their address. Vercel then has
+  to serve `jane.doe/index.html` for it. It does that for ordinary folders;
+  we found no document or test that says so for a folder with a dot in its
+  name.
+- **Whether a redirect keeps the query string.** The emulator assumes it
+  does.
 - Vercel's image optimizer with the adapter's configuration (sizes, the one
   remote host). Locally a stand-in with the same interface was used.
-- The one on-demand route (`/social/meetup-banner`) as a Vercel function.
-- Trailing-slash handling for the conference speaker URLs that contain dots.
+- The three on-demand routes (`/og/`, `/api/contributors/`,
+  `/social/meetup-banner/`) as a Vercel function. Locally they ran on Node.
 - Anything about real visitors. Field data needs a deployment and a few
   weeks.
 
@@ -437,10 +567,13 @@ These need a Vercel preview deployment, which the fork does not have:
 ## Rolling it out
 
 1. Review on the fork.
-2. Deploy a Vercel preview and go through the checks listed under "Not yet
-   verified" above.
+2. Deploy a Vercel preview, run `benchmarks/route-diff.ts` against it and
+   go through the rest of "Not yet verified" above.
 3. Open the pull request against `graphql/graphql.github.io`. Content moved
    with `git mv`, so pull requests that touch MDX rebase onto it without
    conflicts in the text itself.
 4. Merge. Vercel keeps the previous deployment, so going back is a rollback
    in the dashboard and a revert of one merge commit.
+
+What comes after that, including the things this work found broken on the
+site today, is in [After the Astro migration](./AfterAstroMigration.md).

@@ -1,0 +1,1214 @@
+{
+  "a": "http://localhost:3200",
+  "b": "http://127.0.0.1:4330",
+  "measuredAt": "2026-12-02T12:33:20.286Z",
+  "requested": 3433,
+  "same": 2870,
+  "summary": [
+    {
+      "kind": "page",
+      "requested": 941,
+      "same": 940,
+      "byDifference": {
+        "status": 1
+      }
+    },
+    {
+      "kind": "page without trailing slash",
+      "requested": 940,
+      "same": 939,
+      "byDifference": {
+        "status": 1,
+        "permanent or temporary": 1
+      }
+    },
+    {
+      "kind": "generated file",
+      "requested": 543,
+      "same": 2,
+      "byDifference": {
+        "content": 2,
+        "target": 539
+      }
+    },
+    {
+      "kind": "public file",
+      "requested": 723,
+      "same": 722,
+      "byDifference": {
+        "content type": 1
+      }
+    },
+    {
+      "kind": "endpoint",
+      "requested": 16,
+      "same": 16,
+      "byDifference": {}
+    },
+    {
+      "kind": "redirect",
+      "requested": 236,
+      "same": 224,
+      "byDifference": {
+        "status": 8,
+        "trailing slash": 4
+      }
+    },
+    {
+      "kind": "rewrite",
+      "requested": 8,
+      "same": 8,
+      "byDifference": {}
+    },
+    {
+      "kind": "probe",
+      "requested": 26,
+      "same": 19,
+      "byDifference": {
+        "target": 1,
+        "status": 5,
+        "content type": 1
+      }
+    }
+  ],
+  "different": [
+    {
+      "kind": "generated file",
+      "path": "/blog/rss.xml",
+      "a": {
+        "hops": [],
+        "end": "200 /blog/rss.xml",
+        "type": "application/xml",
+        "hash": "277ed00a9cac12b7433174c3da5ac134ffc4b5d3"
+      },
+      "b": {
+        "hops": [],
+        "end": "200 /blog/rss.xml",
+        "type": "application/xml",
+        "hash": "4964991fc177a1370d78da91747990018ddfff41"
+      },
+      "differences": [
+        "content"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/community/events/rss.xml",
+      "a": {
+        "hops": [],
+        "end": "200 /community/events/rss.xml",
+        "type": "application/xml",
+        "hash": "a2cc4fa82388bcd9cf97dfa19768c2ce6f111fc4"
+      },
+      "b": {
+        "hops": [],
+        "end": "200 /community/events/rss.xml",
+        "type": "application/xml",
+        "hash": "17467c35b9f3e823d94c0c6ca0de3bc29eff8d73"
+      },
+      "differences": [
+        "content"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/abbottry/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/abbottry/opengraph-image/",
+        "type": "image/png",
+        "hash": "762760854b7ad45a4309d6321c53f71b6aac7b07",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/abbottry/opengraph-image.png",
+        "type": "image/png",
+        "hash": "762760854b7ad45a4309d6321c53f71b6aac7b07",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/adam.sayah/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/adam.sayah/opengraph-image/",
+        "type": "image/png",
+        "hash": "386265572eb736e3711304cce7501c740fa50db3",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/adam.sayah/opengraph-image.png",
+        "type": "image/png",
+        "hash": "386265572eb736e3711304cce7501c740fa50db3",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/ajhingran/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/ajhingran/opengraph-image/",
+        "type": "image/png",
+        "hash": "ead34bae16082af1807e8afdd42db00161e3d34e",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/ajhingran/opengraph-image.png",
+        "type": "image/png",
+        "hash": "ead34bae16082af1807e8afdd42db00161e3d34e",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/alec102/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/alec102/opengraph-image/",
+        "type": "image/png",
+        "hash": "23328f2d44cae8ffc956d805a04615a14dfa3da3",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/alec102/opengraph-image.png",
+        "type": "image/png",
+        "hash": "23328f2d44cae8ffc956d805a04615a14dfa3da3",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/alexsandra.sikora/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/alexsandra.sikora/opengraph-image/",
+        "type": "image/png",
+        "hash": "bb3234dc407ed1f2b47bac1968f85b93aaffafac",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/alexsandra.sikora/opengraph-image.png",
+        "type": "image/png",
+        "hash": "bb3234dc407ed1f2b47bac1968f85b93aaffafac",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/amy1908/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/amy1908/opengraph-image/",
+        "type": "image/png",
+        "hash": "343127ae95d7295b6f47a2c209e4193c82efd6a2",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/amy1908/opengraph-image.png",
+        "type": "image/png",
+        "hash": "343127ae95d7295b6f47a2c209e4193c82efd6a2",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/andreas.heiberg/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/andreas.heiberg/opengraph-image/",
+        "type": "image/png",
+        "hash": "58be78d1b432ec603753aa23498922adbd7e4560",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/andreas.heiberg/opengraph-image.png",
+        "type": "image/png",
+        "hash": "58be78d1b432ec603753aa23498922adbd7e4560",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/annyce.davis/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/annyce.davis/opengraph-image/",
+        "type": "image/png",
+        "hash": "7be6a9e1ce502fab7ccfb9a5829b81c8df68a71e",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/annyce.davis/opengraph-image.png",
+        "type": "image/png",
+        "hash": "7be6a9e1ce502fab7ccfb9a5829b81c8df68a71e",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/antoine.carossio/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/antoine.carossio/opengraph-image/",
+        "type": "image/png",
+        "hash": "48cc84dd4315107f572718900595949a1a561b93",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/antoine.carossio/opengraph-image.png",
+        "type": "image/png",
+        "hash": "48cc84dd4315107f572718900595949a1a561b93",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/ardatanrikulu/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/ardatanrikulu/opengraph-image/",
+        "type": "image/png",
+        "hash": "5b372bd6ab1a1a34781a06bd0b03f2dc8b11cd68",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/ardatanrikulu/opengraph-image.png",
+        "type": "image/png",
+        "hash": "5b372bd6ab1a1a34781a06bd0b03f2dc8b11cd68",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/arkenflame/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/arkenflame/opengraph-image/",
+        "type": "image/png",
+        "hash": "19dabea00892ca8ba1b6c3dc3fe105cc45e42cc5",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/arkenflame/opengraph-image.png",
+        "type": "image/png",
+        "hash": "19dabea00892ca8ba1b6c3dc3fe105cc45e42cc5",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/ashpak_shaikh/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/ashpak_shaikh/opengraph-image/",
+        "type": "image/png",
+        "hash": "ff3e7f7ef87e5d516bfbe63c8e2216a2cbd91ee6",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/ashpak_shaikh/opengraph-image.png",
+        "type": "image/png",
+        "hash": "ff3e7f7ef87e5d516bfbe63c8e2216a2cbd91ee6",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/badurinadenis/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/badurinadenis/opengraph-image/",
+        "type": "image/png",
+        "hash": "f9f41631c029798c0a088d821b6107bc212b4ac5",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/badurinadenis/opengraph-image.png",
+        "type": "image/png",
+        "hash": "f9f41631c029798c0a088d821b6107bc212b4ac5",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/benjie3/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/benjie3/opengraph-image/",
+        "type": "image/png",
+        "hash": "23a2a3ae6b00255cce2d51b1d771d016d187e2fb",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/benjie3/opengraph-image.png",
+        "type": "image/png",
+        "hash": "23a2a3ae6b00255cce2d51b1d771d016d187e2fb",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/brandon.r.minnick/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/brandon.r.minnick/opengraph-image/",
+        "type": "image/png",
+        "hash": "822007fb5f2226722f29d8b53f105de2cea3a4fa",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/brandon.r.minnick/opengraph-image.png",
+        "type": "image/png",
+        "hash": "822007fb5f2226722f29d8b53f105de2cea3a4fa",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/bryan.robinson2/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/bryan.robinson2/opengraph-image/",
+        "type": "image/png",
+        "hash": "185dec6c53ce00fd4ed0214a070ef836030f0950",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/bryan.robinson2/opengraph-image.png",
+        "type": "image/png",
+        "hash": "185dec6c53ce00fd4ed0214a070ef836030f0950",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/bsklar/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/bsklar/opengraph-image/",
+        "type": "image/png",
+        "hash": "b04ac2a79d254fcd754336191c21101f7ebbea9c",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/bsklar/opengraph-image.png",
+        "type": "image/png",
+        "hash": "b04ac2a79d254fcd754336191c21101f7ebbea9c",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/bsy/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/bsy/opengraph-image/",
+        "type": "image/png",
+        "hash": "0e6127439baab29e3e915cd5259652bd95d58b9b",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/bsy/opengraph-image.png",
+        "type": "image/png",
+        "hash": "0e6127439baab29e3e915cd5259652bd95d58b9b",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/christian.ernst/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/christian.ernst/opengraph-image/",
+        "type": "image/png",
+        "hash": "f38b15be490b08ae3c7ad09b926a73e5247d607a",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/christian.ernst/opengraph-image.png",
+        "type": "image/png",
+        "hash": "f38b15be490b08ae3c7ad09b926a73e5247d607a",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/david3103/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/david3103/opengraph-image/",
+        "type": "image/png",
+        "hash": "4285da01e2645fad3f377a25dc60eed53fb10417",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/david3103/opengraph-image.png",
+        "type": "image/png",
+        "hash": "4285da01e2645fad3f377a25dc60eed53fb10417",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/donnasiqizhou/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/donnasiqizhou/opengraph-image/",
+        "type": "image/png",
+        "hash": "e400cd00e228ab783dfb14112708b24d22ea642a",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/donnasiqizhou/opengraph-image.png",
+        "type": "image/png",
+        "hash": "e400cd00e228ab783dfb14112708b24d22ea642a",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/dotansimha/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/dotansimha/opengraph-image/",
+        "type": "image/png",
+        "hash": "d5896740599f7b0f692d6ca817d1425a9fd9f35d",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/dotansimha/opengraph-image.png",
+        "type": "image/png",
+        "hash": "d5896740599f7b0f692d6ca817d1425a9fd9f35d",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/eitan15/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/eitan15/opengraph-image/",
+        "type": "image/png",
+        "hash": "60eb777956b1b02e7dcff8648657060bc6b94610",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/eitan15/opengraph-image.png",
+        "type": "image/png",
+        "hash": "60eb777956b1b02e7dcff8648657060bc6b94610",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/en3m/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/en3m/opengraph-image/",
+        "type": "image/png",
+        "hash": "f3447a55c7d81969f4aa3b451ae0b092338b2d57",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/en3m/opengraph-image.png",
+        "type": "image/png",
+        "hash": "f3447a55c7d81969f4aa3b451ae0b092338b2d57",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "generated file",
+      "path": "/conf/2023/speakers/ernie.turner1/opengraph-image",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/ernie.turner1/opengraph-image/",
+        "type": "image/png",
+        "hash": "7bff20cc699930193dbe393ac7593d53c0a728e9",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308
+        ],
+        "end": "200 /conf/2023/speakers/ernie.turner1/opengraph-image.png",
+        "type": "image/png",
+        "hash": "7bff20cc699930193dbe393ac7593d53c0a728e9",
+        "permanent": true
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "page",
+      "path": "/day/2026/",
+      "a": {
+        "hops": [],
+        "end": "307 /day/2026/",
+        "type": "text/html"
+      },
+      "b": {
+        "hops": [
+          307
+        ],
+        "end": "200 /day/",
+        "type": "text/html",
+        "permanent": false
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "page without trailing slash",
+      "path": "/day/2026",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "307 /day/2026/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          307
+        ],
+        "end": "200 /day/",
+        "type": "text/html",
+        "permanent": false
+      },
+      "differences": [
+        "status",
+        "permanent or temporary"
+      ]
+    },
+    {
+      "kind": "probe",
+      "path": "//learn/",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "200 /learn/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [],
+        "end": "200 //learn/",
+        "type": "text/html"
+      },
+      "differences": [
+        "target"
+      ]
+    },
+    {
+      "kind": "probe",
+      "path": "/404.html",
+      "a": {
+        "hops": [],
+        "end": "404 /404.html",
+        "type": "text/html"
+      },
+      "b": {
+        "hops": [],
+        "end": "200 /404.html",
+        "type": "text/html"
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "probe",
+      "path": "/conf/2025/schedule/route-diff-no-such-session/",
+      "a": {
+        "hops": [],
+        "end": "500 /conf/2025/schedule/route-diff-no-such-session/",
+        "type": "text/html"
+      },
+      "b": {
+        "hops": [],
+        "end": "404 /conf/2025/schedule/route-diff-no-such-session/",
+        "type": "text/html"
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "probe",
+      "path": "/conf/2025/speakers/route-diff-no-such-speaker/",
+      "a": {
+        "hops": [],
+        "end": "500 /conf/2025/speakers/route-diff-no-such-speaker/",
+        "type": "text/html"
+      },
+      "b": {
+        "hops": [],
+        "end": "404 /conf/2025/speakers/route-diff-no-such-speaker/",
+        "type": "text/html"
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "probe",
+      "path": "/favicon.ico",
+      "a": {
+        "hops": [],
+        "end": "200 /favicon.ico",
+        "type": "image/x-icon",
+        "hash": "4808307e96001f68c6fae45da892cfcfd7cde0b1"
+      },
+      "b": {
+        "hops": [],
+        "end": "200 /favicon.ico",
+        "type": "image/vnd.microsoft.icon",
+        "hash": "4808307e96001f68c6fae45da892cfcfd7cde0b1"
+      },
+      "differences": [
+        "content type"
+      ]
+    },
+    {
+      "kind": "probe",
+      "path": "/learn/best-practices/index.html",
+      "a": {
+        "hops": [],
+        "end": "404 /learn/best-practices/index.html",
+        "type": "text/html"
+      },
+      "b": {
+        "hops": [],
+        "end": "200 /learn/best-practices/index.html",
+        "type": "text/html"
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "probe",
+      "path": "/sitemap.xml",
+      "a": {
+        "hops": [],
+        "end": "404 /sitemap.xml",
+        "type": "text/html"
+      },
+      "b": {
+        "hops": [],
+        "end": "200 /sitemap.xml",
+        "type": "application/xml",
+        "hash": "c2f5ab246efbc4512df169ded4bdf4ecd65def06"
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "public file",
+      "path": "/favicon.ico",
+      "a": {
+        "hops": [],
+        "end": "200 /favicon.ico",
+        "type": "image/x-icon",
+        "hash": "4808307e96001f68c6fae45da892cfcfd7cde0b1"
+      },
+      "b": {
+        "hops": [],
+        "end": "200 /favicon.ico",
+        "type": "image/vnd.microsoft.icon",
+        "hash": "4808307e96001f68c6fae45da892cfcfd7cde0b1"
+      },
+      "differences": [
+        "content type"
+      ]
+    },
+    {
+      "kind": "redirect",
+      "path": "/conf/2023/schedule/route-diff-probe",
+      "a": {
+        "hops": [
+          308,
+          308,
+          308
+        ],
+        "end": "500 /conf/2023/sessions/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308,
+          308
+        ],
+        "end": "404 /conf/2023/sessions/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "redirect",
+      "path": "/conf/2023/schedule/route-diff-probe/",
+      "a": {
+        "hops": [
+          308,
+          308
+        ],
+        "end": "500 /conf/2023/sessions/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308,
+          308
+        ],
+        "end": "404 /conf/2023/sessions/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "redirect",
+      "path": "/conf/attendee",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "404 /conf/attendee/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [],
+        "end": "404 /conf/attendee",
+        "type": "text/html"
+      },
+      "differences": [
+        "trailing slash"
+      ]
+    },
+    {
+      "kind": "redirect",
+      "path": "/conf/attendee/a/b",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "404 /conf/attendee/a/b/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [],
+        "end": "404 /conf/attendee/a/b",
+        "type": "text/html"
+      },
+      "differences": [
+        "trailing slash"
+      ]
+    },
+    {
+      "kind": "redirect",
+      "path": "/conf/attendee/route-diff-probe",
+      "a": {
+        "hops": [
+          308
+        ],
+        "end": "404 /conf/attendee/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [],
+        "end": "404 /conf/attendee/route-diff-probe",
+        "type": "text/html"
+      },
+      "differences": [
+        "trailing slash"
+      ]
+    },
+    {
+      "kind": "redirect",
+      "path": "/conf/gallery/",
+      "a": {
+        "hops": [
+          307
+        ],
+        "end": "→ https://www.graphql.org/conf/2024/gallery",
+        "type": "",
+        "permanent": false
+      },
+      "b": {
+        "hops": [
+          307
+        ],
+        "end": "→ https://www.graphql.org/conf/2024/gallery/",
+        "type": "",
+        "permanent": false
+      },
+      "differences": [
+        "trailing slash"
+      ]
+    },
+    {
+      "kind": "redirect",
+      "path": "/conf/schedule/route-diff-probe",
+      "a": {
+        "hops": [
+          308,
+          308,
+          308
+        ],
+        "end": "500 /conf/2023/sessions/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308,
+          308
+        ],
+        "end": "404 /conf/2023/sessions/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "redirect",
+      "path": "/conf/schedule/route-diff-probe/",
+      "a": {
+        "hops": [
+          308,
+          308
+        ],
+        "end": "500 /conf/2023/sessions/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308,
+          308
+        ],
+        "end": "404 /conf/2023/sessions/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "redirect",
+      "path": "/conf/sessions/route-diff-probe",
+      "a": {
+        "hops": [
+          308,
+          308,
+          308
+        ],
+        "end": "500 /conf/2023/sessions/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308,
+          308
+        ],
+        "end": "404 /conf/2023/sessions/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "redirect",
+      "path": "/conf/sessions/route-diff-probe/",
+      "a": {
+        "hops": [
+          308,
+          308
+        ],
+        "end": "500 /conf/2023/sessions/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308,
+          308
+        ],
+        "end": "404 /conf/2023/sessions/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "redirect",
+      "path": "/conf/speakers/route-diff-probe",
+      "a": {
+        "hops": [
+          308,
+          308,
+          308
+        ],
+        "end": "500 /conf/2023/speakers/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308,
+          308
+        ],
+        "end": "404 /conf/2023/speakers/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "differences": [
+        "status"
+      ]
+    },
+    {
+      "kind": "redirect",
+      "path": "/conf/speakers/route-diff-probe/",
+      "a": {
+        "hops": [
+          308,
+          308
+        ],
+        "end": "500 /conf/2023/speakers/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "b": {
+        "hops": [
+          308,
+          308
+        ],
+        "end": "404 /conf/2023/speakers/route-diff-probe/",
+        "type": "text/html",
+        "permanent": true
+      },
+      "differences": [
+        "status"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "a": "http://localhost:3200",
   "b": "http://127.0.0.1:4321",
-  "measuredAt": "2026-12-01T22:59:55.091Z",
+  "measuredAt": "2026-12-02T12:36:16.141Z",
   "pages": 941,
   "identical": 941,
   "fields": [
@@ -10,6 +10,7 @@
     "title",
     "canonical",
     "h1",
+    "anchors",
     "description",
     "og:title",
     "og:description",
