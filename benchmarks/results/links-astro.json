@@ -1,0 +1,2830 @@
+{
+  "origin": "http://127.0.0.1:4330",
+  "measuredAt": "2026-12-02T12:33:42.123Z",
+  "pages": 941,
+  "targets": 1193,
+  "broken": [
+    {
+      "target": "/community/ambassadors/standards-of-excellence/",
+      "status": 404,
+      "from": [
+        "/community/ambassadors/requirements/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2023/sponsor/",
+      "status": 404,
+      "from": [
+        "/blog/2023-08-01-key-insights-from-the-graphql-eu-gathering/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/b258c762df3ef4565c012424ee06727e/%3Ca%20href=",
+      "status": 404,
+      "from": [
+        "/conf/2025/schedule/b258c762df3ef4565c012424ee06727e/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/BoD/JRAF.org",
+      "status": 404,
+      "from": [
+        "/conf/2025/speakers/BoD/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/sanvertarmur/linkedin.com/in/sanvertarmur",
+      "status": 404,
+      "from": [
+        "/conf/2025/speakers/sanvertarmur/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/rebello95/www.michaelrebello.com",
+      "status": 404,
+      "from": [
+        "/conf/2026/speakers/rebello95/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/schedule/",
+      "status": 404,
+      "from": [
+        "/blog/2023-08-24-announcing-the-schedule-for-graphqlconf/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/join/",
+      "status": 404,
+      "from": [
+        "/community/foundation/annual-reports/2019/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/learn/schema/)",
+      "status": 404,
+      "from": [
+        "/conf/2026/schedule/7d3a7e26a24ad1ef28c0c9a913dd69bb/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/news/2019/03/12/the-graphql-foundation-announces-collaboration-with-the-joint-development-foundation-to-drive-open-source-and-open-standards/",
+      "status": 404,
+      "from": [
+        "/community/foundation/annual-reports/2019/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/tags/developer-experience/",
+      "status": 404,
+      "from": [
+        "/resources/"
+      ],
+      "pages": 1
+    }
+  ],
+  "missingFragments": [
+    {
+      "target": "/#rate-limiting",
+      "from": [
+        "/learn/security/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/#speakers",
+      "from": [
+        "/conf/2025/",
+        "/conf/2025/code-of-conduct/",
+        "/conf/2025/resources/",
+        "/conf/2025/schedule/",
+        "/conf/2025/schedule/01ac876254b68e3c824f6d7e077ef654/"
+      ],
+      "pages": 348
+    },
+    {
+      "target": "/code/#generic-tools",
+      "from": [
+        "/faq/",
+        "/faq/getting-started/"
+      ],
+      "pages": 2
+    },
+    {
+      "target": "/code/#language-support",
+      "from": [
+        "/faq/",
+        "/faq/best-practices/"
+      ],
+      "pages": 2
+    },
+    {
+      "target": "/community/contribute/development/#graphql-projects-and-implementations",
+      "from": [
+        "/community/contribute/how-graphql-is-developed/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/community/developers/#the-graphql-working-group",
+      "from": [
+        "/blog/2023-06-20-the-guild-qna-recap/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/#attend",
+      "from": [
+        "/blog/2023-08-24-announcing-the-schedule-for-graphqlconf/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2023/#attend",
+      "from": [
+        "/blog/2023-08-01-key-insights-from-the-graphql-eu-gathering/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2023/sessions/6543e60efc3f0c20d24a40cffef29558/#1",
+      "from": [
+        "/conf/2023/schedule/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2023/sessions/edcb92ba1f2478b935124038ec1b20f0/#2",
+      "from": [
+        "/conf/2023/schedule/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2024/faq/#emergency-resources",
+      "from": [
+        "/conf/2024/faq/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2024/faq/#onsite-resources",
+      "from": [
+        "/conf/2024/faq/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2024/schedule/6fd1c120b48d6c62c4544ccbf27a665a/#GraphQL",
+      "from": [
+        "/conf/2024/schedule/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/code-of-conduct/#faq",
+      "from": [
+        "/conf/2025/code-of-conduct/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/resources/#contact",
+      "from": [
+        "/conf/2025/",
+        "/conf/2025/code-of-conduct/",
+        "/conf/2025/resources/",
+        "/conf/2025/schedule/",
+        "/conf/2025/schedule/01ac876254b68e3c824f6d7e077ef654/"
+      ],
+      "pages": 182
+    },
+    {
+      "target": "/conf/2025/resources/#faq",
+      "from": [
+        "/conf/2025/resources/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/#current-time-marker",
+      "from": [
+        "/conf/2025/schedule/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/#sponsors",
+      "from": [
+        "/conf/2025/schedule/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/01ac876254b68e3c824f6d7e077ef654/#faq",
+      "from": [
+        "/conf/2025/schedule/01ac876254b68e3c824f6d7e077ef654/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/0281a72e8e35f07c74a5815c42c64a02/#faq",
+      "from": [
+        "/conf/2025/schedule/0281a72e8e35f07c74a5815c42c64a02/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/0296c34928a818353f1568775e47b47a/#faq",
+      "from": [
+        "/conf/2025/schedule/0296c34928a818353f1568775e47b47a/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/04a893e9dfa070fae1dfa767608ad0c0/#faq",
+      "from": [
+        "/conf/2025/schedule/04a893e9dfa070fae1dfa767608ad0c0/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/0518875a37f944a72fce2c0a20d1188b/#faq",
+      "from": [
+        "/conf/2025/schedule/0518875a37f944a72fce2c0a20d1188b/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/0843f99870a32c08d091379a43d0c224/#faq",
+      "from": [
+        "/conf/2025/schedule/0843f99870a32c08d091379a43d0c224/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/0c3828d450fca7c409a3dda68f066428/#faq",
+      "from": [
+        "/conf/2025/schedule/0c3828d450fca7c409a3dda68f066428/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/0edcd2dd0e8d11fb19db1974a0114df0/#faq",
+      "from": [
+        "/conf/2025/schedule/0edcd2dd0e8d11fb19db1974a0114df0/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/0f0bfc4c4d1b1add1df92c8c7a693949/#faq",
+      "from": [
+        "/conf/2025/schedule/0f0bfc4c4d1b1add1df92c8c7a693949/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/11ee2487ca4b81120d1d7218b13f2003/#faq",
+      "from": [
+        "/conf/2025/schedule/11ee2487ca4b81120d1d7218b13f2003/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/1431b61d59a47bd0eb505916e30a5bfa/#faq",
+      "from": [
+        "/conf/2025/schedule/1431b61d59a47bd0eb505916e30a5bfa/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/1874c6f0bece5c91a1b6ff621cd21e2d/#faq",
+      "from": [
+        "/conf/2025/schedule/1874c6f0bece5c91a1b6ff621cd21e2d/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/1a0475a575803503fce927f22dd1beae/#faq",
+      "from": [
+        "/conf/2025/schedule/1a0475a575803503fce927f22dd1beae/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/1ef800d68c28db994bfec011a6817fc8/#faq",
+      "from": [
+        "/conf/2025/schedule/1ef800d68c28db994bfec011a6817fc8/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/22bac0a80d82ca49dcb156f96a307b8b/#faq",
+      "from": [
+        "/conf/2025/schedule/22bac0a80d82ca49dcb156f96a307b8b/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/2a74602450df6a446ac2b18d6e6fa6b5/#faq",
+      "from": [
+        "/conf/2025/schedule/2a74602450df6a446ac2b18d6e6fa6b5/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/2bd94376bccf70783dd302222f29ca82/#faq",
+      "from": [
+        "/conf/2025/schedule/2bd94376bccf70783dd302222f29ca82/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/2f80d25265c00f9c5133f80cdcc71618/#faq",
+      "from": [
+        "/conf/2025/schedule/2f80d25265c00f9c5133f80cdcc71618/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/307b54cb1c642d7bd8a6fb371b42bab6/#faq",
+      "from": [
+        "/conf/2025/schedule/307b54cb1c642d7bd8a6fb371b42bab6/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/3276a4a0491cb8293b9f5cbe46c68866/#faq",
+      "from": [
+        "/conf/2025/schedule/3276a4a0491cb8293b9f5cbe46c68866/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/33ba3777057f6b5d6e17b0e6fe86e7d9/#faq",
+      "from": [
+        "/conf/2025/schedule/33ba3777057f6b5d6e17b0e6fe86e7d9/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/34f3bff88293c5b2c571cc440aa44141/#faq",
+      "from": [
+        "/conf/2025/schedule/34f3bff88293c5b2c571cc440aa44141/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/3712b5f88962e155f080a7afa612e46e/#faq",
+      "from": [
+        "/conf/2025/schedule/3712b5f88962e155f080a7afa612e46e/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/3b8701f24da2cf5456ffd5b793836ace/#faq",
+      "from": [
+        "/conf/2025/schedule/3b8701f24da2cf5456ffd5b793836ace/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/3cfd3578b6acb121870ddcc96b69543e/#faq",
+      "from": [
+        "/conf/2025/schedule/3cfd3578b6acb121870ddcc96b69543e/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/3d0c8511f9632541f3f52a9ea020755d/#faq",
+      "from": [
+        "/conf/2025/schedule/3d0c8511f9632541f3f52a9ea020755d/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/41cdd30e0b737298834f3a929e2fd241/#faq",
+      "from": [
+        "/conf/2025/schedule/41cdd30e0b737298834f3a929e2fd241/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/457da0fb4bd44feb088e8f4388b0f9c1/#faq",
+      "from": [
+        "/conf/2025/schedule/457da0fb4bd44feb088e8f4388b0f9c1/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/4614b0dbd6236e202a87270ceda0c3bf/#faq",
+      "from": [
+        "/conf/2025/schedule/4614b0dbd6236e202a87270ceda0c3bf/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/466063ea35a642dc69aa3f25ad47aa3e/#faq",
+      "from": [
+        "/conf/2025/schedule/466063ea35a642dc69aa3f25ad47aa3e/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/4c9e99eb72e65a8115cabc6df964e106/#faq",
+      "from": [
+        "/conf/2025/schedule/4c9e99eb72e65a8115cabc6df964e106/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/4ca721bc6a824e49d499ee35b71e953e/#faq",
+      "from": [
+        "/conf/2025/schedule/4ca721bc6a824e49d499ee35b71e953e/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/4d43e71c77159a2cdfea61b076428a8f/#faq",
+      "from": [
+        "/conf/2025/schedule/4d43e71c77159a2cdfea61b076428a8f/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/4ed67778faddda05ce0a191e525d43ee/#faq",
+      "from": [
+        "/conf/2025/schedule/4ed67778faddda05ce0a191e525d43ee/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/4eec1d8993f89f5599949ae4fbfa4581/#faq",
+      "from": [
+        "/conf/2025/schedule/4eec1d8993f89f5599949ae4fbfa4581/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/4fd6c149b3e2fec837a6abad57421002/#faq",
+      "from": [
+        "/conf/2025/schedule/4fd6c149b3e2fec837a6abad57421002/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/534377045b9341cbcbb1098699294f99/#faq",
+      "from": [
+        "/conf/2025/schedule/534377045b9341cbcbb1098699294f99/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/5488aa89d9612e06d58e66cc521bcc38/#faq",
+      "from": [
+        "/conf/2025/schedule/5488aa89d9612e06d58e66cc521bcc38/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/5c604292949899cb7ef2c8f36a86d098/#faq",
+      "from": [
+        "/conf/2025/schedule/5c604292949899cb7ef2c8f36a86d098/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/5d34138a7177e8a59443455e36ac1f8c/#faq",
+      "from": [
+        "/conf/2025/schedule/5d34138a7177e8a59443455e36ac1f8c/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/5e4653a4e04e5b927347c0d4bce36517/#faq",
+      "from": [
+        "/conf/2025/schedule/5e4653a4e04e5b927347c0d4bce36517/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/609a4afce7ff09af02230777aa079b8f/#faq",
+      "from": [
+        "/conf/2025/schedule/609a4afce7ff09af02230777aa079b8f/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/682168b9f5a3998f61c54d12094ead0e/#faq",
+      "from": [
+        "/conf/2025/schedule/682168b9f5a3998f61c54d12094ead0e/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/684f3f2c57d94cc9ad1e3bba980712ec/#faq",
+      "from": [
+        "/conf/2025/schedule/684f3f2c57d94cc9ad1e3bba980712ec/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/6c9b846e538e001af3db938d771d1178/#faq",
+      "from": [
+        "/conf/2025/schedule/6c9b846e538e001af3db938d771d1178/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/6fbc71a3ad13189339d753cb078ec781/#faq",
+      "from": [
+        "/conf/2025/schedule/6fbc71a3ad13189339d753cb078ec781/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/73b37145c961856b3c857568d0739a9f/#faq",
+      "from": [
+        "/conf/2025/schedule/73b37145c961856b3c857568d0739a9f/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/7774f5b0afdc94f922694d15a5593dfc/#faq",
+      "from": [
+        "/conf/2025/schedule/7774f5b0afdc94f922694d15a5593dfc/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/77fa615db3eebcfe0063c0535e2fe972/#faq",
+      "from": [
+        "/conf/2025/schedule/77fa615db3eebcfe0063c0535e2fe972/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/7a2a2ad935e2f7ac1801b3b17e322d74/#faq",
+      "from": [
+        "/conf/2025/schedule/7a2a2ad935e2f7ac1801b3b17e322d74/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/806eaa5ecdc05b0c0f01165c7980b4a6/#faq",
+      "from": [
+        "/conf/2025/schedule/806eaa5ecdc05b0c0f01165c7980b4a6/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/80ed10821b62754e5321d4984181cbfa/#faq",
+      "from": [
+        "/conf/2025/schedule/80ed10821b62754e5321d4984181cbfa/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/87264d07e7aaafb1811ba5ad451285a2/#faq",
+      "from": [
+        "/conf/2025/schedule/87264d07e7aaafb1811ba5ad451285a2/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/8a6e23690797787ee42c86f5799d212c/#faq",
+      "from": [
+        "/conf/2025/schedule/8a6e23690797787ee42c86f5799d212c/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/8e63bb4173054c8a5b67cfdac6649049/#faq",
+      "from": [
+        "/conf/2025/schedule/8e63bb4173054c8a5b67cfdac6649049/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/9426f470312d5ebb39a99a3a822f2821/#faq",
+      "from": [
+        "/conf/2025/schedule/9426f470312d5ebb39a99a3a822f2821/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/95c83506420d9a9a3a971a8802ba96f8/#faq",
+      "from": [
+        "/conf/2025/schedule/95c83506420d9a9a3a971a8802ba96f8/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/95f18f64a644710d42f294df2a2883e1/#faq",
+      "from": [
+        "/conf/2025/schedule/95f18f64a644710d42f294df2a2883e1/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/9e816cd378c96b466658842ef0900183/#faq",
+      "from": [
+        "/conf/2025/schedule/9e816cd378c96b466658842ef0900183/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/9ef4af16d7ad63877af95cb200d75848/#faq",
+      "from": [
+        "/conf/2025/schedule/9ef4af16d7ad63877af95cb200d75848/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/9ef7eaa509478085ff75215c2b664f23/#faq",
+      "from": [
+        "/conf/2025/schedule/9ef7eaa509478085ff75215c2b664f23/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/a0e2a06e7fa0578e1b252beef517aef2/#faq",
+      "from": [
+        "/conf/2025/schedule/a0e2a06e7fa0578e1b252beef517aef2/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/a2bb7f46355a46dcab47d654c9ccbe4e/#faq",
+      "from": [
+        "/conf/2025/schedule/a2bb7f46355a46dcab47d654c9ccbe4e/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/a7b3192f95abd8295c126d103c3a42e5/#faq",
+      "from": [
+        "/conf/2025/schedule/a7b3192f95abd8295c126d103c3a42e5/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/aa21698ac3efc45ee1e7a9cbbaf830fe/#faq",
+      "from": [
+        "/conf/2025/schedule/aa21698ac3efc45ee1e7a9cbbaf830fe/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/aa6a893426a3d92bcbc4b140abeb56c6/#faq",
+      "from": [
+        "/conf/2025/schedule/aa6a893426a3d92bcbc4b140abeb56c6/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/ad5afe76bbdfd270a14cbee25d11bd40/#faq",
+      "from": [
+        "/conf/2025/schedule/ad5afe76bbdfd270a14cbee25d11bd40/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/af87438a9b7238f69626d9e1ce57f088/#faq",
+      "from": [
+        "/conf/2025/schedule/af87438a9b7238f69626d9e1ce57f088/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/b11d2fe5c7b8940023f98e6a7ddb372b/#faq",
+      "from": [
+        "/conf/2025/schedule/b11d2fe5c7b8940023f98e6a7ddb372b/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/b22c4cbb4356649d15129696322b6777/#faq",
+      "from": [
+        "/conf/2025/schedule/b22c4cbb4356649d15129696322b6777/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/b258c762df3ef4565c012424ee06727e/#faq",
+      "from": [
+        "/conf/2025/schedule/b258c762df3ef4565c012424ee06727e/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/bca05d46cfc531aeb3cd84927f6483c1/#faq",
+      "from": [
+        "/conf/2025/schedule/bca05d46cfc531aeb3cd84927f6483c1/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/beef68627af8441ecda3c744db096f49/#faq",
+      "from": [
+        "/conf/2025/schedule/beef68627af8441ecda3c744db096f49/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/c0205884be221948a39bc4af9939c675/#faq",
+      "from": [
+        "/conf/2025/schedule/c0205884be221948a39bc4af9939c675/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/c14c567785a5bebf241630d57eaababd/#faq",
+      "from": [
+        "/conf/2025/schedule/c14c567785a5bebf241630d57eaababd/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/c2fd359dcbd99712bc116a0139bb4d76/#faq",
+      "from": [
+        "/conf/2025/schedule/c2fd359dcbd99712bc116a0139bb4d76/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/c72212216fc978651151148101346f18/#faq",
+      "from": [
+        "/conf/2025/schedule/c72212216fc978651151148101346f18/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/c792d79fcbf90eafe5aeccec4e753e2a/#faq",
+      "from": [
+        "/conf/2025/schedule/c792d79fcbf90eafe5aeccec4e753e2a/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/c8078724c37fbcf7a899c4c653e473f9/#faq",
+      "from": [
+        "/conf/2025/schedule/c8078724c37fbcf7a899c4c653e473f9/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/c9b7bbf7fb076e74d2338d8f46da1e14/#faq",
+      "from": [
+        "/conf/2025/schedule/c9b7bbf7fb076e74d2338d8f46da1e14/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/cb0e7d61d4055d199e7b9040617c2f88/#faq",
+      "from": [
+        "/conf/2025/schedule/cb0e7d61d4055d199e7b9040617c2f88/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/cb86b2c03a77f0f4133f2d906911cd83/#faq",
+      "from": [
+        "/conf/2025/schedule/cb86b2c03a77f0f4133f2d906911cd83/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/ce3c04db5c598ba5451fcd71df4849ee/#faq",
+      "from": [
+        "/conf/2025/schedule/ce3c04db5c598ba5451fcd71df4849ee/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/d017baa3d96bc8ee7e195dbdce137a96/#faq",
+      "from": [
+        "/conf/2025/schedule/d017baa3d96bc8ee7e195dbdce137a96/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/dbabde0d810676b2a3633fa3b35de544/#faq",
+      "from": [
+        "/conf/2025/schedule/dbabde0d810676b2a3633fa3b35de544/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/dda1fbb70f8b5b73223a6e37a736e5bd/#faq",
+      "from": [
+        "/conf/2025/schedule/dda1fbb70f8b5b73223a6e37a736e5bd/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/deac4044512d6d0a59c76aa712a777a4/#faq",
+      "from": [
+        "/conf/2025/schedule/deac4044512d6d0a59c76aa712a777a4/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/e6262da79f7c90fd01a2a13570d6b6bc/#faq",
+      "from": [
+        "/conf/2025/schedule/e6262da79f7c90fd01a2a13570d6b6bc/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/e80e32b1285a7c9a8c591a34f5e3ce1d/#faq",
+      "from": [
+        "/conf/2025/schedule/e80e32b1285a7c9a8c591a34f5e3ce1d/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/e9075771b5513faaf06cca527e7a837d/#faq",
+      "from": [
+        "/conf/2025/schedule/e9075771b5513faaf06cca527e7a837d/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/eb8343e5935fbfccaaacf983ef84ab49/#faq",
+      "from": [
+        "/conf/2025/schedule/eb8343e5935fbfccaaacf983ef84ab49/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/ec905b832dfbb9b0dc7445305f188cbc/#faq",
+      "from": [
+        "/conf/2025/schedule/ec905b832dfbb9b0dc7445305f188cbc/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/ed1b84b384c39fd16cbba908aeeda283/#faq",
+      "from": [
+        "/conf/2025/schedule/ed1b84b384c39fd16cbba908aeeda283/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/efe5aee612551209ba413d57d3ddbb4e/#faq",
+      "from": [
+        "/conf/2025/schedule/efe5aee612551209ba413d57d3ddbb4e/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/f0b80ea2f4d001d47e50ee68ee8ef27f/#faq",
+      "from": [
+        "/conf/2025/schedule/f0b80ea2f4d001d47e50ee68ee8ef27f/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/f2d3f4845e1a0d30aebf38a2b6595824/#faq",
+      "from": [
+        "/conf/2025/schedule/f2d3f4845e1a0d30aebf38a2b6595824/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/f31a60c9bffdbc04ea8fe446bd8d644b/#faq",
+      "from": [
+        "/conf/2025/schedule/f31a60c9bffdbc04ea8fe446bd8d644b/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/f343bf1d5dc3d9c540336c117e84fb25/#faq",
+      "from": [
+        "/conf/2025/schedule/f343bf1d5dc3d9c540336c117e84fb25/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/f4c4515cba67a0ef57bb208e2c805c6c/#faq",
+      "from": [
+        "/conf/2025/schedule/f4c4515cba67a0ef57bb208e2c805c6c/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/schedule/fe829e6aab214193a809c31e4b0c832a/#faq",
+      "from": [
+        "/conf/2025/schedule/fe829e6aab214193a809c31e4b0c832a/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/#sponsors",
+      "from": [
+        "/conf/2025/speakers/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/adam.miskiewicz#faq",
+      "from": [
+        "/conf/2025/speakers/adam.miskiewicz"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/adam427/#faq",
+      "from": [
+        "/conf/2025/speakers/adam427/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/aileen.chen#faq",
+      "from": [
+        "/conf/2025/speakers/aileen.chen"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/alec102/#faq",
+      "from": [
+        "/conf/2025/speakers/alec102/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/amanda1988/#faq",
+      "from": [
+        "/conf/2025/speakers/amanda1988/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/andreas.marek1#faq",
+      "from": [
+        "/conf/2025/speakers/andreas.marek1"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/andrei.bocan#faq",
+      "from": [
+        "/conf/2025/speakers/andrei.bocan"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/apadmarao/#faq",
+      "from": [
+        "/conf/2025/speakers/apadmarao/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/ardatanrikulu/#faq",
+      "from": [
+        "/conf/2025/speakers/ardatanrikulu/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/badurinadenis/#faq",
+      "from": [
+        "/conf/2025/speakers/badurinadenis/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/benjamin154/#faq",
+      "from": [
+        "/conf/2025/speakers/benjamin154/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/benjie3/#faq",
+      "from": [
+        "/conf/2025/speakers/benjie3/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/BoD/#faq",
+      "from": [
+        "/conf/2025/speakers/BoD/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/borisbesemer/#faq",
+      "from": [
+        "/conf/2025/speakers/borisbesemer/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/chanc2/#faq",
+      "from": [
+        "/conf/2025/speakers/chanc2/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/christian.ernst1#faq",
+      "from": [
+        "/conf/2025/speakers/christian.ernst1"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/curtis99877/#faq",
+      "from": [
+        "/conf/2025/speakers/curtis99877/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/danielha4/#faq",
+      "from": [
+        "/conf/2025/speakers/danielha4/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/dipro/#faq",
+      "from": [
+        "/conf/2025/speakers/dipro/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/dkuc/#faq",
+      "from": [
+        "/conf/2025/speakers/dkuc/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/donnasiqizhou/#faq",
+      "from": [
+        "/conf/2025/speakers/donnasiqizhou/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/dotan1/#faq",
+      "from": [
+        "/conf/2025/speakers/dotan1/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/eddynguyen/#faq",
+      "from": [
+        "/conf/2025/speakers/eddynguyen/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/erikwrede2/#faq",
+      "from": [
+        "/conf/2025/speakers/erikwrede2/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/ethan_shen.28dgusli#faq",
+      "from": [
+        "/conf/2025/speakers/ethan_shen.28dgusli"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/fbjork/#faq",
+      "from": [
+        "/conf/2025/speakers/fbjork/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/fionabronwen/#faq",
+      "from": [
+        "/conf/2025/speakers/fionabronwen/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/gabe210/#faq",
+      "from": [
+        "/conf/2025/speakers/gabe210/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/goodwin.y.emily#faq",
+      "from": [
+        "/conf/2025/speakers/goodwin.y.emily"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/itamark/#faq",
+      "from": [
+        "/conf/2025/speakers/itamark/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/ivan.goncharov.ua#faq",
+      "from": [
+        "/conf/2025/speakers/ivan.goncharov.ua"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/janettelc/#faq",
+      "from": [
+        "/conf/2025/speakers/janettelc/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/jasonkuhrt/#faq",
+      "from": [
+        "/conf/2025/speakers/jasonkuhrt/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/jeff.auriemma#faq",
+      "from": [
+        "/conf/2025/speakers/jeff.auriemma"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/jeff737/#faq",
+      "from": [
+        "/conf/2025/speakers/jeff737/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/jem28/#faq",
+      "from": [
+        "/conf/2025/speakers/jem28/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/joebirch/#faq",
+      "from": [
+        "/conf/2025/speakers/joebirch/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/jordaneldredge1/#faq",
+      "from": [
+        "/conf/2025/speakers/jordaneldredge1/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/juancarlosjr97/#faq",
+      "from": [
+        "/conf/2025/speakers/juancarlosjr97/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/kamilkisiela/#faq",
+      "from": [
+        "/conf/2025/speakers/kamilkisiela/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/laurinquast/#faq",
+      "from": [
+        "/conf/2025/speakers/laurinquast/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/lee_byron.25jvpjmb#faq",
+      "from": [
+        "/conf/2025/speakers/lee_byron.25jvpjmb"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/lisamwatkins/#faq",
+      "from": [
+        "/conf/2025/speakers/lisamwatkins/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/mahoney.mattj#faq",
+      "from": [
+        "/conf/2025/speakers/mahoney.mattj"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/mail1232/#faq",
+      "from": [
+        "/conf/2025/speakers/mail1232/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/mansi.mittal#faq",
+      "from": [
+        "/conf/2025/speakers/mansi.mittal"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/marco.reni#faq",
+      "from": [
+        "/conf/2025/speakers/marco.reni"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/mark1437/#faq",
+      "from": [
+        "/conf/2025/speakers/mark1437/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/martijn.walraven#faq",
+      "from": [
+        "/conf/2025/speakers/martijn.walraven"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/martinbonnin42/#faq",
+      "from": [
+        "/conf/2025/speakers/martinbonnin42/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/matt1575/#faq",
+      "from": [
+        "/conf/2025/speakers/matt1575/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/matteo.collina1#faq",
+      "from": [
+        "/conf/2025/speakers/matteo.collina1"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/mauricio.montalvo.guzman#faq",
+      "from": [
+        "/conf/2025/speakers/mauricio.montalvo.guzman"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/michael_staib.23xujj9p#faq",
+      "from": [
+        "/conf/2025/speakers/michael_staib.23xujj9p"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/michael.astle#faq",
+      "from": [
+        "/conf/2025/speakers/michael.astle"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/minghe.huang#faq",
+      "from": [
+        "/conf/2025/speakers/minghe.huang"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/pascal.senn#faq",
+      "from": [
+        "/conf/2025/speakers/pascal.senn"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/qkw1221/#faq",
+      "from": [
+        "/conf/2025/speakers/qkw1221/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/raymie2/#faq",
+      "from": [
+        "/conf/2025/speakers/raymie2/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/rickbijkerk54/#faq",
+      "from": [
+        "/conf/2025/speakers/rickbijkerk54/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/robert.balicki#faq",
+      "from": [
+        "/conf/2025/speakers/robert.balicki"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/robrichard87/#faq",
+      "from": [
+        "/conf/2025/speakers/robrichard87/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/sabrina.wasserman#faq",
+      "from": [
+        "/conf/2025/speakers/sabrina.wasserman"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/saihaj/#faq",
+      "from": [
+        "/conf/2025/speakers/saihaj/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/sam_2f/#faq",
+      "from": [
+        "/conf/2025/speakers/sam_2f/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/sanvertarmur/#faq",
+      "from": [
+        "/conf/2025/speakers/sanvertarmur/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/sasanders26/#faq",
+      "from": [
+        "/conf/2025/speakers/sasanders26/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/skwok5/#faq",
+      "from": [
+        "/conf/2025/speakers/skwok5/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/sspalding2/#faq",
+      "from": [
+        "/conf/2025/speakers/sspalding2/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/stephenchambers/#faq",
+      "from": [
+        "/conf/2025/speakers/stephenchambers/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/thorekoritzius/#faq",
+      "from": [
+        "/conf/2025/speakers/thorekoritzius/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/tom817/#faq",
+      "from": [
+        "/conf/2025/speakers/tom817/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/uri_goldshtein.23xujj9a#faq",
+      "from": [
+        "/conf/2025/speakers/uri_goldshtein.23xujj9a"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/vmjohnson999/#faq",
+      "from": [
+        "/conf/2025/speakers/vmjohnson999/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/watson17/#faq",
+      "from": [
+        "/conf/2025/speakers/watson17/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/x65han/#faq",
+      "from": [
+        "/conf/2025/speakers/x65han/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2025/speakers/yehudar/#faq",
+      "from": [
+        "/conf/2025/speakers/yehudar/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/#faq",
+      "from": [
+        "/conf/2026/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/code-of-conduct/#faq",
+      "from": [
+        "/conf/2026/code-of-conduct/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/resources/#contact",
+      "from": [
+        "/conf/2026/",
+        "/conf/2026/code-of-conduct/",
+        "/conf/2026/resources/",
+        "/conf/2026/schedule/",
+        "/conf/2026/schedule/0466574bdb1df2c888e087738a0248f8/"
+      ],
+      "pages": 166
+    },
+    {
+      "target": "/conf/2026/resources/#faq",
+      "from": [
+        "/conf/2026/resources/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/#current-time-marker",
+      "from": [
+        "/conf/2026/schedule/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/#sponsors",
+      "from": [
+        "/conf/2026/schedule/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/0466574bdb1df2c888e087738a0248f8/#faq",
+      "from": [
+        "/conf/2026/schedule/0466574bdb1df2c888e087738a0248f8/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/07bc7cda6e90b92a6f217709a0ae1187/#faq",
+      "from": [
+        "/conf/2026/schedule/07bc7cda6e90b92a6f217709a0ae1187/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/07dd652a752f9eab711c7e87048cb2d6/#faq",
+      "from": [
+        "/conf/2026/schedule/07dd652a752f9eab711c7e87048cb2d6/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/0951f42a2162567dc11112fc2930efa6/#faq",
+      "from": [
+        "/conf/2026/schedule/0951f42a2162567dc11112fc2930efa6/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/09f9a62b715fa18505ba2fca81f82314/#faq",
+      "from": [
+        "/conf/2026/schedule/09f9a62b715fa18505ba2fca81f82314/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/0a67525d56d469af7df6fc4763e3f75e/#faq",
+      "from": [
+        "/conf/2026/schedule/0a67525d56d469af7df6fc4763e3f75e/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/0fc60882958e48a56978dedf3c4b0e17/#faq",
+      "from": [
+        "/conf/2026/schedule/0fc60882958e48a56978dedf3c4b0e17/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/13605eb210a123441a11669fe6b3b546/#faq",
+      "from": [
+        "/conf/2026/schedule/13605eb210a123441a11669fe6b3b546/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/15844582a2e93253bcc811ddc782ecf5/#faq",
+      "from": [
+        "/conf/2026/schedule/15844582a2e93253bcc811ddc782ecf5/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/1658c2b28f55f1f552eb662db054ce45/#faq",
+      "from": [
+        "/conf/2026/schedule/1658c2b28f55f1f552eb662db054ce45/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/1ff1e6a99e43cbc79ee48062ea156dfe/#faq",
+      "from": [
+        "/conf/2026/schedule/1ff1e6a99e43cbc79ee48062ea156dfe/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/273005784066cf9166ef7c08fc5ba686/#faq",
+      "from": [
+        "/conf/2026/schedule/273005784066cf9166ef7c08fc5ba686/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/384700fc44d299d25a6b73b38fa38870/#faq",
+      "from": [
+        "/conf/2026/schedule/384700fc44d299d25a6b73b38fa38870/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/3a574de6a65ba152733cbf247ae54d2d/#faq",
+      "from": [
+        "/conf/2026/schedule/3a574de6a65ba152733cbf247ae54d2d/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/3a5ecfdd174a02096c1b685a29c78958/#faq",
+      "from": [
+        "/conf/2026/schedule/3a5ecfdd174a02096c1b685a29c78958/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/404c47275bcd9b6fbceb8676b748321c/#faq",
+      "from": [
+        "/conf/2026/schedule/404c47275bcd9b6fbceb8676b748321c/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/4173396a76b0052395608ef918aacdbf/#faq",
+      "from": [
+        "/conf/2026/schedule/4173396a76b0052395608ef918aacdbf/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/45d129d20ebdf8326d2873d998880466/#faq",
+      "from": [
+        "/conf/2026/schedule/45d129d20ebdf8326d2873d998880466/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/4f9ef38c5bf114a812996561c38e5455/#faq",
+      "from": [
+        "/conf/2026/schedule/4f9ef38c5bf114a812996561c38e5455/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/4ff0c6241cf8433672629008d6d10223/#faq",
+      "from": [
+        "/conf/2026/schedule/4ff0c6241cf8433672629008d6d10223/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/5004748545abbc5c1dfffd50eeb14b0b/#faq",
+      "from": [
+        "/conf/2026/schedule/5004748545abbc5c1dfffd50eeb14b0b/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/50d245b496fbe7e54087e218e9b4b60d/#faq",
+      "from": [
+        "/conf/2026/schedule/50d245b496fbe7e54087e218e9b4b60d/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/518a5297b05f1d7d0807bd1638308a1c/#faq",
+      "from": [
+        "/conf/2026/schedule/518a5297b05f1d7d0807bd1638308a1c/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/53f01484ea82315c2e0d259770babcc3/#faq",
+      "from": [
+        "/conf/2026/schedule/53f01484ea82315c2e0d259770babcc3/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/5da75d13f586427954cdf193cbb1d8bd/#faq",
+      "from": [
+        "/conf/2026/schedule/5da75d13f586427954cdf193cbb1d8bd/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/5fa93e5711633f3aca7c3ed8eabd6da5/#faq",
+      "from": [
+        "/conf/2026/schedule/5fa93e5711633f3aca7c3ed8eabd6da5/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/616a26da6957b595a0bc10905cff2720/#faq",
+      "from": [
+        "/conf/2026/schedule/616a26da6957b595a0bc10905cff2720/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/6e3a9d8b4e0444ae042685debe3d45ff/#faq",
+      "from": [
+        "/conf/2026/schedule/6e3a9d8b4e0444ae042685debe3d45ff/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/730a36f1934e8c81b852400070bf08d3/#faq",
+      "from": [
+        "/conf/2026/schedule/730a36f1934e8c81b852400070bf08d3/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/73b21b1bb1a0d976eef05c0650c41455/#faq",
+      "from": [
+        "/conf/2026/schedule/73b21b1bb1a0d976eef05c0650c41455/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/764c32b9b598bb29396ae8356bce7a14/#faq",
+      "from": [
+        "/conf/2026/schedule/764c32b9b598bb29396ae8356bce7a14/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/76ddf2f65ecfd5036ad78bed7f631061/#faq",
+      "from": [
+        "/conf/2026/schedule/76ddf2f65ecfd5036ad78bed7f631061/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/76fc09beec012a1f43092ba55a295afb/#faq",
+      "from": [
+        "/conf/2026/schedule/76fc09beec012a1f43092ba55a295afb/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/78e807e1dbc29c2667c1c12e9a4dfb3b/#faq",
+      "from": [
+        "/conf/2026/schedule/78e807e1dbc29c2667c1c12e9a4dfb3b/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/7d3a7e26a24ad1ef28c0c9a913dd69bb/#faq",
+      "from": [
+        "/conf/2026/schedule/7d3a7e26a24ad1ef28c0c9a913dd69bb/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/85567715cc1d01d7002aa8db5beb1193/#faq",
+      "from": [
+        "/conf/2026/schedule/85567715cc1d01d7002aa8db5beb1193/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/89470f00e294ad39c964a82f76fe4009/#faq",
+      "from": [
+        "/conf/2026/schedule/89470f00e294ad39c964a82f76fe4009/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/8fba41477c85ead43a5570df29572942/#faq",
+      "from": [
+        "/conf/2026/schedule/8fba41477c85ead43a5570df29572942/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/9653ba6ecb6fdb9103d2008815483fef/#faq",
+      "from": [
+        "/conf/2026/schedule/9653ba6ecb6fdb9103d2008815483fef/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/9796b4572382a080bb79d9e38d49297d/#faq",
+      "from": [
+        "/conf/2026/schedule/9796b4572382a080bb79d9e38d49297d/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/a2d6aff0874a12a86810f7ffac23d12d/#faq",
+      "from": [
+        "/conf/2026/schedule/a2d6aff0874a12a86810f7ffac23d12d/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/a31ba6e2e84a482857ebc4097d93c2aa/#faq",
+      "from": [
+        "/conf/2026/schedule/a31ba6e2e84a482857ebc4097d93c2aa/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/a45eba5992e9862dfb097c03c0041374/#faq",
+      "from": [
+        "/conf/2026/schedule/a45eba5992e9862dfb097c03c0041374/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/a4dacb595dba7239ed2593ba0d6877a6/#faq",
+      "from": [
+        "/conf/2026/schedule/a4dacb595dba7239ed2593ba0d6877a6/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/a69fbe0529ffa9b7fb81ab3407e4886c/#faq",
+      "from": [
+        "/conf/2026/schedule/a69fbe0529ffa9b7fb81ab3407e4886c/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/a728ff82aae5134dd4c445ab1a0bc9d4/#faq",
+      "from": [
+        "/conf/2026/schedule/a728ff82aae5134dd4c445ab1a0bc9d4/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/a7caf168c70c3f50d1805a1cb9e5119a/#faq",
+      "from": [
+        "/conf/2026/schedule/a7caf168c70c3f50d1805a1cb9e5119a/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/a819d5400df8820255e2c10069d82614/#faq",
+      "from": [
+        "/conf/2026/schedule/a819d5400df8820255e2c10069d82614/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/a8e4cd7263cbe0a48113eebf3b0a7606/#faq",
+      "from": [
+        "/conf/2026/schedule/a8e4cd7263cbe0a48113eebf3b0a7606/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/a9f12ca7a20cde46521324c5665fb96b/#faq",
+      "from": [
+        "/conf/2026/schedule/a9f12ca7a20cde46521324c5665fb96b/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/aa2e1bf3562603a5629f2c7527b40d92/#faq",
+      "from": [
+        "/conf/2026/schedule/aa2e1bf3562603a5629f2c7527b40d92/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/aa8a73420ecf7386cb2a3b52570d338b/#faq",
+      "from": [
+        "/conf/2026/schedule/aa8a73420ecf7386cb2a3b52570d338b/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/aa9669cf887841fa3ee79abedd6b15d7/#faq",
+      "from": [
+        "/conf/2026/schedule/aa9669cf887841fa3ee79abedd6b15d7/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/ac1946c42298b0ddfaed06e7abdf4776/#faq",
+      "from": [
+        "/conf/2026/schedule/ac1946c42298b0ddfaed06e7abdf4776/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/ac9ecfab8b88cd2e0787f26ef22d1cef/#faq",
+      "from": [
+        "/conf/2026/schedule/ac9ecfab8b88cd2e0787f26ef22d1cef/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/b3acfcd8ef988b2c4826c1b762ff232a/#faq",
+      "from": [
+        "/conf/2026/schedule/b3acfcd8ef988b2c4826c1b762ff232a/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/b988a55f48a0405a74f9cd9d3bac64f8/#faq",
+      "from": [
+        "/conf/2026/schedule/b988a55f48a0405a74f9cd9d3bac64f8/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/c1415e7ff525257cfa96ef7daa49a11b/#faq",
+      "from": [
+        "/conf/2026/schedule/c1415e7ff525257cfa96ef7daa49a11b/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/c550128f032ccbaa02e723360ed92f97/#faq",
+      "from": [
+        "/conf/2026/schedule/c550128f032ccbaa02e723360ed92f97/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/c8e90ab44520b08fdf3eb7daf79864c3/#faq",
+      "from": [
+        "/conf/2026/schedule/c8e90ab44520b08fdf3eb7daf79864c3/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/c9691dd7eac4e819a180d7fd8dceb9b3/#faq",
+      "from": [
+        "/conf/2026/schedule/c9691dd7eac4e819a180d7fd8dceb9b3/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/cfb959d4eb1cc2c2a197eebd6cbfd386/#faq",
+      "from": [
+        "/conf/2026/schedule/cfb959d4eb1cc2c2a197eebd6cbfd386/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/cff81052328dd520ae4867b729bd18cf/#faq",
+      "from": [
+        "/conf/2026/schedule/cff81052328dd520ae4867b729bd18cf/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/d015ee04513e8e5aaea699e1b5a46d75/#faq",
+      "from": [
+        "/conf/2026/schedule/d015ee04513e8e5aaea699e1b5a46d75/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/d1bdf1a3eb90cb599c172cbdfa7fdd1c/#faq",
+      "from": [
+        "/conf/2026/schedule/d1bdf1a3eb90cb599c172cbdfa7fdd1c/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/d1fc287ccb02b3ea18262565aaded6cf/#faq",
+      "from": [
+        "/conf/2026/schedule/d1fc287ccb02b3ea18262565aaded6cf/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/d6f305811f351a89a8f6b6cd506c4d87/#faq",
+      "from": [
+        "/conf/2026/schedule/d6f305811f351a89a8f6b6cd506c4d87/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/d96e6d2bb0c7badfa5604e2ce8336138/#faq",
+      "from": [
+        "/conf/2026/schedule/d96e6d2bb0c7badfa5604e2ce8336138/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/da2cf64328dde7c25f0ca728a21fa034/#faq",
+      "from": [
+        "/conf/2026/schedule/da2cf64328dde7c25f0ca728a21fa034/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/da4024be753754cfdcf532eda0bc53fb/#faq",
+      "from": [
+        "/conf/2026/schedule/da4024be753754cfdcf532eda0bc53fb/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/db3a6a6b83a936623e0ac45938bbb7ef/#faq",
+      "from": [
+        "/conf/2026/schedule/db3a6a6b83a936623e0ac45938bbb7ef/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/dcd9017f3882e90a2afbdc44893441cd/#faq",
+      "from": [
+        "/conf/2026/schedule/dcd9017f3882e90a2afbdc44893441cd/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/dded18c303b6caaf7d74b4a0f125cee5/#faq",
+      "from": [
+        "/conf/2026/schedule/dded18c303b6caaf7d74b4a0f125cee5/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/df9f2a79c46a7e7d7cbb8d836152b198/#faq",
+      "from": [
+        "/conf/2026/schedule/df9f2a79c46a7e7d7cbb8d836152b198/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/e76e911ccad9bfefd3e762e6e05cf6b2/#faq",
+      "from": [
+        "/conf/2026/schedule/e76e911ccad9bfefd3e762e6e05cf6b2/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/e87d74fcfd6a5bf55d7169e394799f63/#faq",
+      "from": [
+        "/conf/2026/schedule/e87d74fcfd6a5bf55d7169e394799f63/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/f211249285d7efe0eaacae39613604fa/#faq",
+      "from": [
+        "/conf/2026/schedule/f211249285d7efe0eaacae39613604fa/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/f297e99f14761e6bb70006c8fe641692/#faq",
+      "from": [
+        "/conf/2026/schedule/f297e99f14761e6bb70006c8fe641692/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/f315e1c9a4e9db5eb0bf9bf0b8fb7a4c/#faq",
+      "from": [
+        "/conf/2026/schedule/f315e1c9a4e9db5eb0bf9bf0b8fb7a4c/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/f61ca94d4c5127803f29b6b21c9ef493/#faq",
+      "from": [
+        "/conf/2026/schedule/f61ca94d4c5127803f29b6b21c9ef493/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/f6c386dc9b66f92219c5f36fc59c5a45/#faq",
+      "from": [
+        "/conf/2026/schedule/f6c386dc9b66f92219c5f36fc59c5a45/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/f774597408f7258ec847ab837fac41e9/#faq",
+      "from": [
+        "/conf/2026/schedule/f774597408f7258ec847ab837fac41e9/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/schedule/f95ae2cfb0b6a5e2e0dfa5971f531749/#faq",
+      "from": [
+        "/conf/2026/schedule/f95ae2cfb0b6a5e2e0dfa5971f531749/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/#sponsors",
+      "from": [
+        "/conf/2026/speakers/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/14d6f634c1755cbb22a25a094e479915/#faq",
+      "from": [
+        "/conf/2026/speakers/14d6f634c1755cbb22a25a094e479915/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/6654cd5ffe035ffb380835a054460703/#faq",
+      "from": [
+        "/conf/2026/speakers/6654cd5ffe035ffb380835a054460703/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/9b868b5052cc363f49b944ab9f70357e/#faq",
+      "from": [
+        "/conf/2026/speakers/9b868b5052cc363f49b944ab9f70357e/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/acon2/#faq",
+      "from": [
+        "/conf/2026/speakers/acon2/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/aileen.chen#faq",
+      "from": [
+        "/conf/2026/speakers/aileen.chen"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/aish6595/#faq",
+      "from": [
+        "/conf/2026/speakers/aish6595/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/angel.svirkov#faq",
+      "from": [
+        "/conf/2026/speakers/angel.svirkov"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/apadmarao/#faq",
+      "from": [
+        "/conf/2026/speakers/apadmarao/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/ardatanrikulu/#faq",
+      "from": [
+        "/conf/2026/speakers/ardatanrikulu/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/asoorm/#faq",
+      "from": [
+        "/conf/2026/speakers/asoorm/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/badurinadenis/#faq",
+      "from": [
+        "/conf/2026/speakers/badurinadenis/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/benjie3/#faq",
+      "from": [
+        "/conf/2026/speakers/benjie3/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/braxtonbragg1/#faq",
+      "from": [
+        "/conf/2026/speakers/braxtonbragg1/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/brennendavis/#faq",
+      "from": [
+        "/conf/2026/speakers/brennendavis/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/cabreu/#faq",
+      "from": [
+        "/conf/2026/speakers/cabreu/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/cam78/#faq",
+      "from": [
+        "/conf/2026/speakers/cam78/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/cetin.sahin#faq",
+      "from": [
+        "/conf/2026/speakers/cetin.sahin"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/chikit/#faq",
+      "from": [
+        "/conf/2026/speakers/chikit/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/dale.seo#faq",
+      "from": [
+        "/conf/2026/speakers/dale.seo"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/dsingh1011/#faq",
+      "from": [
+        "/conf/2026/speakers/dsingh1011/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/eddynguyen/#faq",
+      "from": [
+        "/conf/2026/speakers/eddynguyen/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/elenabukareva/#faq",
+      "from": [
+        "/conf/2026/speakers/elenabukareva/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/garyxzeng/#faq",
+      "from": [
+        "/conf/2026/speakers/garyxzeng/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/gaurav.singh3#faq",
+      "from": [
+        "/conf/2026/speakers/gaurav.singh3"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/greg.macwilliam#faq",
+      "from": [
+        "/conf/2026/speakers/greg.macwilliam"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/h.minghe#faq",
+      "from": [
+        "/conf/2026/speakers/h.minghe"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/hello2358/#faq",
+      "from": [
+        "/conf/2026/speakers/hello2358/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/hpsiddhu/#faq",
+      "from": [
+        "/conf/2026/speakers/hpsiddhu/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/htnguyen203/#faq",
+      "from": [
+        "/conf/2026/speakers/htnguyen203/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/igor116/#faq",
+      "from": [
+        "/conf/2026/speakers/igor116/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/janettelc/#faq",
+      "from": [
+        "/conf/2026/speakers/janettelc/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/jbellenger/#faq",
+      "from": [
+        "/conf/2026/speakers/jbellenger/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/jburson1/#faq",
+      "from": [
+        "/conf/2026/speakers/jburson1/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/jeanleonino/#faq",
+      "from": [
+        "/conf/2026/speakers/jeanleonino/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/jeff.auriemma#faq",
+      "from": [
+        "/conf/2026/speakers/jeff.auriemma"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/jens63/#faq",
+      "from": [
+        "/conf/2026/speakers/jens63/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/jerel.miller#faq",
+      "from": [
+        "/conf/2026/speakers/jerel.miller"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/jordaneldredge1/#faq",
+      "from": [
+        "/conf/2026/speakers/jordaneldredge1/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/kamendova/#faq",
+      "from": [
+        "/conf/2026/speakers/kamendova/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/kamilkisiela/#faq",
+      "from": [
+        "/conf/2026/speakers/kamilkisiela/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/ksrinivasan4/#faq",
+      "from": [
+        "/conf/2026/speakers/ksrinivasan4/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/laurinquast/#faq",
+      "from": [
+        "/conf/2026/speakers/laurinquast/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/lee_byron.25jvpjmb#faq",
+      "from": [
+        "/conf/2026/speakers/lee_byron.25jvpjmb"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/linquan.zhang#faq",
+      "from": [
+        "/conf/2026/speakers/linquan.zhang"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/mahoney.mattj#faq",
+      "from": [
+        "/conf/2026/speakers/mahoney.mattj"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/mails.sreekanth#faq",
+      "from": [
+        "/conf/2026/speakers/mails.sreekanth"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/mark1437/#faq",
+      "from": [
+        "/conf/2026/speakers/mark1437/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/martijn.walraven#faq",
+      "from": [
+        "/conf/2026/speakers/martijn.walraven"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/matt1575/#faq",
+      "from": [
+        "/conf/2026/speakers/matt1575/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/michael_staib.23xujj9p#faq",
+      "from": [
+        "/conf/2026/speakers/michael_staib.23xujj9p"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/michaelwatson93/#faq",
+      "from": [
+        "/conf/2026/speakers/michaelwatson93/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/mkarlapudi/#faq",
+      "from": [
+        "/conf/2026/speakers/mkarlapudi/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/msethi3/#faq",
+      "from": [
+        "/conf/2026/speakers/msethi3/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/nabouelazm/#faq",
+      "from": [
+        "/conf/2026/speakers/nabouelazm/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/oleksandr_bidiuk/#faq",
+      "from": [
+        "/conf/2026/speakers/oleksandr_bidiuk/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/pascal.senn#faq",
+      "from": [
+        "/conf/2026/speakers/pascal.senn"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/qkw1221/#faq",
+      "from": [
+        "/conf/2026/speakers/qkw1221/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/ravisastryk/#faq",
+      "from": [
+        "/conf/2026/speakers/ravisastryk/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/rebello95/#faq",
+      "from": [
+        "/conf/2026/speakers/rebello95/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/robert.balicki#faq",
+      "from": [
+        "/conf/2026/speakers/robert.balicki"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/robrichard87/#faq",
+      "from": [
+        "/conf/2026/speakers/robrichard87/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/rribeirodejesus/#faq",
+      "from": [
+        "/conf/2026/speakers/rribeirodejesus/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/sabrina.wasserman#faq",
+      "from": [
+        "/conf/2026/speakers/sabrina.wasserman"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/samd6/#faq",
+      "from": [
+        "/conf/2026/speakers/samd6/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/semiprofessionally/#faq",
+      "from": [
+        "/conf/2026/speakers/semiprofessionally/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/sharon.gorla#faq",
+      "from": [
+        "/conf/2026/speakers/sharon.gorla"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/shashank.gugnani#faq",
+      "from": [
+        "/conf/2026/speakers/shashank.gugnani"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/shravanth/#faq",
+      "from": [
+        "/conf/2026/speakers/shravanth/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/sspalding2/#faq",
+      "from": [
+        "/conf/2026/speakers/sspalding2/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/stephen.haberman#faq",
+      "from": [
+        "/conf/2026/speakers/stephen.haberman"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/sulbigar.shanawaz#faq",
+      "from": [
+        "/conf/2026/speakers/sulbigar.shanawaz"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/tobbe3/#faq",
+      "from": [
+        "/conf/2026/speakers/tobbe3/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/uri_goldshtein.23xujj9a#faq",
+      "from": [
+        "/conf/2026/speakers/uri_goldshtein.23xujj9a"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/vickey.yeh#faq",
+      "from": [
+        "/conf/2026/speakers/vickey.yeh"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/vjeuxx/#faq",
+      "from": [
+        "/conf/2026/speakers/vjeuxx/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/x65han/#faq",
+      "from": [
+        "/conf/2026/speakers/x65han/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/speakers/zack.warnimont#faq",
+      "from": [
+        "/conf/2026/speakers/zack.warnimont"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/conf/2026/wg-day/#faq",
+      "from": [
+        "/conf/2026/wg-day/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/faq/#foundation",
+      "from": [
+        "/faq/",
+        "/learn/"
+      ],
+      "pages": 2
+    },
+    {
+      "target": "/faq/#how-can-i-contribute-to-the-specification",
+      "from": [
+        "/faq/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/faq/#how-does-graphql-affect-my-product-s-performance",
+      "from": [
+        "/faq/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/faq/#what-is-a-graphql-client-and-why-would-i-need-one",
+      "from": [
+        "/faq/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/faq/best-practices/#how-does-graphql-affect-my-product-s-performance",
+      "from": [
+        "/faq/best-practices/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/faq/best-practices/#what-is-a-graphql-client-and-why-would-i-need-one",
+      "from": [
+        "/faq/best-practices/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/faq/frontend/#what-is-a-graphql-client-and-why-would-i-need-one",
+      "from": [
+        "/faq/frontend/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/faq/general/#how-can-i-contribute-to-the-specification",
+      "from": [
+        "/faq/general/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/faq/general/#is-graphql-a-database-language-like-sql",
+      "from": [
+        "/faq/general/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/faq/general/#why-should-i-use-graphql",
+      "from": [
+        "/faq/general/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/faq/specification/#what-is-the-graphql-foundation",
+      "from": [
+        "/faq/specification/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/learn/best-practices/#http",
+      "from": [
+        "/faq/",
+        "/faq/general/"
+      ],
+      "pages": 2
+    },
+    {
+      "target": "/learn/best-practices/#server-side-batching-caching",
+      "from": [
+        "/faq/",
+        "/faq/general/"
+      ],
+      "pages": 2
+    },
+    {
+      "target": "/learn/best-practices/#versioning",
+      "from": [
+        "/faq/",
+        "/faq/best-practices/",
+        "/faq/getting-started/"
+      ],
+      "pages": 3
+    },
+    {
+      "target": "/learn/execution/#root-fields-resolvers",
+      "from": [
+        "/faq/",
+        "/faq/getting-started/"
+      ],
+      "pages": 2
+    },
+    {
+      "target": "/learn/serving-over-http/#response",
+      "from": [
+        "/faq/",
+        "/faq/general/"
+      ],
+      "pages": 2
+    },
+    {
+      "target": "/learn/serving-over-http/#web-request-pipeline",
+      "from": [
+        "/faq/",
+        "/faq/best-practices/"
+      ],
+      "pages": 2
+    },
+    {
+      "target": "/learn/thinking-in-graphs/#it-s-graphs-all-the-way-down",
+      "from": [
+        "/faq/",
+        "/faq/getting-started/"
+      ],
+      "pages": 2
+    },
+    {
+      "target": "/resources/backend/#documentation",
+      "from": [
+        "/resources/backend/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/resources/federation/#documentation",
+      "from": [
+        "/resources/federation/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/resources/frontend/#documentation",
+      "from": [
+        "/resources/frontend/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/resources/monitoring/#documentation",
+      "from": [
+        "/resources/monitoring/"
+      ],
+      "pages": 1
+    },
+    {
+      "target": "/resources/security/#documentation",
+      "from": [
+        "/resources/security/"
+      ],
+      "pages": 1
+    }
+  ]
+}

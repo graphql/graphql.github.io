@@ -41,15 +41,18 @@ the same code either way).
 
 ## What is measured, and how
 
-| Script           | Measures                                                                                                                                                    |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `build-time.sh`  | Cold production build: wall clock, CPU time, peak memory (`/usr/bin/time -l`). Output and caches are deleted before every run.                              |
-| `page-weight.ts` | Everything a browser downloads for a page, by resource type. Empty cache, then scrolled to the bottom so lazily loaded code and images count.               |
-| `lighthouse.ts`  | Lighthouse performance category, default mobile settings (simulated slow 4G, 4× CPU slowdown). Median of N runs, all samples kept.                          |
-| `dev-startup.ts` | Dev server: time until it answers, and first and second response per route, from cold caches.                                                               |
-| `visual-diff.ts` | Full-page screenshots of both origins, desktop and mobile, light and dark, compared pixel by pixel. `first-diff.ts` and `crop.ts` help locate a difference. |
-| `head-diff.ts`   | Status, title, `<h1>` and the meta tags that search engines and link previews read, for every page in a sitemap, on both origins.                           |
-| `proxy.mjs`      | Not a measurement: a reverse proxy that applies the same Brotli/gzip to both servers.                                                                       |
+| Script               | Measures                                                                                                                                                    |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `build-time.sh`      | Cold production build: wall clock, CPU time, peak memory (`/usr/bin/time -l`). Output and caches are deleted before every run.                              |
+| `page-weight.ts`     | Everything a browser downloads for a page, by resource type. Empty cache, then scrolled to the bottom so lazily loaded code and images count.               |
+| `lighthouse.ts`      | Lighthouse performance category, default mobile settings (simulated slow 4G, 4× CPU slowdown). Median of N runs, all samples kept.                          |
+| `dev-startup.ts`     | Dev server: time until it answers, and first and second response per route, from cold caches.                                                               |
+| `visual-diff.ts`     | Full-page screenshots of both origins, desktop and mobile, light and dark, compared pixel by pixel. `first-diff.ts` and `crop.ts` help locate a difference. |
+| `head-diff.ts`       | Status, title, `<h1>`, heading ids and the meta tags that search engines and link previews read, for every page in a sitemap, on both origins.              |
+| `route-diff.ts`      | Where every path of the Next.js build ends up on two origins: pages with and without the trailing slash, generated images, `public/`, endpoints, redirects. |
+| `link-check.ts`      | Every internal link on every page of one origin: targets that answer 404, and `#fragment`s that no element in the target carries.                           |
+| `proxy.mjs`          | Not a measurement: a reverse proxy that applies the same Brotli/gzip to both servers.                                                                       |
+| `vercel-emulator.ts` | Not a measurement: serves a `.vercel/output` folder through the routing table Vercel would build from it and `vercel.json`.                                 |
 
 Things worth knowing when reading the numbers:
 
@@ -115,4 +118,46 @@ pnpm exec tsx benchmarks/head-diff.ts --a http://localhost:3200 --b http://127.0
 # Visual comparison
 pnpm exec tsx benchmarks/visual-diff.ts --a http://localhost:3200 --b http://127.0.0.1:4321 \
   --routes benchmarks/routes.txt --out benchmarks/.out/visual
+
+# Every path, against the branch as Vercel would route it (see below)
+VERCEL=1 pnpm exec astro build
+pnpm exec tsx benchmarks/vercel-emulator.ts --output .vercel/output --port 4330 \
+  --functions http://127.0.0.1:4321 &
+pnpm exec tsx benchmarks/route-diff.ts --next-build ../before --bodies \
+  --a http://localhost:3200 --b http://127.0.0.1:4330 --out benchmarks/results/route-diff.json
+pnpm exec tsx benchmarks/route-diff.ts --next-build ../before \
+  --only "page,page without trailing slash,generated file,endpoint,redirect,rewrite,probe" \
+  --concurrency 4 --a https://graphql.org --b http://127.0.0.1:4330 \
+  --out benchmarks/results/route-diff-live.json
+
+# Internal links
+pnpm exec tsx benchmarks/link-check.ts --origin http://localhost:3200 \
+  --sitemap http://127.0.0.1:4321/sitemap.xml --out benchmarks/results/links-next.json
+pnpm exec tsx benchmarks/link-check.ts --origin http://127.0.0.1:4330 \
+  --sitemap http://127.0.0.1:4321/sitemap.xml --out benchmarks/results/links-astro.json
 ```
+
+## Paths, redirects and the Vercel emulator
+
+`route-diff.ts` does not trust a sitemap. It reads the manifests of a
+`next build` (`--next-build`) for every page and generated file, walks its
+`public/` folder, takes every redirect and rewrite Next.js compiled from
+`next.config.js` and `vercel.json`, and adds a few requests that test a rule
+instead of a list (an unknown page, upper case, a query string, `index.html`).
+Rules with parameters are tried with values real pages use and with one that
+no page uses. Each request is followed to where it ends, on both origins.
+
+The local Node server is not a fair stand-in for production here: pattern
+redirects, the two proxies and the CORS headers exist only in `vercel.json`,
+and Vercel applies them. `vercel-emulator.ts` fills that gap as far as it can
+be filled offline. It builds the routing table the way `vercel build` does,
+with Vercel's own `@vercel/routing-utils`, from the adapter's `config.json`
+and `vercel.json`, and matches requests against it as the Build Output API
+documents. It passes requests for functions to the Node build and fetches
+external rewrites from their origin.
+
+It is still an emulation. Its assumptions are listed at the top of the file;
+the one that matters most is that Vercel serves `dir/index.html` for `/dir`
+without a trailing slash, which the 113 speaker pages with a dot in their ID
+rely on. Once a preview deployment exists, point `--b` at it and the
+comparison is against the real thing.

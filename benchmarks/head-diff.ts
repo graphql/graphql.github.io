@@ -1,6 +1,7 @@
 /**
- * Compares what two builds say about every page: status, `<title>`, and the
- * meta tags search engines and link previews read.
+ * Compares what two builds say about every page: status, `<title>`, the ids
+ * of its headings (what `#fragment` links point at), and the meta tags search
+ * engines and link previews read.
  *
  *   tsx benchmarks/head-diff.ts --a http://localhost:3200 --b http://127.0.0.1:4321 \
  *     --sitemap http://127.0.0.1:4321/sitemap.xml --out benchmarks/results/head-diff.json
@@ -81,6 +82,11 @@ async function read(origin: string, path: string) {
         .replace(/\s+/g, " ")
         .trim(),
     ),
+    // What `#fragment` links can point at.
+    anchors: [...html.matchAll(/<h[1-6]\b[^>]*?\bid="([^"]+)"/g)]
+      .map(match => decode(match[1]))
+      .sort()
+      .join(" "),
   }
   for (const name of META) {
     const tag = [...head.matchAll(/<meta\b(?:[^>"]|"[^"]*")*>/g)].find(match =>
@@ -121,6 +127,12 @@ await Promise.all(
         read(values.b!, path),
       ])
       for (const field of Object.keys(a)) {
+        // An anchor only matters if `a` has it and `b` does not: links to it
+        // would break. Extra ones in `b` are fine.
+        if (field === "anchors") {
+          const kept = new Set(b.anchors.split(" "))
+          if (a.anchors.split(" ").every(id => !id || kept.has(id))) continue
+        }
         if (a[field] !== b[field]) {
           differences.push({ path, field, a: a[field], b: b[field] })
         }
@@ -158,7 +170,15 @@ if (values.out) {
         measuredAt: new Date().toISOString(),
         pages: paths.length,
         identical: paths.length - pagesWithDifferences,
-        fields: ["status", "resolved", "title", "canonical", "h1", ...META],
+        fields: [
+          "status",
+          "resolved",
+          "title",
+          "canonical",
+          "h1",
+          "anchors",
+          ...META,
+        ],
         byField,
         // Up to ten examples per field; the counts above are complete.
         examples: Object.fromEntries(
