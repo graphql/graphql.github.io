@@ -79,6 +79,10 @@ locally, Vercel adapter when `VERCEL` is set).
   raw source. `.mdx` files outside `src/content`
   compile to React components (`plugins/react-mdx.ts`).
 - Links and images: `@/lib/link` and `@/lib/image`.
+- `vercel.json` sources match literally, and every page URL gets its trailing
+  slash before a rewrite runs. A rule with `:params`, a rewrite or a header
+  rule ends in `{/}?` so that both forms match. A relative link in content
+  (`./queries`) is relative to the file, not to the page's URL.
 - `prebuild` fetches GitHub stats and syncs the landing schema and working
   groups. Cold build needs network.
 - Search is Pagefind, indexed after the build (`postbuild`). In dev it serves

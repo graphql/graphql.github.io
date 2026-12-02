@@ -31,6 +31,10 @@ export function sitemap({
               pathname !== "/404/" &&
               !exclude.some(pattern => pattern.test(pathname)),
           )
+          // A last segment with a dot in it (`/speakers/jane.doe/`) reads as
+          // a file name: Vercel serves that page without the slash and
+          // redirects the other form, as Next.js did.
+          .map(pathname => pathname.replace(/(\/[^/]+\.\w+)\/$/, "$1"))
           .sort()
         const xml =
           `<?xml version="1.0" encoding="UTF-8"?>\n` +
