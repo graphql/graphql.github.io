@@ -80,7 +80,7 @@ export const parisSessions: EventSession[] = [
   {
     id: 6003,
     uuid: "4bf424bf-901c-4589-ba92-c508ff9b2723",
-    title: "Explaining GraphQL Federation to my non-technical wife",
+    title: "Explaining GraphQL Federation to my non-technical spouse",
     start: "2026-12-02T11:20:00+01:00",
     end: "2026-12-02T11:45:00+01:00",
     tags: ["GraphQL", "Federation"],
