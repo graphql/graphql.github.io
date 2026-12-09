@@ -676,6 +676,8 @@ export const ambassadors202512: Ambassador[] = [
     label: "Derek Kuc",
     imageUrl: "https://github.com/dariuszkuc.png",
     alt: "Derek Kuc",
+    emeritus: true,
+    term: "2025-2026",
     location: {
       name: "United States",
       flag: "🇺🇸",
@@ -708,6 +710,8 @@ export const ambassadors202512: Ambassador[] = [
     label: "Gil Gardosh",
     imageUrl: "https://github.com/gilgardosh.png",
     alt: "Gil Gardosh",
+    emeritus: true,
+    term: "2025-2026",
     location: {
       name: "Israel",
       flag: "🇮🇱",
@@ -883,6 +887,8 @@ export const ambassadors202512: Ambassador[] = [
     label: "Valentin Cocaud",
     imageUrl: "https://github.com/EmrysMyrddin.png",
     alt: "Valentin Cocaud",
+    emeritus: true,
+    term: "2025-2026",
     location: {
       name: "France",
       flag: "🇫🇷",
@@ -1123,10 +1129,79 @@ export const ambassadors202609: Ambassador[] = [
   },
 ]
 
+export const ambassadors202612: Ambassador[] = [
+  {
+    label: "Dale Seo",
+    imageUrl: "https://github.com/daleseo.png",
+    alt: "Dale Seo",
+    location: {
+      name: "Canada",
+      flag: "🇨🇦",
+    },
+    askMeAbout: ["Apollo Skills", "GraphQL & AI", "Korean developer community"],
+    organizes: [
+      {
+        name: "GraphQL Toronto",
+        url: "https://guild.host/graphql-toronto",
+      },
+    ],
+    tags: [
+      {
+        label: "BlueSky",
+        url: "https://bsky.app/profile/daleseo.com",
+        icon: <Bluesky2Icon className="size-5" />,
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/daleseo",
+        icon: <GitHubIcon className="size-5" />,
+      },
+      {
+        label: "LinkedIn",
+        url: "https://www.linkedin.com/in/daleseo/",
+        icon: <LinkedInIcon className="size-5" />,
+      },
+      {
+        label: "X",
+        url: "https://x.com/DaleSeo",
+        icon: <TwitterIcon className="size-5" />,
+      },
+      {
+        label: "YouTube",
+        url: "https://www.youtube.com/@DaleSeo",
+        icon: <YouTube2Icon className="size-5" />,
+      },
+    ],
+  },
+  {
+    label: "David Stutt",
+    imageUrl: "/img/ambassadors/david-stutt.jpg",
+    alt: "David Stutt",
+    location: {
+      name: "United Kingdom",
+      flag: "🇬🇧",
+    },
+    askMeAbout: ["Cosmo", "federation"],
+    tags: [
+      {
+        label: "GitHub",
+        url: "https://github.com/aenimus",
+        icon: <GitHubIcon className="size-5" />,
+      },
+      {
+        label: "LinkedIn",
+        url: "https://www.linkedin.com/in/davidstutt/",
+        icon: <LinkedInIcon className="size-5" />,
+      },
+    ],
+  },
+]
+
 export const ambassadors = [
   ...ambassadors202509,
   ...ambassadors202512,
   ...ambassadors202603,
   ...ambassadors202606,
   ...ambassadors202609,
+  ...ambassadors202612,
 ].sort((a, z) => a.label.localeCompare(z.label, "en-US"))
