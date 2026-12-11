@@ -1,0 +1,172 @@
+---
+title: "GraphQL 2026: Wrapped"
+tags: ["announcements", "community"]
+date: 2026-12-11
+byline: GraphQL Foundation
+featured: true
+---
+
+
+What a year! Before everyone logs off for the holidays, let's look back at what
+the GraphQL community shipped, organised, and celebrated in 2026, in numbers.
+
+![GraphQL 2026 Wrapped: 2,142 pull requests merged, 139 contributors, 2 spec releases including the first-ever GraphQL over HTTP spec, GraphQL.js v17, and 100+ working group meetings](/img/blog/graphql-2026-wrapped/hero.png)
+
+
+Activity peaked in May, around the graphql-js v17 betas and GraphiQL 6 work, and again in November, around the GraphiQL 6 launch, the September 2026 spec edition blog post and GraphQL Days Paris. August was the quietest month ☀️.
+
+## Top 10 most active repositories
+
+Ranked by pull requests merged in 2026. Contributors are the people who
+authored at least one merged pull request, bots excluded.
+
+| Repository | Pull requests merged | Issues opened | Contributors |
+| :--- | ---: | ---: | ---: |
+| [graphql-js](https://github.com/graphql/graphql-js) | 543 | 27 | 29 |
+| [graphiql](https://github.com/graphql/graphiql) | 496 | 77 | 28 |
+| [graphql.github.io](https://github.com/graphql/graphql.github.io) | 276 | 28 | 54 |
+| [graphql-wg](https://github.com/graphql/graphql-wg) | 202 | 5 | 24 |
+| [ai-wg](https://github.com/graphql/ai-wg) | 119 | 3 | 21 |
+| [graphql-over-http](https://github.com/graphql/graphql-over-http) | 70 | 5 | 6 |
+| [golden-path-wg](https://github.com/graphql/golden-path-wg) | 62 | 1 | 14 |
+| [composite-schemas-wg](https://github.com/graphql/composite-schemas-wg) | 60 | 0 | 9 |
+| [community-wg](https://github.com/graphql/community-wg) | 39 | 7 | 6 |
+| [otel-wg](https://github.com/graphql/otel-wg) | 34 | 0 | 5 |
+
+
+
+## Specifications
+
+**1 new GraphQL specification.** The [September 2026
+release](/blog/2026-11-13-september-2026-graphql-spec/) is the first one on our
+new, roughly yearly cadence, following a 2025 release that came after a four-year
+gap. Among other things, it allows empty selection sets, which makes life easier
+for clients that strip client-only fields before sending a request.
+
+**1 first-ever GraphQL over HTTP specification.** After years of collaboration,
+the [GraphQL over HTTP specification](/blog/2026-11-12-announcing-the-graphql-over-http-spec/)
+had its [first release](https://http-spec.graphql.org/September2026/). It
+introduces the `application/graphql-response+json` media type and clear
+guidance on status codes, so "200 Not OK" is finally a thing of the past
+(sorry, [HTTP 500](/blog/2026-04-01-a-new-era-for-graphql-observability/)).
+
+**8 GAPs.** The new [GraphQL Auxiliary Proposals](/blog/2026-06-01-announcing-gaps/)
+project gives community-written specifications a home. Eight GAPs are already
+published on [gaps.graphql.org](https://gaps.graphql.org/), including the
+`@mock` directive in [GAP-10](https://gaps.graphql.org/GAP-10/draft/).
+
+## GraphQL.js
+- **v17 shipped** in June ([blog post](https://graphql.org/blog/2026-06-15-introducing-graphql-js-v17/)).
+- The release process was reworked (it moved away from changesets) and v17 API docs were refreshed.
+- New experimental features: directives on directive definitions, tracing channels, empty selection sets, and empty types (in progress).
+
+## GraphiQL
+- **GraphiQL 6** went stable, with a [release blog post](https://github.com/graphql/graphql.github.io/pulls?q=GraphiQL+6) in November. 
+- A new Schema Explorer, a Transport API, history diffs, settings (theme, density, font size), a new design token palette, React Compiler and TypeScript 7.
+
+## Working groups
+
+**100+ working group meetings.** Between the main [GraphQL Working
+Group](https://github.com/graphql/graphql-wg) and its subcommittees, more than
+100 meetings were on the calendar this year, all of them open to anyone, with
+agendas and notes on GitHub.
+
+**1 new working group.** The [Golden Path working
+group](https://github.com/graphql/golden-path-wg) started meeting in February.
+Its goal is to define the practices that give new GraphQL users the best chance
+of success, and to promote them across libraries and tools. Follow along on
+[goldenpath.graphql.org](https://goldenpath.graphql.org).
+
+The other working groups kept busy too:
+
+- The [Composite Schemas working group](https://github.com/graphql/composite-schemas-wg),
+  our busiest, with meetings almost every week, continued its work on a
+  vendor-neutral approach to composing GraphQL schemas.
+- The [AI working group](https://github.com/graphql/ai-wg) explored how agents
+  can navigate large schemas, with proposals such as
+  [semantic introspection](https://github.com/graphql/ai-wg/blob/main/rfcs/semantic-introspection.md)
+  and the `@mock` directive, and a benchmark for
+  [schema-aware embeddings](/blog/2026-07-17-graphql-embedding-model-for-agents/).
+- The [OpenTelemetry working group](https://github.com/graphql/otel-wg) proposed
+  [semantic conventions for GraphQL](https://github.com/open-telemetry/semantic-conventions/pull/3515)
+  to the OpenTelemetry project.
+- The [GraphQL.js working group](https://github.com/graphql/graphql-js-wg)
+  shipped [v17](/blog/2026-06-15-introducing-graphql-js-v17/).
+- The [Community working group](https://github.com/graphql/community-wg) ran
+  discussions on grants, events, Locals, and outreach.
+
+Working group members also met in person at the Working Group Day that
+followed GraphQLConf. Want to join? Grab an invite from
+[calendar.graphql.org](https://calendar.graphql.org) and add yourself to an
+agenda.
+
+## Grants
+
+**3 community grants**, totalling $18,000, were [awarded in
+H1](/blog/2026-06-16-announcing-h1-2026-graphql-community-grants/):
+
+- GraphiQL 6, by Trevor Scheer. You've already seen the result above!
+- GraphQL.js maintenance, by Yaacov Rydzinski, who led the v17 release.
+- An interactive GraphQL tutorial, by Alec Aivazis.
+
+The grant program is ongoing. If you have an idea that would help the
+ecosystem, [apply](/community/foundation/community-grant/)!
+
+## Events
+
+**1 GraphQLConf.** [GraphQLConf 2026](/blog/2026-07-14-graphqlconf-2026-wrapup/)
+went back to GraphQL's roots in the Bay Area on May 19-20, with **73** sessions
+from **77** speakers, followed by a Working Group Day at Meta's Fremont campus.
+**71** session recordings are available on
+[GraphQL TV](https://www.youtube.com/@graphqltv).
+
+**7 GraphQL Days.** [GraphQL Day](/day/) went on a world tour with
+[FOST](https://joinfost.io/), with **45** sessions across
+[Singapore](/day/2026/singapore/), [New York City](/day/2026/nyc/),
+[Amsterdam](/day/2026/amsterdam/), [Bengaluru](/day/2026/bengaluru/),
+[London](/day/2026/london/), [Melbourne](/day/2026/melbourne/) and
+[Paris](/day/2026/paris/).
+
+**6 new GraphQL Locals.** Welcome to the GraphQL meetups in Delhi, Kerala,
+Lucknow, Montreal, Philadelphia and Toronto! Find one near you on the
+[events page](/community/events/), or [start your
+own](/community/foundation/local-initiative/).
+
+## Community
+
+**10 new Ambassadors.** The [Ambassador program](/community/ambassadors/)
+celebrated its [first birthday](/blog/2026-09-08-one-year-of-the-ambassador-program/)
+and welcomed Akshat, Ayush, Emily and Ivan in
+[April](/blog/2026-04-16-meet-the-spring-ambassador-cohort/), Željko and
+Christian in [June](/blog/2026-06-18-meet-the-ambassadors-cohort-2/),
+Eeshaan and Jean Lucas in
+[September](/blog/2026-09-08-one-year-of-the-ambassador-program/), and Dale
+and David in [December](/blog/2026-12-08-welcome-dale-and-david/). Six members
+of the first cohort also became our first Ambassador Emeriti.
+
+**52 GraphQL Stars.** The third edition of [GraphQL
+Stars](/blog/2026-10-23-introducing-graphql-stars-and-people-of-graphql/)
+launched alongside [People of GraphQL](https://people.graphql.org), a new home
+for the people behind GraphQL.
+
+**1 new Foundation member.** We are happy to welcome
+[WunderGraph](https://wundergraph.com/) as a member of the GraphQL Foundation!
+See all our [members](/community/foundation/members/), and consider
+[joining](/community/foundation/join/).
+
+## Wrapping up
+
+To everyone who sent a pull request, filed an issue, joined a working group
+call, gave a talk, organised a meetup, or answered a question on
+[Discord](https://discord.graphql.org): 
+
+**THANK YOU!**
+
+None of this would be possible without the [members](/community/foundation/members/)
+of the GraphQL Foundation. Their dues fund the community grants, GraphQLConf,
+the infrastructure behind our projects, and the people who keep the GraphQL
+project running day to day. If your organisation depends on GraphQL,
+[become a member](/community/foundation/join/) and help us make 2027 even
+better.
+
+See you in 2027 🎉
