@@ -1,4 +1,6 @@
 {
+  "framework": "astro",
+  "buildCommand": "pnpm build",
   "redirects": [
     {
       "source": "/day/2026",

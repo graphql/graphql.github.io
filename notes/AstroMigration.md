@@ -139,21 +139,21 @@ and of
 
 ## What changes and what does not
 
-| Area          | Today                                         | On the branch                                                                                 |
-| ------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Content       | MDX in `src/pages/`, ordered by `_meta` files | The same files in `src/content/`, same paths, same `_meta` files                              |
-| Components    | React 18                                      | The same components on React 19                                                               |
-| Styling       | Tailwind 3, one Less file                     | Tailwind 3, same config; no Less                                                              |
-| Code blocks   | Shiki 1.29.2 through Nextra                   | Shiki 1.29.2 and `rehype-pretty-code`, the versions Nextra 3 used, so the markup is identical |
-| Social images | `next/og`                                     | `@vercel/og` 0.6.3, the renderer Next.js 14 bundles                                           |
-| Images        | `next/image` and Vercel's optimizer           | `@/lib/image` and the same Vercel optimizer, same sizes and blur-up previews                  |
-| Search        | FlexSearch, built by Nextra                   | [Pagefind](https://pagefind.app), behind the same search box                                  |
-| Navigation    | Client-side routing                           | Ordinary page loads, prefetched on hover                                                      |
-| Routing       | Pages Router and App Router                   | One: `src/pages/`                                                                             |
-| Hosting       | Vercel                                        | Vercel; redirects, proxies and headers still live in `vercel.json`                            |
-| Commands      | `pnpm dev`, `pnpm build`, `pnpm start`        | The same three                                                                                |
-| Patches       | 3                                             | 1 (`mermaid-isomorphic`)                                                                      |
-| Sitemap, RSS  | `next-sitemap` (not served), `/blog/rss.xml`  | `/sitemap.xml` with 942 URLs, `/blog/rss.xml`                                                 |
+| Area          | Today                                         | On the branch                                                                                          |
+| ------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Content       | MDX in `src/pages/`, ordered by `_meta` files | The same files in `src/content/`, same paths, same `_meta` files                                       |
+| Components    | React 18                                      | The same components on React 19                                                                        |
+| Styling       | Tailwind 3, one Less file                     | Tailwind 3, same config; no Less                                                                       |
+| Code blocks   | Shiki 1.29.2 through Nextra                   | Shiki 1.29.2 and `rehype-pretty-code`, the versions Nextra 3 used, so the markup is identical          |
+| Social images | `next/og`                                     | `@vercel/og` 0.6.3, the renderer Next.js 14 bundles                                                    |
+| Images        | `next/image` and Vercel's optimizer           | `@/lib/image` and the same Vercel optimizer, same sizes and blur-up previews                           |
+| Search        | FlexSearch, built by Nextra                   | [Pagefind](https://pagefind.app), behind the same search box                                           |
+| Navigation    | Client-side routing                           | Ordinary page loads, prefetched on hover                                                               |
+| Routing       | Pages Router and App Router                   | One: `src/pages/`                                                                                      |
+| Hosting       | Vercel                                        | Vercel; redirects, proxies and headers still live in `vercel.json`, which now also names the framework |
+| Commands      | `pnpm dev`, `pnpm build`, `pnpm start`        | The same three                                                                                         |
+| Patches       | 3                                             | 1 (`mermaid-isomorphic`)                                                                               |
+| Sitemap, RSS  | `next-sitemap` (not served), `/blog/rss.xml`  | `/sitemap.xml` with 942 URLs, `/blog/rss.xml`                                                          |
 
 For someone writing a blog post or fixing a Learn page, the change is the
 folder name. For someone writing components, the one new idea is the island:
