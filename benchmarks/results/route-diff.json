@@ -1,22 +1,22 @@
 {
   "a": "http://localhost:3200",
   "b": "http://127.0.0.1:4330",
-  "measuredAt": "2026-12-02T12:33:20.286Z",
-  "requested": 3433,
-  "same": 2870,
+  "measuredAt": "2026-12-11T23:19:01.837Z",
+  "requested": 3436,
+  "same": 2873,
   "summary": [
     {
       "kind": "page",
-      "requested": 941,
-      "same": 940,
+      "requested": 942,
+      "same": 941,
       "byDifference": {
         "status": 1
       }
     },
     {
       "kind": "page without trailing slash",
-      "requested": 940,
-      "same": 939,
+      "requested": 941,
+      "same": 940,
       "byDifference": {
         "status": 1,
         "permanent or temporary": 1
@@ -33,8 +33,8 @@
     },
     {
       "kind": "public file",
-      "requested": 723,
-      "same": 722,
+      "requested": 724,
+      "same": 723,
       "byDifference": {
         "content type": 1
       }
@@ -79,13 +79,13 @@
         "hops": [],
         "end": "200 /blog/rss.xml",
         "type": "application/xml",
-        "hash": "277ed00a9cac12b7433174c3da5ac134ffc4b5d3"
+        "hash": "c42cbab1c4244453b254e6562cf79dd0d8bd8940"
       },
       "b": {
         "hops": [],
         "end": "200 /blog/rss.xml",
         "type": "application/xml",
-        "hash": "4964991fc177a1370d78da91747990018ddfff41"
+        "hash": "d996bdce9b24832ed4188de6749b814dcef1ccfa"
       },
       "differences": [
         "content"
@@ -98,13 +98,13 @@
         "hops": [],
         "end": "200 /community/events/rss.xml",
         "type": "application/xml",
-        "hash": "a2cc4fa82388bcd9cf97dfa19768c2ce6f111fc4"
+        "hash": "5a7b97dc9f5c584e9d5dcf9fd09005ab7584f91f"
       },
       "b": {
         "hops": [],
         "end": "200 /community/events/rss.xml",
         "type": "application/xml",
-        "hash": "17467c35b9f3e823d94c0c6ca0de3bc29eff8d73"
+        "hash": "4e05a916c8b7301c4d4ac86fb2083fdfa086e7e2"
       },
       "differences": [
         "content"
@@ -898,7 +898,7 @@
         "hops": [],
         "end": "200 /sitemap.xml",
         "type": "application/xml",
-        "hash": "c2f5ab246efbc4512df169ded4bdf4ecd65def06"
+        "hash": "7607f47cc789c730a3438290adadf8f63821eb2a"
       },
       "differences": [
         "status"

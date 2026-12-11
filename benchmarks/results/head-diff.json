@@ -1,9 +1,9 @@
 {
   "a": "http://localhost:3200",
   "b": "http://127.0.0.1:4321",
-  "measuredAt": "2026-12-02T12:36:16.141Z",
-  "pages": 941,
-  "identical": 941,
+  "measuredAt": "2026-12-11T23:18:33.745Z",
+  "pages": 942,
+  "identical": 942,
   "fields": [
     "status",
     "resolved",

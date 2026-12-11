@@ -1,22 +1,22 @@
 {
   "a": "https://graphql.org",
   "b": "http://127.0.0.1:4330",
-  "measuredAt": "2026-12-02T12:38:19.503Z",
-  "requested": 2710,
-  "same": 2147,
+  "measuredAt": "2026-12-11T23:24:26.778Z",
+  "requested": 2712,
+  "same": 2149,
   "summary": [
     {
       "kind": "page",
-      "requested": 941,
-      "same": 940,
+      "requested": 942,
+      "same": 941,
       "byDifference": {
         "status": 1
       }
     },
     {
       "kind": "page without trailing slash",
-      "requested": 940,
-      "same": 939,
+      "requested": 941,
+      "same": 940,
       "byDifference": {
         "status": 1,
         "permanent or temporary": 1

@@ -1,8 +1,8 @@
 {
   "origin": "http://localhost:3200",
-  "measuredAt": "2026-12-02T12:33:40.027Z",
-  "pages": 941,
-  "targets": 1307,
+  "measuredAt": "2026-12-11T23:19:17.708Z",
+  "pages": 942,
+  "targets": 1308,
   "broken": [
     {
       "target": "/community/ambassadors/standards-of-excellence/",
