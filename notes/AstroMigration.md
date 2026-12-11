@@ -45,6 +45,13 @@ Nothing here is a claim about real visitors yet. These are lab measurements on
 one machine; the method is below and the scripts are in
 [`benchmarks/`](../benchmarks).
 
+The same case on one page, with charts:
+[`astro-migration/summary.pdf`](./astro-migration/summary.pdf), also
+[as an image](./astro-migration/summary.png). `benchmarks/summary.ts` draws it
+from the result files.
+
+![The headline numbers and two charts from the summary](./astro-migration/overview.png)
+
 ## Why change anything
 
 ### The stack we are on
@@ -146,7 +153,7 @@ and of
 | Hosting       | Vercel                                        | Vercel; redirects, proxies and headers still live in `vercel.json`                            |
 | Commands      | `pnpm dev`, `pnpm build`, `pnpm start`        | The same three                                                                                |
 | Patches       | 3                                             | 1 (`mermaid-isomorphic`)                                                                      |
-| Sitemap, RSS  | `next-sitemap` (not served), `/blog/rss.xml`  | `/sitemap.xml` with 941 URLs, `/blog/rss.xml`                                                 |
+| Sitemap, RSS  | `next-sitemap` (not served), `/blog/rss.xml`  | `/sitemap.xml` with 942 URLs, `/blog/rss.xml`                                                 |
 
 For someone writing a blog post or fixing a Learn page, the change is the
 folder name. For someone writing components, the one new idea is the island:
@@ -197,7 +204,11 @@ What follows from that, and what does not:
 
 Both builds were measured on the same machine (Apple M2, 8 cores, 24 GB) with
 the same Node.js (26.13.1), from the same committed data: the current site at
-`57c6f6e9` (`source` when the branch was cut) and the branch at its head.
+`57c6f6e9` (`source` when the branch was cut, 1 December 2026) and the branch
+at its head. The branch was later rebased onto `source` at `4152af78`
+(12 December 2026), and the comparisons of pages, addresses and links under
+"Is it the same site?" were run again there, with the same results; the
+numbers below them are from that run.
 Everything can be rerun with the scripts in [`benchmarks/`](../benchmarks);
 the raw output is in [`benchmarks/results/`](../benchmarks/results), and the
 tables below are printed from it by `benchmarks/report.ts`.
@@ -375,23 +386,23 @@ For 22 pages, at desktop and mobile widths, in light and dark mode (88 pairs):
   - `/brand/` is 56 pixels taller: a heading that overlapped the row of logos
     below it no longer does.
 
-**Pages and metadata.** `benchmarks/head-diff.ts` requested all 941 pages in
+**Pages and metadata.** `benchmarks/head-diff.ts` requested all 942 pages in
 the new sitemap from both builds and compared the status, the URL each ends
 up at, `<title>`, the canonical link, `<h1>`, the description, `robots`, and
-the Open Graph and Twitter tags. All 941 match in every field. It also
+the Open Graph and Twitter tags. All 942 match in every field. It also
 compared the ids of the headings on each page, which is what a link ending in
 `#fields` points at: every id the current site has is there on the branch.
 (The branch adds one, on the title of 65 pages.)
 
 **Every path.** `benchmarks/route-diff.ts` does not trust a sitemap. It takes
-its list from the current site's own build: all 941 pages with and without a
-trailing slash, the 543 generated images and feeds, the 723 files in
+its list from the current site's own build: all 942 pages with and without a
+trailing slash, the 543 generated images and feeds, the 724 files in
 `public/`, the three endpoints, and the source of every redirect and proxy
-rule in `vercel.json`, 3,433 requests in all. It follows each one to where it
+rule in `vercel.json`, 3,436 requests in all. It follows each one to where it
 ends, on the current build and on the branch as Vercel would route it, and
 compares status, final address, content type and, for files, the bytes.
 
-2,870 requests end in the same place. The other 563:
+2,873 requests end in the same place. The other 563:
 
 - **539 social images** moved from `…/opengraph-image` to
   `…/opengraph-image.png`. The old address redirects to the new one.
@@ -409,8 +420,8 @@ compares status, final address, content type and, for files, the bytes.
   `/learn/`.
 
 The same requests, without the files in `public/`, were then made to
-graphql.org itself instead of a local build of it: 2,710 requests, of which
-2,147 end in the same place. The differences are the same groups, plus three
+graphql.org itself instead of a local build of it: 2,712 requests, of which
+2,149 end in the same place. The differences are the same groups, plus three
 addresses that answer 200 on the live site and 404 on the branch
 (`/_meta/`, `/learn/_meta/` and `/500/`, none of them a page).
 
@@ -449,7 +460,7 @@ instant it has loaded; they now wait for that explicitly.
 
 **What is deliberately different.**
 
-- The site now serves `/sitemap.xml` (941 URLs). Today that URL is a 404.
+- The site now serves `/sitemap.xml` (942 URLs). Today that URL is a 404.
 - Generated social images have a `.png` extension. The old addresses
   redirect.
 - Nextra's `_meta` files are no longer reachable as pages (`/learn/_meta/`
