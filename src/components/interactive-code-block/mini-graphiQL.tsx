@@ -19,7 +19,9 @@ import { UsersSchema } from "./users-schema"
 import { CodeBlockLabel } from "@/components/pre/code-block-label"
 
 export type MiniGraphiQLProps = {
-  children: string
+  /** The fenced source: "```graphql\n# { "graphiql": true }\n…\n```" */
+  code?: string
+  children?: string
 }
 
 interface MiniGraphiQLState {
@@ -55,7 +57,8 @@ export default class MiniGraphiQL extends Component<
   constructor(props: MiniGraphiQLProps) {
     super(props)
 
-    const codeMatch = this.props.children.match(/```graphql\s*\n([\s\S]*?)```/)
+    const source = this.props.code ?? this.props.children ?? ""
+    const codeMatch = source.match(/```graphql\s*\n([\s\S]*?)```/)
     const blockContent = codeMatch?.[1]
     const [firstLine, ...rest] = (blockContent || "").split("\n")
 
@@ -95,7 +98,9 @@ export default class MiniGraphiQL extends Component<
 
     return (
       <div
-        className="[&:not(:first-child)]:_mt-6 grid grid-cols-2 border border-neu-200 text-sm dark:border-neu-50"
+        // As an island the editor is the only child of its `<astro-island>`
+        // wrapper, so the "not the first block" spacing looks at the wrapper.
+        className="[&:not(:first-child)]:_mt-6 grid grid-cols-2 border border-neu-200 text-sm dark:border-neu-50 [astro-island:not(:first-child)>&]:mt-6"
         suppressHydrationWarning
       >
         {Object.keys(this.state.variableToType).length > 0 ? (

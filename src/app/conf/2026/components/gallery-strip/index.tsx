@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 import { clsx } from "clsx"
-import Image from "next/image"
-import type { StaticImageData } from "next/image"
+import Image from "@/lib/image"
+import type { StaticImageData } from "@/lib/image"
 
 import { Marquee } from "@/app/conf/_design-system/marquee"
 

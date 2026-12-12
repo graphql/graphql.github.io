@@ -1,0 +1,61 @@
+---
+import Base from "@/layouts/base.astro"
+import type { Metadata } from "@/lib/metadata"
+import "@/app/colors.css"
+
+import { Navbar } from "./components/navbar"
+import { Footer } from "./components/footer"
+import { GraphQLConfLogoLink } from "./components/graphql-conf-logo-link"
+import { metadata as layoutMetadata } from "./layout-metadata"
+import { GALLERY_LINK } from "./links"
+
+interface Props {
+  metadata?: Metadata
+}
+---
+
+<Base metadata={[layoutMetadata, Astro.props.metadata]}>
+  {/* Hydrated: mobile menu state and scroll lock. */}
+  <Navbar
+    client:paint
+    pathname={Astro.url.pathname}
+    year={2025}
+    links={[
+      { children: "Schedule", href: "/conf/2025/schedule" },
+      { children: "Speakers", href: "/conf/2025/speakers" },
+      { children: "Sponsors", href: "/conf/2025/#sponsors" },
+      { children: "Resources", href: "/conf/2025/resources" },
+      {
+        children: "Event Photos",
+        href: GALLERY_LINK,
+      },
+      { children: "FAQ", href: "/conf/2025/#faq" },
+    ]}
+  />
+  <div class="bg-neu-0 text-neu-900 antialiased">
+    <slot />
+  </div>
+  <Footer
+    links={[
+      { children: "Sponsor", href: "/conf/2025/#sponsors" },
+      { children: "Speakers", href: "/#speakers" },
+      { children: "GraphQLConf 2024", href: "/conf/2024" },
+      { children: "FAQ", href: "#faq" },
+      { children: "Contact Us", href: "/conf/2025/resources/#contact" },
+      { children: "GraphQL", href: "/" },
+      { children: "GraphQL Foundation", href: "/foundation" },
+      [
+        {
+          children: "Code of Conduct",
+          href: "/conf/2025/code-of-conduct",
+        },
+        {
+          children: "Inclusion & Accessibility",
+          href: "/conf/2025/resources/#inclusion--accessibility",
+        },
+      ],
+    ]}
+  >
+    <GraphQLConfLogoLink slot="logo" year={2025} />
+  </Footer>
+</Base>

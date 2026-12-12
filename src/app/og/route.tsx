@@ -1,10 +1,8 @@
-import { ImageResponse } from "next/og"
+import { ImageResponse } from "@/lib/image-response"
 
 import { loadFontsForOG } from "@/app/fonts/og/load-fonts-for-og"
 import { SiteCard } from "@/components/og-image/site-card"
 import { parseSocialImage, SOCIAL_IMAGE_SIZE } from "@/social-metadata"
-
-export const runtime = "nodejs"
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)

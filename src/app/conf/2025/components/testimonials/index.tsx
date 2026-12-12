@@ -1,6 +1,6 @@
 import { StripesDecoration } from "@/app/conf/_design-system/stripes-decoration"
 import { clsx } from "clsx"
-import Image from "next/image"
+import Image from "@/lib/image"
 
 import maskBlur from "./mask.webp"
 

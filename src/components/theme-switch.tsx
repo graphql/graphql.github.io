@@ -1,9 +1,9 @@
 "use client"
 
 import { clsx } from "clsx"
-import { useTheme } from "next-themes"
+import { useTheme } from "@/lib/theme"
 import { Select } from "@base-ui-components/react/select"
-import { useMounted } from "nextra/hooks"
+import { useMounted } from "@/lib/use-mounted"
 
 import MoonIcon from "@/app/conf/_design-system/pixelarticons/moon.svg?svgr"
 import SunIcon from "@/app/conf/_design-system/pixelarticons/sun.svg?svgr"

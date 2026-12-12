@@ -1,5 +1,5 @@
 import { SocialIcons } from "./social-icons"
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 import { ReactNode } from "react"
 import { clsx } from "clsx"
 
@@ -10,7 +10,8 @@ export function Footer({
   logo,
 }: {
   links: { href: string; children: string; "aria-disabled"?: true }[][]
-  logo: ReactNode
+  /** The layout's `logo` slot. */
+  logo?: ReactNode
 }) {
   return (
     <footer className="bg-neu-0 py-10 text-neu-900 lg:py-20">

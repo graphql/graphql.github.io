@@ -4,9 +4,9 @@ import { NavigationMenu } from "@base-ui-components/react/navigation-menu"
 
 import clsx from "clsx"
 // eslint-disable-next-line no-restricted-imports -- since we don't need newWindow prop
-import NextLink from "next/link"
-import { Button } from "nextra/components"
-import type * as normalizePages from "nextra/normalize-pages"
+import NextLink from "@/lib/link"
+import { Button } from "@/components/docs/button"
+import type * as normalizePages from "@/components/docs/normalize-pages"
 import React, { useEffect, type ReactElement, type ReactNode } from "react"
 import { Anchor } from "@/app/conf/_design-system/anchor"
 
@@ -14,7 +14,7 @@ import MenuIcon from "@/app/conf/_design-system/pixelarticons/menu.svg?svgr"
 import CloseIcon from "@/app/conf/_design-system/pixelarticons/close.svg?svgr"
 import { GraphQLWordmarkLogo } from "../../icons"
 import { ThemeSwitch } from "../theme-switch"
-import { Flexsearch } from "../flexsearch"
+import { SiteSearch } from "../site-search"
 import { NavLink, navLinkClasses } from "./nav-link"
 import { useMenu } from "../use-menu"
 
@@ -184,7 +184,7 @@ export function Navbar({ items }: NavbarProps): ReactElement {
           </NavigationMenu.Portal>
         </NavigationMenu.Root>
 
-        <Flexsearch
+        <SiteSearch
           className={
             "block select-none text-sm max-md:hidden [&>input::placeholder]:text-neu-700 [&>input]:bg-neu-0/[.55] [&>input]:text-neu-900"
           }

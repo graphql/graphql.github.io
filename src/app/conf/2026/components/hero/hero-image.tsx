@@ -1,4 +1,4 @@
-import Image from "next/image"
+import Image from "@/lib/image"
 
 import heroPhoto from "./hero-photo.jpg"
 

@@ -1,0 +1,47 @@
+---
+import { schedule, speakers } from "@/app/conf/2023/_data"
+import Layout from "@/app/conf/2023/layout.astro"
+import { eventsColors } from "@/app/conf/2023/utils"
+import { filterCategories2023 } from "@/app/conf/_components/schedule/filter-categories"
+import { SessionList } from "@/app/conf/_components/schedule/session-list"
+import type { ScheduleSession } from "@/app/conf/_api/sched-types"
+
+// The list is an island and its props are serialized into the page, so the
+// sessions and their speakers carry only the fields it reads.
+const scheduleData = schedule
+  .filter(session => session.speakers)
+  .map(session => ({
+    id: session.id,
+    name: session.name,
+    event_start: session.event_start,
+    event_end: session.event_end,
+    event_type: session.event_type,
+    event_subtype: session.event_subtype,
+    venue: session.venue,
+    audience: session.audience,
+    speakers: session.speakers!.map(({ username }) => {
+      const speaker = speakers.find(s => s.username === username)!
+      return {
+        username,
+        name: speaker.name,
+        company: speaker.company,
+        avatar: speaker.avatar,
+      }
+    }),
+  })) as ScheduleSession[]
+---
+
+<Layout metadata={{ title: "Sessions" }}>
+  <div class="bg-[#f4f6f8]">
+    <div class="conf-block container">
+      {/* Hydrated: the filters above the list narrow it down in place. */}
+      <SessionList
+        client:paint
+        year="2023"
+        eventsColors={eventsColors}
+        filterCategories={filterCategories2023}
+        scheduleData={scheduleData}
+      />
+    </div>
+  </div>
+</Layout>

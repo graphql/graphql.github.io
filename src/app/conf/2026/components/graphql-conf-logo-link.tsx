@@ -1,4 +1,4 @@
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 import { clsx } from "clsx"
 
 import { GraphQLLogo } from "@/components/og-image/graphql-logo"

@@ -4,15 +4,14 @@ import CheckIcon from "@/app/conf/_design-system/pixelarticons/check.svg?svgr"
 import ArrowDownIcon from "@/app/conf/_design-system/pixelarticons/arrow-down.svg?svgr"
 import blurBean from "@/components/blog-page/blur-bean.webp"
 
-import { SchemaGrid } from "./hero-schema-grid"
-
 const highlights = [
   "Self-describing schemas let agents discover your API",
   "Invalid queries fail validation before they execute",
   "Field selection keeps responses to what the query asked for",
 ]
 
-export function Hero() {
+/** `children` is the animated background, hydrated on its own. */
+export function Hero({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative overflow-hidden bg-pri-dark text-white dark:bg-pri-darker">
       <div
@@ -35,7 +34,7 @@ export function Hero() {
           oddClassName="bg-[linear-gradient(180deg,hsl(var(--color-pri-dark)/0.15)_0%,transparent_100%)] dark:bg-[linear-gradient(180deg,hsl(var(--color-neu-0)/0.12)_0%,transparent_100%)]"
         />
       </div>
-      <SchemaGrid />
+      {children}
       <div className="gql-container relative">
         <div className="flex flex-col items-center px-4 pb-16 pt-24 text-center lg:min-h-[640px] lg:justify-center lg:pb-24 lg:pt-32 xl:min-h-[720px] xl:px-24 xl:pt-40">
           <a

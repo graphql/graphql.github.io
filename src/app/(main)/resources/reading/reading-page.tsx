@@ -1,6 +1,5 @@
-import Link from "next/link"
+import Link from "@/lib/link"
 import { withSocialImage } from "@/social-metadata"
-import { notFound } from "next/navigation"
 import { clsx } from "clsx"
 
 import { NavbarFixed } from "@/components/navbar/navbar-fixed"
@@ -98,7 +97,6 @@ export async function ReadingLibraryPage({
   variant: ReadingPageTab
 }) {
   const config = variants[variant]
-  if (!config) return notFound()
 
   const resources = await readResources()
   const filtered = uniqueByTitle(resources)
@@ -168,7 +166,6 @@ export async function ReadingLibraryPage({
                     "--color": tab.color,
                   } as React.CSSProperties
                 }
-                scroll={false}
                 className={clsx(
                   "typography-body-lg flex h-full flex-col gap-2 bg-neu-0 px-4 py-3 text-left transition hover:bg-neu-50 dark:bg-neu-0/60 dark:hover:bg-neu-50/40",
                   active &&

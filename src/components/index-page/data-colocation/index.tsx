@@ -1,6 +1,6 @@
 import * as React from "react"
 import { clsx } from "clsx"
-import { Code } from "nextra/components"
+import { Code } from "@/components/docs/code"
 import {
   cloneElement,
   ComponentPropsWithoutRef,
@@ -18,7 +18,7 @@ import { ComponentTree } from "./component-tree"
 import { FriendList } from "./friend-list"
 
 import json from "./data-colocation.json"
-import Query from "./data-colocation.mdx"
+import Query from "./data-colocation.mdx?react"
 import "./data-colocation.css"
 
 const highlightedFragments = {
@@ -50,7 +50,8 @@ const components = {
 
       return React.Children.map(children, child => {
         if (isSpanElement(child)) {
-          let children = (child as ReactElement).props.children
+          let children = (child as ReactElement<{ children?: any }>).props
+            .children
 
           if (isSpanElement(children)) {
             children = children.props.children

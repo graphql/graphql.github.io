@@ -1,0 +1,77 @@
+---
+import type { ResolvedMetadata } from "@/lib/resolve-metadata"
+
+interface Props {
+  metadata: ResolvedMetadata
+}
+
+const { metadata } = Astro.props
+const { openGraph, twitter } = metadata
+---
+
+<title>{metadata.title}</title>
+{metadata.description && (
+  <meta name="description" content={metadata.description} />
+)}
+{metadata.applicationName && (
+  <meta name="application-name" content={metadata.applicationName} />
+)}
+{metadata.keywords && <meta name="keywords" content={metadata.keywords} />}
+{metadata.robots && <meta name="robots" content={metadata.robots} />}
+{metadata.canonical && <link rel="canonical" href={metadata.canonical} />}
+{metadata.alternates.map(alternate => (
+  <link
+    rel="alternate"
+    type={alternate.type}
+    href={alternate.href}
+    title={alternate.title}
+  />
+))}
+<meta property="og:title" content={openGraph.title} />
+{openGraph.description && (
+  <meta property="og:description" content={openGraph.description} />
+)}
+{openGraph.url && <meta property="og:url" content={openGraph.url} />}
+{openGraph.siteName && (
+  <meta property="og:site_name" content={openGraph.siteName} />
+)}
+{openGraph.images.map(image => (
+  <>
+    <meta property="og:image" content={String(image.url)} />
+    {image.width && (
+      <meta property="og:image:width" content={String(image.width)} />
+    )}
+    {image.height && (
+      <meta property="og:image:height" content={String(image.height)} />
+    )}
+    {image.type && <meta property="og:image:type" content={image.type} />}
+    {image.alt && <meta property="og:image:alt" content={image.alt} />}
+  </>
+))}
+{openGraph.type && <meta property="og:type" content={openGraph.type} />}
+{openGraph.publishedTime && (
+  <meta property="article:published_time" content={openGraph.publishedTime} />
+)}
+{twitter.card && <meta name="twitter:card" content={twitter.card} />}
+{twitter.site && <meta name="twitter:site" content={twitter.site} />}
+{twitter.creator && <meta name="twitter:creator" content={twitter.creator} />}
+<meta name="twitter:title" content={twitter.title} />
+{twitter.description && (
+  <meta name="twitter:description" content={twitter.description} />
+)}
+{twitter.images.map(image => (
+  <>
+    <meta name="twitter:image" content={String(image.url)} />
+    {image.width && (
+      <meta name="twitter:image:width" content={String(image.width)} />
+    )}
+    {image.height && (
+      <meta name="twitter:image:height" content={String(image.height)} />
+    )}
+    {image.type && <meta name="twitter:image:type" content={image.type} />}
+    {image.alt && <meta name="twitter:image:alt" content={image.alt} />}
+  </>
+))}
+{Object.entries(metadata.other).map(([name, content]) => (
+  <meta name={name} content={content} />
+))}

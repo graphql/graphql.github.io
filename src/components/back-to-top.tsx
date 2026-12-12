@@ -3,8 +3,8 @@
  */
 
 import { clsx } from "clsx"
-import { Button } from "nextra/components"
-import { ArrowRightIcon } from "nextra/icons"
+import { Button } from "@/components/docs/button"
+import { ArrowRightIcon } from "@/components/docs/icons"
 import type { ComponentProps, ReactElement, ReactNode } from "react"
 
 const SCROLL_TO_OPTIONS = { top: 0, behavior: "smooth" } as const

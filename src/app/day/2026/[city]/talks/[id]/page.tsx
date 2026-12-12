@@ -1,10 +1,10 @@
-import { Metadata } from "next"
-import { notFound } from "next/navigation"
+import type { Metadata } from "@/lib/metadata"
 
 import { formatDescription } from "@/app/conf/2026/schedule/[id]/format-description"
 
 import { findDayTalk, getDayTalkParams } from "../../../day-events"
 import { NavbarPlaceholder } from "../../../components/navbar"
+import { openGraphWithImage } from "../../../social-image"
 import { BackLink } from "../../../components/schedule/back-link"
 import {
   Hr,
@@ -14,15 +14,13 @@ import {
 
 type TalkProps = { params: { city: string; id: string } }
 
-export const dynamicParams = false
-
 export function generateStaticParams() {
   return getDayTalkParams()
 }
 
 export function generateMetadata({ params }: TalkProps): Metadata {
   const talk = findDayTalk(params.city, params.id)
-  if (!talk) notFound()
+  if (!talk) throw new Error(`Talk not found: ${params.city}/${params.id}`)
 
   const { event, session } = talk
   const speakers = session.speakers.map(s => s.name).join(", ")
@@ -41,12 +39,15 @@ export function generateMetadata({ params }: TalkProps): Metadata {
       ...session.tags,
       ...session.speakers.map(s => s.name),
     ],
+    openGraph: openGraphWithImage(
+      `/day/2026/${params.city}/talks/${params.id}/`,
+    ),
   }
 }
 
 export default function TalkPage({ params }: TalkProps) {
   const talk = findDayTalk(params.city, params.id)
-  if (!talk) notFound()
+  if (!talk) throw new Error(`Talk not found: ${params.city}/${params.id}`)
 
   const { event, session } = talk
 

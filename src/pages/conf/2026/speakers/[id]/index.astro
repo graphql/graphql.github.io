@@ -1,0 +1,42 @@
+---
+import { speakerSessions } from "@/app/conf/2026/_data"
+import { MarqueeRows } from "@/app/conf/2026/components/marquee-rows"
+import Layout from "@/app/conf/2026/layout.astro"
+import { AddToCalendarLink } from "@/app/conf/2026/speakers/[id]/add-to-calendar-link"
+import { LongSessionCard } from "@/app/conf/2026/speakers/[id]/long-session-card"
+import SpeakerPage, {
+  generateMetadata,
+  generateStaticParams,
+} from "@/app/conf/2026/speakers/[id]/page"
+import { HERO_MARQUEE_ITEMS } from "@/app/conf/2026/utils"
+
+export function getStaticPaths() {
+  return generateStaticParams().map(params => ({ params }))
+}
+
+const params = Astro.params as { id: string }
+---
+
+<Layout metadata={generateMetadata({ params })}>
+  <SpeakerPage params={params}>
+    <Fragment slot="sessions">
+      {speakerSessions.get(params.id)?.map(session => (
+        <LongSessionCard session={session}>
+          {/* Hydrated: a menu. */}
+          <AddToCalendarLink
+            slot="addToCalendar"
+            client:visible
+            session={session}
+          />
+        </LongSessionCard>
+      ))}
+    </Fragment>
+    {/* Hydrated: the rows scroll and can be dragged. */}
+    <MarqueeRows
+      slot="marquee"
+      client:visible
+      variant="secondary"
+      items={HERO_MARQUEE_ITEMS}
+    />
+  </SpeakerPage>
+</Layout>

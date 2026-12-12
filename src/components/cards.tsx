@@ -10,6 +10,8 @@ export function Cards({
     icon?:
       | (({ className }: { className?: string }) => React.ReactNode)
       | React.ReactNode
+    /** Replaces the default icon size classes. */
+    iconClassName?: string
     title: string
     description?: string
     link: string
@@ -59,7 +61,9 @@ export function Cards({
                   {item.icon && (
                     <span className="flex items-center justify-center border-r border-neu-200 p-2 lg:p-4">
                       {typeof item.icon === "function" ? (
-                        <item.icon className="size-8 shrink-0" />
+                        <item.icon
+                          className={item.iconClassName ?? "size-8 shrink-0"}
+                        />
                       ) : (
                         item.icon
                       )}

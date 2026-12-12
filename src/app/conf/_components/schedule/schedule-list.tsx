@@ -218,7 +218,10 @@ export function ScheduleList({
                               <a
                                 id={`session-${session.id}`}
                                 data-tooltip-id="my-tooltip"
-                                href={`/conf/${year}/schedule/${session.id}?name=${session.name}`}
+                                // The page itself: 2023 has its sessions under
+                                // `/sessions/`, which used to be reached
+                                // through a redirect.
+                                href={`/conf/${year}/${year === "2023" ? "sessions" : "schedule"}/${session.id}/?name=${session.name}`}
                                 key={session.id}
                                 style={{
                                   borderLeft: `10px solid ${borderColor}`,

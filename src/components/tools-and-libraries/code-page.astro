@@ -1,0 +1,39 @@
+---
+/**
+ * The Tools & Libraries page (`/community/tools-and-libraries/`).
+ *
+ * One island: tag filters, search and sorting all re-render the list.
+ */
+import { pageMap } from "virtual:page-map"
+
+import { normalizePages, type Item } from "@/components/docs/normalize-pages"
+
+import { getCodePageData } from "./data"
+import { CodePage } from "./index"
+import { setReadmes } from "./readmes"
+
+const { libraries, tags, readmes } = await getCodePageData()
+// READMEs reach the list through a store, not through props: see ./readmes.ts
+setReadmes(readmes)
+
+const { activePath } = normalizePages({
+  list: pageMap,
+  route: Astro.url.pathname.replace(/\/$/, ""),
+})
+
+/** What the breadcrumbs read, and nothing that cannot be serialized. */
+const forBreadcrumbs = (item: Item): object => ({
+  name: item.name,
+  route: item.route,
+  title: item.title,
+  ...(item.frontMatter && { frontMatter: {} }),
+  ...(item.children?.[0] && { children: [forBreadcrumbs(item.children[0])] }),
+})
+---
+
+<CodePage
+  allTags={tags}
+  data={libraries}
+  activePath={activePath.map(forBreadcrumbs) as never}
+  client:paint
+/>

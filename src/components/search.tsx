@@ -6,10 +6,9 @@ import {
   ComboboxOptions,
 } from "@headlessui/react"
 import { clsx } from "clsx"
-import NextLink from "next/link"
-import { useRouter } from "next/compat/router"
-import { useMounted } from "nextra/hooks"
-import { InformationCircleIcon, SpinnerIcon } from "nextra/icons"
+import NextLink from "@/lib/link"
+import { useMounted } from "@/lib/use-mounted"
+import { InformationCircleIcon, SpinnerIcon } from "@/components/docs/icons"
 import type {
   FocusEventHandler,
   ReactElement,
@@ -49,7 +48,6 @@ export function Search({
   results,
   setMenu,
 }: SearchProps): ReactElement {
-  const router = useRouter()
   const [focused, setFocused] = useState(false)
   const mounted = useMounted()
   const inputRef = useRef<HTMLInputElement>(null)
@@ -118,12 +116,11 @@ export function Search({
       // Calling before navigation so selector `html:not(:has(*:focus))` in styles.css will work,
       // and we'll have padding top since input is not focused
       inputRef.current?.blur()
-      await router?.push(searchResult.route)
-      // Clear input after navigation completes
       setMenu(false)
       onChange("")
+      window.location.assign(searchResult.route)
     },
-    [router, setMenu, onChange],
+    [setMenu, onChange],
   )
 
   return (

@@ -1,0 +1,104 @@
+---
+import { Font } from "astro:assets"
+
+import type { Metadata } from "@/lib/metadata"
+import { resolveMetadata, rootMetadata } from "@/lib/resolve-metadata"
+
+import PageScripts from "./page-scripts.astro"
+import Seo from "./seo.astro"
+import ThemeScript from "./theme-script.astro"
+
+import "@/globals.css"
+import "@/app/colors.css"
+
+interface Props {
+  /** Metadata layers, outermost first. The site defaults are always applied. */
+  metadata?: Metadata | (Metadata | undefined)[]
+  /**
+   * `docs` — content pages: 64px navbar and the docs theme variables.
+   * `app` — everything else: 70px navbar, smooth in-page scrolling.
+   */
+  variant?: "docs" | "app"
+  /** Font used for body text. The 2023 and 2024 conference sites keep theirs. */
+  fonts?: "current" | "legacy"
+}
+
+const { metadata, variant = "app", fonts = "current" } = Astro.props
+const layers = Array.isArray(metadata) ? metadata : [metadata]
+const resolved = resolveMetadata(rootMetadata, ...layers)
+// Analytics is loaded where it has always been loaded: on the pages outside
+// the content tree. Content pages (docs, blog, landing) never included it.
+const gaId = import.meta.env.PROD && variant === "app" ? "UA-44373548-16" : ""
+---
+
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class={
+    variant === "app" ? "scroll-smooth motion-reduce:scroll-auto" : undefined
+  }
+>
+  <head>
+    <meta charset="utf-8" />
+    {variant === "docs" ? (
+      <>
+        <meta
+          name="theme-color"
+          content="#fff"
+          media="(prefers-color-scheme: light)"
+        />
+        <meta
+          name="theme-color"
+          content="#111"
+          media="(prefers-color-scheme: dark)"
+        />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+      </>
+    ) : (
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+    )}
+    {fonts === "legacy" ? (
+      <>
+        <Font cssVariable="--font-roboto-flex" preload />
+        <style is:inline set:html="html{--font-sans:var(--font-roboto-flex)}" />
+      </>
+    ) : (
+      <>
+        <Font cssVariable="--font-sans" preload />
+        <Font cssVariable="--font-mono" preload />
+      </>
+    )}
+    <style
+      is:inline
+      set:html={
+        `:root{--navbar-h:${variant === "docs" ? "64px" : "70px"}}` +
+        (variant === "docs"
+          ? ":root{--nextra-primary-hue:319deg;--nextra-primary-saturation:100%;--nextra-primary-lightness:44.1%;--nextra-navbar-height:64px;--nextra-menu-height:3.75rem;--nextra-banner-height:2.5rem;--nextra-bg:251,251,249;}.dark{--nextra-primary-hue:319deg;--nextra-primary-saturation:100%;--nextra-primary-lightness:90%;--nextra-bg:15,15,12;}"
+          : "html{scroll-padding-top:5rem}")
+      }
+    />
+    <ThemeScript detectMac={variant === "docs"} />
+    <Seo metadata={resolved} />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />
+    <slot name="head" />
+    {
+      // The page view is queued straight away; the gtag library itself is
+      // fetched once the page has painted, so it never competes with the
+      // stylesheet and fonts.
+      gaId && (
+        <script
+          is:inline
+          set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${gaId}',{page_path:location.pathname});(function(){var done;function load(){if(done)return;done=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${gaId}';document.head.appendChild(s)}var paints=window.PerformanceObserver&&(PerformanceObserver.supportedEntryTypes||[]).indexOf('paint')>-1;if(paints)new PerformanceObserver(function(l,o){if(l.getEntriesByName('first-contentful-paint').length){o.disconnect();load()}}).observe({type:'paint',buffered:true});addEventListener('load',function(){setTimeout(load,paints?3000:100)},{once:true})})();`}
+        />
+      )
+    }
+  </head>
+  <body class={variant === "app" ? "bg-neu-0" : undefined}>
+    <slot />
+    <PageScripts />
+  </body>
+</html>

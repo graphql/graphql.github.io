@@ -1,8 +1,6 @@
-import NextLink from "next/link"
-import type { Item } from "nextra/normalize-pages"
+import NextLink from "@/lib/link"
+import type { Item } from "@/components/docs/normalize-pages"
 import type { ReactElement } from "react"
-import { useThemeConfig } from "nextra-theme-docs"
-import type { DocsThemeConfig } from "nextra-theme-docs"
 
 import { StripesDecoration } from "@/app/conf/_design-system/stripes-decoration"
 import { learnPages } from "@/components/learn-aggregator/learn-pages"
@@ -23,15 +21,11 @@ export function LearnNavLinkCard({
   className,
   articleNoun,
 }: LearnNavLinkCardProps): ReactElement | null {
-  const themeConfig = useThemeConfig()
-  const nav = themeConfig.navigation
-  const navigation: Exclude<DocsThemeConfig["navigation"], boolean> =
-    typeof nav === "boolean" ? { prev: nav, next: nav } : nav
-  let prev = navigation.prev && flatDocsDirectories[currentIndex - 1]
-  let next = navigation.next && flatDocsDirectories[currentIndex + 1]
+  let prev: Item | undefined = flatDocsDirectories[currentIndex - 1]
+  let next: Item | undefined = flatDocsDirectories[currentIndex + 1]
 
-  if (prev && !prev.isUnderCurrentDocsTree) prev = false
-  if (next && !next.isUnderCurrentDocsTree) next = false
+  if (prev && !prev.isUnderCurrentDocsTree) prev = undefined
+  if (next && !next.isUnderCurrentDocsTree) next = undefined
 
   if (!prev && !next) return null
 

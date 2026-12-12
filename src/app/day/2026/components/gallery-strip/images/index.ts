@@ -1,4 +1,4 @@
-import type { StaticImageData } from "next/image"
+import type { StaticImageData } from "@/lib/image"
 
 import grafastComic from "./grafast-comic.jpg"
 import leBrun from "./le-brun.jpg"

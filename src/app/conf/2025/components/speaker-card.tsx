@@ -1,5 +1,5 @@
 import clsx from "clsx"
-import Image from "next/image"
+import Image from "@/lib/image"
 import { getPlaiceholder } from "plaiceholder"
 
 import { Anchor } from "../../_design-system/anchor"

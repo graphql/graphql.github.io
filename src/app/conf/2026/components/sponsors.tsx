@@ -24,16 +24,11 @@ const sponsorPlatinum: Sponsor[] = [
     icon: ({ className }: React.HTMLAttributes<HTMLElement>) => (
       <>
         <img
-          src={
-            new URL("/public/img/conf/Sponsors/Meta.svg", import.meta.url).href
-          }
+          src={"/img/conf/Sponsors/Meta.svg"}
           className={clsx(className, "dark:hidden")}
         />
         <img
-          src={
-            new URL("/public/img/conf/Sponsors/Meta-dark.svg", import.meta.url)
-              .href
-          }
+          src={"/img/conf/Sponsors/Meta-dark.svg"}
           className={clsx(className, "hidden dark:block")}
         />
       </>

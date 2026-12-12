@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+import type { Metadata } from "@/lib/metadata"
 import { About } from "../_components/about"
 import { Speakers } from "../_components/speakers"
 import { Sponsors } from "../_components/sponsors"
@@ -7,7 +7,9 @@ import { CalendarIcon, GraphQLConf, HostedByGraphQLFoundation } from "@/icons"
 import { Globe } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "GraphQLConf 2023 — Sept 19-21 • SF Bay Area",
+  // The layout's title template is for the pages below this one: the home
+  // page of the 2023 site has always carried the site-wide suffix.
+  title: { absolute: "GraphQLConf 2023 — Sept 19-21 • SF Bay Area | GraphQL" },
 }
 
 export default function ConfPage() {

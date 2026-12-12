@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata } from "@/lib/metadata"
 import clsx from "clsx"
 
 import { Anchor } from "@/app/conf/_design-system/anchor"
@@ -7,12 +7,24 @@ import { Button } from "@/app/conf/_design-system/button"
 
 import { NavbarPlaceholder } from "../components/navbar"
 import { Hero, HeroStripes } from "../components/hero"
+import { metadata as layoutMetadata } from "../layout-metadata"
 import "../resources/prose.css"
 
 import markdown from "./code-of-conduct.mdx?raw"
 
 export const metadata: Metadata = {
   title: "Code of Conduct | GraphQLConf 2025",
+  openGraph: {
+    ...layoutMetadata.openGraph,
+    images: [
+      {
+        url: "/conf/2025/code-of-conduct/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+      },
+    ],
+  },
 }
 
 const components = {

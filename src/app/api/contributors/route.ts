@@ -1,8 +1,6 @@
-import { NextRequest, NextResponse } from "next/server"
 import contributorData from "../../../../scripts/sync-landing-schema/data.json"
 
-export const dynamic = "auto"
-export const revalidate = 172800
+const revalidate = 172800
 
 interface Contributor {
   id: string
@@ -25,7 +23,7 @@ const ALLOWED_ORIGIN =
       ? `https://${process.env.VERCEL_URL}`
       : "http://localhost:3000"
 
-export async function GET(request: NextRequest) {
+export async function GET(request: Request) {
   const headers = new Headers({
     "Content-Type": "application/json",
     "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
@@ -44,7 +42,7 @@ export async function GET(request: NextRequest) {
     const project = searchParams.get("project") || ""
 
     if (!project) {
-      return NextResponse.json(
+      return Response.json(
         {
           error: "Bad request",
           message: "Repository parameter is required",
@@ -76,10 +74,10 @@ export async function GET(request: NextRequest) {
     const endIndex = Math.min(startIndex + first, sortedContributors.length)
     const paginatedContributors = sortedContributors.slice(startIndex, endIndex)
 
-    return NextResponse.json(paginatedContributors, { headers })
+    return Response.json(paginatedContributors, { headers })
   } catch (error) {
     console.error("Error in contributors API:", error)
-    return NextResponse.json(
+    return Response.json(
       {
         error: "Internal server error",
         message: "Failed to fetch contributors data",

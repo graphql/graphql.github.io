@@ -1,12 +1,12 @@
 import { ComponentPropsWithoutRef, useEffect, useRef } from "react"
-import { Code } from "nextra/components"
+import { Code } from "@/components/docs/code"
 import { clsx } from "clsx"
 import { useInView } from "motion/react"
 
 import { Pre } from "@/components/pre"
 import { useCodeAnimation } from "@/components/code-animation/use-code-animation"
 
-import PredictableResult from "../../code-blocks/predictable-result.mdx"
+import PredictableResult from "../../code-blocks/predictable-result.mdx?react"
 
 import classes from "./precision.module.css"
 

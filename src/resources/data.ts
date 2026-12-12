@@ -8,7 +8,7 @@ import { ResourceMetadata, type ResourceTag, topics } from "./types"
 
 const dataGlob = "src/resources/data/*.json"
 const codeGlob = "src/code/**/*.md"
-const blogGlob = "src/pages/blog/**/*.mdx"
+const blogGlob = "src/content/blog/**/*.mdx"
 
 export const readResources = cache(async () => {
   const resources: ResourceMetadata[] = []
@@ -122,7 +122,7 @@ export async function getResourcesByTag(tag: ResourceTag) {
 }
 
 function blogSlug(file: string) {
-  const relative = path.relative("src/pages", file)
+  const relative = path.relative("src/content", file)
   const withoutExt = relative.replace(/\.mdx$/, "")
   const normalized = withoutExt.split(path.sep).join("/")
   const clean = normalized.endsWith("/index")

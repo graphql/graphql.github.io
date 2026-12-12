@@ -1,0 +1,65 @@
+---
+import Base from "@/layouts/base.astro"
+import type { Metadata } from "@/lib/metadata"
+import { DEFAULT_SOCIAL_IMAGE } from "@/social-metadata"
+
+import "@/app/colors.css"
+
+import { Footer } from "./2026/components/footer"
+import { GraphQLDayLogoLink } from "./2026/components/graphql-day-logo-link"
+import { Navbar } from "./2026/components/navbar"
+
+interface Props {
+  /** The page's metadata, or the layers of a nested layout (outermost first). */
+  metadata?: Metadata | (Metadata | undefined)[]
+}
+
+const layoutMetadata: Metadata = {
+  // This layout also had `template: "%s | GraphQL Day"`. A template only
+  // reaches the segments below the one that sets it, and the only one below
+  // (`2026`) sets its own, so no page was ever titled through it: `/day/` is
+  // "… | GraphQL".
+  title: { absolute: "GraphQL Day" },
+  openGraph: {
+    siteName: "GraphQL Day",
+    type: "website",
+    images: [DEFAULT_SOCIAL_IMAGE],
+  },
+}
+---
+
+<Base metadata={[layoutMetadata, Astro.props.metadata].flat()}>
+  <Navbar
+    client:paint
+    pathname={Astro.url.pathname}
+    links={[
+      { children: "All GraphQL Events", href: "/community/events/" },
+      { children: "GraphQLConf", href: "/conf/2026" },
+      { children: "GraphQL Day NYC", href: "/day/2026/nyc" },
+    ]}
+  />
+  <div class="gql-all-anchors-focusable bg-neu-0 text-neu-900 antialiased">
+    <slot />
+  </div>
+  <Footer
+    links={[
+      { children: "FOST", href: "https://www.joinfost.io" },
+      { children: "GraphQL", href: "/" },
+      { children: "GraphQLConf 2026", href: "/conf/2026" },
+      { children: "Singapore Schedule", href: "/day/2026/singapore#schedule" },
+      { children: "NYC Schedule", href: "/day/2026/nyc#schedule" },
+      {
+        children: "Code of Conduct",
+        href: "https://www.apidays.global/legal/code-of-conduct#:~:text=Individuals%20who%20participate%20(or%20plan,during%20or%20after%20the%20event.",
+      },
+      {
+        children: "FOST Manifesto",
+        href: "https://www.futureofsoftwaretechnologies.com/manifesto",
+      },
+      { children: "All GraphQL Events", href: "/community/events/" },
+      { children: "GraphQL Day Paris 2025", href: "https://graphql.day/2025" },
+    ]}
+  >
+    <GraphQLDayLogoLink slot="logo" />
+  </Footer>
+</Base>

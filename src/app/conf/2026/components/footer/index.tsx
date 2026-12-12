@@ -1,4 +1,4 @@
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 import { ReactNode } from "react"
 import { clsx } from "clsx"
 
@@ -18,7 +18,7 @@ export function Footer({
   logo,
 }: {
   links: (FooterLink | FooterLink[])[]
-  logo: ReactNode
+  logo?: ReactNode
 }) {
   return (
     <footer className="gql-all-anchors-focusable typography-menu relative !bg-neu-100 text-neu-900 dark:!bg-neu-0 max-md:px-0 max-md:pt-0">

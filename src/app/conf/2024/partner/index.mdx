@@ -38,6 +38,17 @@ our conference is promoted in a positive and appropriate way.
   >Become a Community Partner</Button>
 </div>
 
+{/* The headings below, as Nextra used to provide them to the page. */}
+
+export const toc = [
+  { value: "Sponsor GraphQLConf 2024", id: "sponsor" },
+  { value: "Partner with GraphQLConf", id: "program" },
+  { value: "Benefits for Media Partners", id: "media" },
+  { value: "Benefits for Community Partners", id: "community" },
+  { value: "Obligations for Media and Community Partners", id: "obligation" },
+  { value: "How to Apply", id: "apply" },
+]
+
 <div className="mt-6 grid grid-cols-2 gap-x-4">
   {toc.map(({ value, id }) => (
     <a key={id} href={`#${id}`}>

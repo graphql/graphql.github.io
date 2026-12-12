@@ -1,0 +1,75 @@
+---
+import { GraphQLConf, HostedByGraphQLFoundation } from "@/icons"
+import Base from "@/layouts/base.astro"
+import NextLink from "@/lib/link"
+import type { Metadata } from "@/lib/metadata"
+
+import { Footer } from "../_components/footer"
+import { Header } from "../_components/header"
+import NoTheme from "../_components/no-theme.astro"
+import { metadata as layoutMetadata } from "./layout"
+
+interface Props {
+  metadata?: Metadata
+}
+---
+
+<Base metadata={[layoutMetadata, Astro.props.metadata]} fonts="legacy">
+  <NoTheme slot="head" />
+  {/* Hydrated: the menu is a drawer with open/close state below `lg`. */}
+  <Header
+    client:paint
+    pathname={Astro.url.pathname}
+    links={[
+      { children: "Schedule", href: "/conf/2024/schedule" },
+      { children: "Speakers", href: "/conf/2024/speakers" },
+      { children: "FAQ", href: "/conf/2024/faq" },
+      { children: "Gallery", href: "/conf/2024/gallery" },
+    ]}
+  >
+    <Fragment slot="logo">
+      <NextLink
+        href="/conf/2024"
+        className="nextra-logo flex items-center gap-2 text-white"
+      >
+        <GraphQLConf className="h-6" />
+        <span class="select-none text-xl/none">2024</span>
+      </NextLink>
+    </Fragment>
+  </Header>
+  <slot />
+  <Footer
+    links={[
+      [
+        { children: "Schedule", href: "/conf/2024/schedule" },
+        { children: "Speakers", href: "/conf/2024/speakers" },
+        { children: "Gallery", href: "/conf/2024/gallery" },
+        { children: "Speakers", href: "/conf/2024/speakers" },
+        { children: "GraphQLConf 2023", href: "/conf/2023" },
+      ],
+      [
+        { children: "FAQ", href: "/conf/2024/faq" },
+        { children: "Contact Us", href: "/conf/2024/faq/#contact" },
+      ],
+      [
+        { children: "GraphQL", href: "/" },
+        { children: "GraphQL Foundation", href: "/foundation" },
+        {
+          children: "Code of Conduct",
+          href: "/conf/2024/faq/#codeofconduct",
+        },
+        { children: "Diversity & Inclusion", href: "/conf/2024/faq/#dni" },
+      ],
+    ]}
+  >
+    <Fragment slot="logo">
+      <NextLink href="/conf/2024" className="nextra-logo text-white">
+        <div class="flex items-center gap-2">
+          <GraphQLConf className="h-6" />
+          <span class="select-none text-xl/none">2024</span>
+        </div>
+        <HostedByGraphQLFoundation className="mt-2 h-5" />
+      </NextLink>
+    </Fragment>
+  </Footer>
+</Base>

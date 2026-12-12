@@ -9,7 +9,7 @@ import {
 
 describe("documentation social cards", () => {
   it("uses the first fitting executable operation from Queries with the site's syntax colors", async () => {
-    const source = await readFile("src/pages/learn/queries.mdx", "utf8")
+    const source = await readFile("src/content/learn/queries.mdx", "utf8")
     const extracted = extractDocumentationExample(source, "/learn/queries/")
     assert.equal(extracted.preview.kind, "code")
     if (extracted.preview.kind !== "code") return

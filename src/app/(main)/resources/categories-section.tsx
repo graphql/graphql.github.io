@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/lib/link"
 
 import ArrowDownIcon from "@/app/conf/_design-system/pixelarticons/arrow-down.svg?svgr"
 

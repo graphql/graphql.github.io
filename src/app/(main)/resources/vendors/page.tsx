@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/lib/link"
 import { withSocialImage } from "@/social-metadata"
 
 import { NavbarFixed } from "@/components/navbar/navbar-fixed"

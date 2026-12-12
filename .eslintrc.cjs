@@ -11,7 +11,6 @@ module.exports = {
     "@typescript-eslint",
     "tailwindcss",
     "react",
-    "@next/next",
     "react-hooks",
   ],
   overrides: [
@@ -22,7 +21,6 @@ module.exports = {
         "plugin:@typescript-eslint/recommended",
         "plugin:tailwindcss/recommended",
         "prettier",
-        "plugin:@next/next/recommended",
         "plugin:react-hooks/recommended-legacy",
         "plugin:react/recommended",
       ],
@@ -56,8 +54,6 @@ module.exports = {
             ],
           },
         ],
-        "@next/next/no-img-element": "off", // straight up upsell, small `img`s actually don't need optimization
-
         "tailwindcss/classnames-order": "off",
         "prefer-const": ["error", { destructuring: "all" }],
         "prefer-rest-params": "off",
@@ -133,8 +129,8 @@ module.exports = {
     },
     {
       files: [
-        `src/pages/blog/**/*.{${MARKDOWN_EXT}}`,
-        `src/pages/graphql-js/running-an-express-graphql-server.mdx`,
+        `src/content/blog/**/*.{${MARKDOWN_EXT}}`,
+        `src/content/graphql-js/running-an-express-graphql-server.mdx`,
         `src/code/**/*.{${MARKDOWN_EXT}}`,
         `src/app/conf/**/*.{${MARKDOWN_EXT}}`,
       ],

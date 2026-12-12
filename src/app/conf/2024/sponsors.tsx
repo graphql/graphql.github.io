@@ -8,10 +8,10 @@ import Graphweaver from "public/img/conf/Sponsors/Graphweaver.svg"
 import Intuit from "public/img/conf/Sponsors/Intuit.svg"
 
 import { clsx } from "clsx"
-import NextImage from "next/image"
+import NextImage, { type StaticImageData } from "@/lib/image"
 
 interface Image {
-  icon: string
+  icon: StaticImageData
   name: string
   link: string
 }

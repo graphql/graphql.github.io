@@ -1,0 +1,120 @@
+---
+import { Button } from "@/app/conf/_design-system/button"
+import { BecomeASponsor } from "@/app/conf/2025/components/become-a-sponsor"
+import { CallForProposals } from "@/app/conf/2025/components/call-for-proposals"
+import { CtaCardSection } from "@/app/conf/2025/components/cta-card-section"
+import { GalleryStrip } from "@/app/conf/2025/components/gallery-strip"
+import { GetYourTicket } from "@/app/conf/2025/components/get-your-ticket"
+import { TicketPeriods } from "@/app/conf/2025/components/get-your-ticket/ticket-periods"
+import { GraphQLFoundationCard } from "@/app/conf/2025/components/graphql-foundation-card"
+import { Hero, HeroDateAndLocation } from "@/app/conf/2025/components/hero"
+import { HeroImage } from "@/app/conf/2025/components/hero/hero-image"
+import { MarqueeRows } from "@/app/conf/2025/components/marquee-rows"
+import { RegisterSection } from "@/app/conf/2025/components/register-section"
+import { RegisterToday } from "@/app/conf/2025/components/register-today"
+import { Sponsors } from "@/app/conf/2025/components/sponsors"
+import { Testimonials } from "@/app/conf/2025/components/testimonials"
+import TopMindsSection from "@/app/conf/2025/components/top-minds"
+import { Venue } from "@/app/conf/2025/components/venue"
+import WhatToExpectSection from "@/app/conf/2025/components/what-to-expect"
+import { FAQ } from "@/app/conf/2025/faq"
+import Layout from "@/app/conf/2025/layout.astro"
+import { GALLERY_LINK, GET_TICKETS_LINK } from "@/app/conf/2025/links"
+import { HERO_MARQUEE_ITEMS } from "@/app/conf/2025/utils"
+import type { Metadata } from "@/lib/metadata"
+
+const metadata: Metadata = {
+  // The site-wide title template: the conference one is for the pages below
+  // this one.
+  title: { absolute: "GraphQLConf 2025 — Sept 08-10 | GraphQL" },
+}
+---
+
+<Layout metadata={metadata}>
+  <main class="gql-all-anchors-focusable">
+    <Hero year="2025">
+      <HeroImage slot="bottom" />
+      <HeroDateAndLocation />
+      <Button className="md:w-fit" href={GALLERY_LINK}>
+        Event Photos
+      </Button>
+    </Hero>
+    <div class="gql-container gql-conf-navbar-strip text-neu-900 before:bg-white/40 before:dark:bg-blk/30">
+      {/* Hydrated (here and below): the rows scroll and can be dragged. */}
+      <MarqueeRows
+        client:visible
+        variant="primary"
+        className="pt-4 max-sm:pb-1 sm:pt-6 md:space-y-2 md:pt-12 xl:pt-16"
+        items={HERO_MARQUEE_ITEMS}
+      />
+      <RegisterToday className="md:mb-8 md:mt-16" />
+      <WhatToExpectSection className="md:mb-8 md:mt-24" />
+      <TopMindsSection className="md:mb-8 md:mt-24" hasSpeakersPage={false} />
+    </div>
+    <div class="gql-conf-navbar-strip before:bg-white/40 before:dark:bg-pri-dark/[0.45]">
+      <GetYourTicket>
+        {/* Hydrated: which period is on sale depends on the current date.
+             Not `client:visible`: the cards change once that is known. */}
+        <TicketPeriods client:paint />
+      </GetYourTicket>
+    </div>
+    <div class="gql-conf-navbar-strip text-neu-900 before:bg-white/50 before:dark:bg-blk/30">
+      <div class="gql-container">
+        <RegisterSection />
+        <Sponsors heading="Sponsors" />
+      </div>
+      <BecomeASponsor />
+      <div class="gql-container">
+        {/* Hydrated: tabs, and a button that changes once the CFP has closed
+             (which is why it is not `client:visible`). */}
+        <CallForProposals client:paint />
+        <MarqueeRows
+          client:visible
+          variant="secondary"
+          items={[
+            ["AMSTERDAM", "SEPTEMBER 2025", "THREE DAYS", "PAKHUIS DE ZWIJGER"],
+            [
+              "THREE DAYS",
+              "PAKHUIS DE ZWIJGER",
+              "NETHERLANDS",
+              "PIET HEINKADE 179",
+            ],
+            [
+              "NETHERLANDS",
+              "10 YEARS OF GRAPHQL",
+              "8-10 SEPTEMBER",
+              "AMSTERDAM",
+            ],
+          ]}
+          className="my-8 xl:mb-16 xl:mt-10 2xl:mb-24"
+        />
+        {/* Hydrated: opening one accordion item closes the others. */}
+        <Venue client:visible />
+        {/* Hydrated: year buttons and the draggable photo strip. */}
+        <GalleryStrip client:visible />
+        <Testimonials />
+        <GraphQLFoundationCard />
+        <FAQ />
+        <CtaCardSection
+          title="Get your ticket"
+          description="Join three transformative days of expert insights and innovation to shape the next decade of APIs!"
+        >
+          <Button
+            disabled
+            className="opacity-55"
+            variant="primary"
+            href={GET_TICKETS_LINK}
+          >
+            Sold out
+          </Button>
+        </CtaCardSection>
+        <MarqueeRows
+          client:visible
+          variant="secondary"
+          items={HERO_MARQUEE_ITEMS}
+          className="my-8 xl:my-16"
+        />
+      </div>
+    </div>
+  </main>
+</Layout>

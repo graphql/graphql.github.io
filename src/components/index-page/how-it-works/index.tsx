@@ -1,6 +1,6 @@
 import { useRef, useState } from "react"
 import { useInView } from "motion/react"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/dynamic"
 import { clsx } from "clsx"
 
 import { Button } from "@/app/conf/_design-system/button"

@@ -1,0 +1,27 @@
+---
+/**
+ * The blog index (`/blog/`) and the per-tag listings (`/tags/<tag>/`).
+ *
+ * Hydrated as one island: every card draws its cover pattern on a canvas and
+ * the cards support arrow-key navigation.
+ */
+import { getBlogPosts, getBlogTags } from "@/lib/blog"
+
+import { BlogPage } from "./index"
+
+interface Props {
+  /** Only list posts with this tag, and drop the featured posts. */
+  tag?: string
+}
+
+const { tag = "" } = Astro.props
+const blogs = getBlogPosts()
+---
+
+<BlogPage
+  tags={getBlogTags(blogs)}
+  currentTag={tag}
+  blogs={blogs}
+  hideFeaturedPosts={!!tag}
+  client:paint
+/>

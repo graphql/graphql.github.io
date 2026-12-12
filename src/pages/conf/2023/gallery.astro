@@ -1,0 +1,60 @@
+---
+import { images } from "@/app/conf/2023/gallery/_conf-images"
+import Layout from "@/app/conf/2023/layout.astro"
+import { Zoom } from "@/app/conf/_components/zoom"
+import NextImage from "@/lib/image"
+
+function chunk<T>(arr: T[], len: number): T[][] {
+  const chunks = []
+  let i = 0
+
+  while (i < arr.length) {
+    chunks.push(arr.slice(i, (i += len)))
+  }
+
+  return chunks
+}
+
+const currentImages = chunk(images, 6)
+---
+
+<Layout metadata={{ title: "Gallery" }}>
+  <div class="bg-[#f4f6f8]">
+    <div class="conf-block container">
+      {currentImages.map(c => {
+        // Each picture hydrates on its own when it scrolls into view: the
+        // zoom needs click and keyboard handlers, the image itself is static.
+        const getCard = (index: number) =>
+          c[index] && (
+            <Zoom client:visible>
+              <NextImage
+                placeholder="blur"
+                alt="Gallery"
+                className="aspect-video w-full rounded-md object-cover hover:opacity-75"
+                src={c[index]}
+              />
+            </Zoom>
+          )
+
+        return (
+          <div class="mb-2 grid gap-2 lg:grid-cols-2">
+            <div class="flex flex-col gap-2">
+              <div class="grid grid-cols-2 gap-2">
+                {getCard(0)}
+                {getCard(1)}
+              </div>
+              {getCard(2)}
+            </div>
+            <div class="flex flex-col gap-2">
+              {getCard(3)}
+              <div class="grid grid-cols-2 gap-2">
+                {getCard(4)}
+                {getCard(5)}
+              </div>
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  </div>
+</Layout>

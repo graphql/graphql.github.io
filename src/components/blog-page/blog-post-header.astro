@@ -1,0 +1,37 @@
+---
+/** Cover, title, byline and date above a blog post. */
+import { BlogCardPicture } from "./blog-card-picture"
+import { BlogTags } from "./blog-tags"
+
+interface Props {
+  title: string
+  byline: string
+  tags: string[]
+  date: Date
+}
+
+const { title, byline, tags, date } = Astro.props
+---
+
+<div class="mt-8 flex gap-4">
+  <BlogCardPicture
+    frontMatter={{ title, tags }}
+    className="aspect-[4.75] w-full"
+    client:paint
+  >
+    <BlogTags tags={tags} opaque links />
+  </BlogCardPicture>
+</div>
+
+<h1 class="typography-d1 text-balance !text-left xl:!mb-5">{title}</h1>
+<div class="typography-menu flex flex-col justify-center gap-2">
+  <span>{byline}</span>
+  <time datetime={date.toISOString()} class="text-neu-700 dark:text-neu-400">
+    {date.toLocaleDateString("en", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    })}
+  </time>
+</div>

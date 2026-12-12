@@ -1,0 +1,17 @@
+---
+import Layout from "@/app/conf/2024/layout.astro"
+import SpeakerPage, {
+  generateMetadata,
+  generateStaticParams,
+} from "@/app/conf/2024/speakers/[id]/page"
+
+export function getStaticPaths() {
+  return generateStaticParams().map(params => ({ params }))
+}
+
+const params = Astro.params as { id: string }
+---
+
+<Layout metadata={generateMetadata({ params })}>
+  <SpeakerPage params={params} />
+</Layout>

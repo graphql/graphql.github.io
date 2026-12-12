@@ -1,0 +1,49 @@
+---
+/**
+ * `/resources/reading/` and one page per tab:
+ * `/resources/reading/<subcategory>/`.
+ */
+import {
+  ReadingLibraryPage,
+  readingMetadata,
+} from "@/app/(main)/resources/reading/reading-page"
+import {
+  subcategories,
+  type ReadingPageTab,
+} from "@/app/(main)/resources/reading/reading-page-categories"
+import MainLayout from "@/layouts/main-layout.astro"
+
+export function getStaticPaths() {
+  return [undefined, ...subcategories].map(subcategory => ({
+    params: { subcategory },
+  }))
+}
+
+const variant = (Astro.params.subcategory ?? "all") as ReadingPageTab
+---
+
+<MainLayout metadata={readingMetadata(variant)}>
+  <ReadingLibraryPage variant={variant} />
+  {/* The tabs are separate pages: switching keeps the reader where they were. */}
+  <script is:inline>
+    try {
+      const key = "reading-tab-scroll"
+      const top = sessionStorage.getItem(key)
+      if (top) {
+        sessionStorage.removeItem(key)
+        scrollTo({ top: Number(top), behavior: "instant" })
+      }
+      document
+        .querySelector('nav[aria-label="Reading resource types"]')
+        .addEventListener("click", event => {
+          const plainClick =
+            !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey
+          if (plainClick && event.target.closest("a")) {
+            sessionStorage.setItem(key, String(scrollY))
+          }
+        })
+    } catch {
+      // storage can be unavailable (private mode, blocked cookies)
+    }
+  </script>
+</MainLayout>

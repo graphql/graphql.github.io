@@ -1,5 +1,4 @@
-import NextLink from "next/link"
-import { useThemeConfig } from "nextra-theme-docs"
+import NextLink from "@/lib/link"
 import type { ReactNode } from "react"
 
 import { GraphQLWordmarkLogo } from "@/icons"

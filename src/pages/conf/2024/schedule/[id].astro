@@ -1,0 +1,17 @@
+---
+import Layout from "@/app/conf/2024/layout.astro"
+import SessionPage, {
+  generateMetadata,
+  generateStaticParams,
+} from "@/app/conf/2024/schedule/[id]/page"
+
+export function getStaticPaths() {
+  return generateStaticParams().map(params => ({ params }))
+}
+
+const params = Astro.params as { id: string }
+---
+
+<Layout metadata={generateMetadata({ params })}>
+  <SessionPage params={params} />
+</Layout>

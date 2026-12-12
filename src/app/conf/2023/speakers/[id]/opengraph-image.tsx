@@ -1,5 +1,4 @@
-import { notFound } from "next/navigation"
-import { ImageResponse } from "next/og"
+import { ImageResponse } from "@/lib/image-response"
 
 import { SpeakerOpengraphImage } from "@/components/og-image/conference/speaker-opengraph-image"
 import { loadFontsForOG } from "@/app/fonts/og/load-fonts-for-og"
@@ -26,7 +25,7 @@ export default async function SpeakerOGImage({
   const speaker = speakers.find(s => s.username === decodedId)
 
   if (!speaker) {
-    notFound()
+    throw new Error(`Speaker "${decodedId}" not found for social image`)
   }
 
   const fonts = loadFontsForOG()
