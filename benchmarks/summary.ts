@@ -341,8 +341,8 @@ const html = `<!doctype html>
       </ul>
     </div>
     <div class="prose" style="display:grid;gap:1rem">
-      <h2>Not verified yet</h2>
-      <p>Everything ran locally, and Vercel's routing was emulated with Vercel's own routing library. A preview deployment has to confirm it; one command repeats the whole address comparison against one. The points to watch are the 113 speaker pages whose address contains a dot, the image optimizer and the three on-demand routes.</p>
+      <h2>Checked on a Vercel preview</h2>
+      <p>The pull request's preview deployment was compared with the live site address by address. It behaves as the local checks predicted: every redirect and proxy, the 113 speaker pages whose address contains a dot, the image optimizer and the three on-demand routes. Still unknown: real-visitor data, which needs production and a few weeks.</p>
       <h2 style="margin-top:1rem">Hosting</h2>
       <p>The site stays on Vercel. The branch also builds for Netlify with a one-line change; Next.js 14 has fewer places left to run. Cheaper or faster hosting is not claimed: it was not measured.</p>
     </div>

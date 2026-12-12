@@ -63,11 +63,6 @@
       "permanent": true
     },
     {
-      "source": "/conf/attendee/:path*",
-      "destination": "https://graphql-conf-attendee-nextjs.vercel.app/:path*",
-      "statusCode": 200
-    },
-    {
       "source": "/conf/2024/gallery",
       "destination": "https://www.flickr.com/photos/linuxfoundation/albums/72177720320386221/",
       "permanent": true

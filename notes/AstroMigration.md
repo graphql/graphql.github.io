@@ -409,8 +409,8 @@ compares status, final address, content type and, for files, the bytes.
 - **10 requests for a conference session or speaker that does not exist**
   answer 404. Today they answer 500.
 - **4 exist only as rules.** `/conf/attendee/…` answers 404 on both (the rule
-  is broken today), and `/conf/gallery/` reaches the same photo album through
-  a slightly different hop.
+  is broken today, and the branch removes it), and `/conf/gallery/` reaches
+  the same photo album through a slightly different hop.
 - **3 are files the current site does not have:** `/sitemap.xml`,
   `/404.html`, and `index.html` behind a page's address.
 - **7 are cosmetic:** the two feeds name their generator and build date,
@@ -432,8 +432,8 @@ for Vercel (`VERCEL=1`), and `benchmarks/vercel-emulator.ts` served the result
 through the routing table that `vercel build` would produce: the adapter's
 routes merged with `vercel.json` by Vercel's own
 [`@vercel/routing-utils`](https://github.com/vercel/vercel/tree/main/packages/routing-utils).
-It is an emulation, and what it cannot prove is listed under "Not yet
-verified".
+It is an emulation, so the comparison was then repeated against the pull
+request's Vercel preview (see "Checked on a Vercel preview" below).
 
 This check paid for itself. It found five things that every earlier check had
 missed, all fixed on the branch:
@@ -521,35 +521,33 @@ This is not free, and some of it is permanent.
   change with the file and with Next.js), but another site or an old link
   preview that points straight at one of our images there will lose it.
 
-### Not yet verified
+### Checked on a Vercel preview
 
-These need a Vercel preview deployment, which the fork does not have. One
-command checks the first two against it:
-`benchmarks/route-diff.ts --a https://graphql.org --b https://<preview>`.
+The pull request's preview deployment (12 December 2026) was the first real
+deployment of the branch. Against it:
 
-- **`vercel.json` behind the Astro adapter.** Vercel's build
-  [merges it](https://github.com/vercel/vercel/blob/main/packages/routing-utils/src/merge.ts)
-  with the routes the adapter writes, and the emulator does the same with the
-  same library. That is strong evidence, not a deployment. Vercel's Astro
-  guide also says that rewriting paths in `vercel.json` is
-  [not officially supported with Astro](https://vercel.com/docs/frameworks/frontend/astro),
-  while its rewrite documentation says rewrites to
-  [another origin work with every framework](https://vercel.com/docs/routing/rewrites);
-  ours are all of the second kind.
-- **The 113 speaker pages with a dot in their ID.** The adapter redirects
-  `/conf/2025/speakers/jane.doe/` to the address without the slash, which is
-  what Next.js does today, so these pages keep their address. Vercel then has
-  to serve `jane.doe/index.html` for it. It does that for ordinary folders;
-  we found no document or test that says so for a folder with a dot in its
-  name.
-- **Whether a redirect keeps the query string.** The emulator assumes it
-  does.
-- Vercel's image optimizer with the adapter's configuration (sizes, the one
-  remote host). Locally a stand-in with the same interface was used.
-- The three on-demand routes (`/og/`, `/api/contributors/`,
-  `/social/meetup-banner/`) as a Vercel function. Locally they ran on Node.
-- Anything about real visitors. Field data needs a deployment and a few
-  weeks.
+- **Every address.** The same 3,436 requests: 2,870 end in the same place as
+  on the current site. The differences are the ones the emulation predicted,
+  except two kinds: `/resources/internal/` and `/workroom/`, tools for site
+  maintainers that exist on preview deployments by design and not in
+  production, and `/conf/attendee`, which answered an empty page instead of 404. That rule was already broken on the live site, and the branch now
+  removes it. Redirects keep the query string, as today.
+- **The 113 speaker pages with a dot in their ID** are served at today's
+  address, without a trailing slash, and the form with a slash redirects to
+  it.
+- **The proxies and headers.** `/graphql` and `/swapi-graphql` answer from
+  the same origin as today, with the CORS headers.
+- **Metadata** matches on all 942 pages, and the preview has the same 11
+  broken links as the current site.
+- **Vercel's image optimizer** serves WebP at the requested widths, for local
+  images and for speaker photos from the one allowed remote host.
+- **The three on-demand routes** (`/og/`, `/api/contributors/`,
+  `/social/meetup-banner/`) answer as they do on the current site.
+
+The results are in `benchmarks/results/*-preview.json`.
+
+Still not verified: anything about real visitors. Field data needs a
+production deployment and a few weeks.
 
 ### Open questions for maintainers
 
@@ -578,8 +576,8 @@ command checks the first two against it:
 ## Rolling it out
 
 1. Review on the fork.
-2. Deploy a Vercel preview, run `benchmarks/route-diff.ts` against it and
-   go through the rest of "Not yet verified" above.
+2. Deploy a Vercel preview and run `benchmarks/route-diff.ts` against it
+   (done, see "Checked on a Vercel preview" above).
 3. Open the pull request against `graphql/graphql.github.io`. Content moved
    with `git mv`, so pull requests that touch MDX rebase onto it without
    conflicts in the text itself.
