@@ -4,7 +4,7 @@
  * engines and link previews read.
  *
  *   tsx benchmarks/head-diff.ts --a http://localhost:3200 --b http://127.0.0.1:4321 \
- *     --sitemap http://127.0.0.1:4321/sitemap.xml --out benchmarks/results/head-diff.json
+ *     --sitemap http://127.0.0.1:4321/sitemap-index.xml --out benchmarks/results/head-diff.json
  *
  * Paths come from a sitemap, or from `--routes <file>`.
  */
@@ -26,16 +26,31 @@ if (!values.a || !values.b || !(values.sitemap || values.routes)) {
   throw new Error("usage: --a <origin> --b <origin> --sitemap <url>")
 }
 
+/**
+ * Page paths from a sitemap, following a sitemap index to its sitemaps. The
+ * host in `<loc>` is ignored, so a production sitemap can list pages of a
+ * local build.
+ */
+async function sitemapPaths(url: string): Promise<string[]> {
+  const xml = await (await fetch(url)).text()
+  const locations = [...xml.matchAll(/<loc>([^<]+)/g)].map(match => match[1])
+  if (!xml.includes("<sitemapindex")) {
+    return locations.map(location => new URL(location).pathname)
+  }
+  const nested = await Promise.all(
+    locations.map(location =>
+      sitemapPaths(new URL(new URL(location).pathname, url).href),
+    ),
+  )
+  return nested.flat()
+}
+
 const paths = values.routes
   ? (await readFile(values.routes, "utf8"))
       .split("\n")
       .map(line => line.trim())
       .filter(line => line && !line.startsWith("#"))
-  : [
-      ...(await (await fetch(values.sitemap!)).text()).matchAll(
-        /<loc>([^<]+)/g,
-      ),
-    ].map(match => new URL(match[1]).pathname)
+  : await sitemapPaths(values.sitemap!)
 
 const decode = (text: string) =>
   text

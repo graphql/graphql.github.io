@@ -42,14 +42,17 @@ const IMAGE_SIZES = [16, 32, 48, 64, 96, 128, 256, 384]
 const ALL_SIZES = [...IMAGE_SIZES, ...DEVICE_SIZES]
 
 /**
- * URL of the image optimizer: `/_vercel/image` on Vercel, and our own
- * endpoint with the same interface everywhere else (see
- * `plugins/image-optimizer.ts`). Unset: images are served as they are.
+ * URL of a resized image, with `{url}`, `{width}` and `{quality}` to fill in:
+ * Vercel's optimizer in production, Astro's image endpoint everywhere else
+ * (see `astro.config.ts`). Unset: images are served as they are.
  */
 const OPTIMIZER = import.meta.env.PUBLIC_IMAGE_OPTIMIZER
 
 function optimizedUrl(src: string, width: number, quality: number) {
-  return `${OPTIMIZER}?url=${encodeURIComponent(src)}&w=${width}&q=${quality}`
+  return OPTIMIZER!
+    .replace("{url}", encodeURIComponent(src))
+    .replace("{width}", String(width))
+    .replace("{quality}", String(quality))
 }
 
 function getWidths(width: number | undefined, sizes: string | undefined) {

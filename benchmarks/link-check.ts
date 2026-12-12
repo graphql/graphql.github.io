@@ -4,7 +4,7 @@
  * element in the target's HTML carries.
  *
  *   tsx benchmarks/link-check.ts --origin http://127.0.0.1:4321 \
- *     --sitemap http://127.0.0.1:4321/sitemap.xml --out benchmarks/results/links-astro.json
+ *     --sitemap http://127.0.0.1:4321/sitemap-index.xml --out benchmarks/results/links-astro.json
  *
  * The sitemap only says which pages to read, so the sitemap of one build can
  * be used to crawl another (`--origin http://localhost:3200`). Links written
@@ -48,9 +48,26 @@ async function each<T>(items: T[], work: (item: T) => Promise<void>) {
   )
 }
 
-const pages = [
-  ...(await (await fetch(values.sitemap)).text()).matchAll(/<loc>([^<]+)/g),
-].map(match => new URL(match[1]).pathname)
+/**
+ * Page paths from a sitemap, following a sitemap index to its sitemaps. The
+ * host in `<loc>` is ignored, so a production sitemap can list pages of a
+ * local build.
+ */
+async function sitemapPaths(url: string): Promise<string[]> {
+  const xml = await (await fetch(url)).text()
+  const locations = [...xml.matchAll(/<loc>([^<]+)/g)].map(match => match[1])
+  if (!xml.includes("<sitemapindex")) {
+    return locations.map(location => new URL(location).pathname)
+  }
+  const nested = await Promise.all(
+    locations.map(location =>
+      sitemapPaths(new URL(new URL(location).pathname, url).href),
+    ),
+  )
+  return nested.flat()
+}
+
+const pages = await sitemapPaths(values.sitemap)
 
 /** target path → fragment → pages that link to it */
 const links = new Map<string, Map<string, string[]>>()

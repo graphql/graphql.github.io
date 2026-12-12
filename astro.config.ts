@@ -4,6 +4,7 @@ import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
 import node from "@astrojs/node"
 import react from "@astrojs/react"
+import sitemap from "@astrojs/sitemap"
 import vercel from "@astrojs/vercel"
 import type { AstroIntegration } from "astro"
 import { defineConfig, fontProviders } from "astro/config"
@@ -11,18 +12,21 @@ import svgr from "vite-plugin-svgr"
 
 import { blurPlaceholder } from "./plugins/blur-placeholder"
 import { clientPaint } from "./plugins/client-paint"
-import { localImageOptimizer, vercelImages } from "./plugins/image-optimizer"
 import { rehypePlugins, remarkPlugins } from "./plugins/markdown"
 import { pageMap } from "./plugins/page-map"
 import { pagefindDev } from "./plugins/pagefind-dev"
 import { reactMdx } from "./plugins/react-mdx"
 import { redirectsFromVercelJson } from "./plugins/redirects"
 import { resourceQuery } from "./plugins/resource-query"
-import { sitemap } from "./plugins/sitemap"
 
 const root = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 const CONTENT_DIR = "src/content"
+
+/** The one remote host whose images are resized: speaker photos from Sched. */
+const remotePatterns = [
+  { protocol: "https" as const, hostname: "avatars.sched.co" },
+]
 
 /**
  * Production runs on Vercel. Any other build (local preview, CI, self-hosting)
@@ -104,8 +108,21 @@ export default defineConfig({
   // that answer per request (`/og/`, `/api/contributors/`, the meetup banner).
   output: "static",
   adapter: isVercel
-    ? vercel({ imagesConfig: vercelImages })
+    ? vercel({
+        imagesConfig: {
+          sizes: [
+            16, 32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920,
+            2048, 3840,
+          ],
+          formats: ["image/webp"],
+          minimumCacheTTL: 60,
+          remotePatterns,
+        },
+      })
     : node({ mode: "standalone" }),
+  // Astro's own image endpoint, which resizes images in `astro dev` and in the
+  // Node build. On Vercel, Vercel's optimizer does it (`imagesConfig` above).
+  image: { remotePatterns },
   build: {
     // Routes are rendered a few at a time, so that the social image workers
     // all have something to do.
@@ -124,11 +141,20 @@ export default defineConfig({
     react(),
     clientPaint(),
     mdx({ processor: markdownProcessor, syntaxHighlight: false }),
-    sitemap({ exclude: [/^\/workroom\//, /^\/resources\/internal\//] }),
+    sitemap({
+      // Tools for people working on the site, on preview deployments only.
+      filter: page => !/\/(workroom|resources\/internal)\/$/.test(page),
+      // A last segment with a dot in it (`/speakers/jane.doe/`) reads as a
+      // file name: Vercel serves that page without the slash and redirects
+      // the other form, as Next.js did.
+      serialize: item => ({
+        ...item,
+        url: item.url.replace(/(\/[^/]+\.\w+)\/$/, "$1"),
+      }),
+    }),
     pagefindDev(),
     developmentPages,
     socialImageWorkers,
-    !isVercel && localImageOptimizer(),
   ],
   fonts: [
     {
@@ -204,10 +230,12 @@ export default defineConfig({
         file.endsWith(".css") ? content.length < 12 * 1024 : undefined,
     },
     define: {
-      // Where `@/lib/image` asks for resized images. Our own endpoint is an
-      // Astro route, so its URL carries the trailing slash.
+      // How `@/lib/image` asks for a resized image: Vercel's optimizer in
+      // production, Astro's endpoint (`image` above) everywhere else.
       "import.meta.env.PUBLIC_IMAGE_OPTIMIZER": JSON.stringify(
-        isVercel ? "/_vercel/image" : "/_vercel/image/",
+        isVercel
+          ? "/_vercel/image?url={url}&w={width}&q={quality}"
+          : "/_image/?href={url}&w={width}&q={quality}&f=webp",
       ),
     },
     plugins: [

@@ -62,7 +62,7 @@ Things worth knowing when reading the numbers:
   response body compressed here (Brotli quality 5 and gzip level 6), and
   Lighthouse is pointed at `proxy.mjs` in front of each server.
 - **Images.** Both builds resize images on demand locally the way Vercel does
-  in production (`/_next/image` and our `/_vercel/image` stand-in, both Sharp).
+  in production (`/_next/image` and Astro's `/_image`, both Sharp).
 - **Same-origin only.** `page-weight.ts` leaves out third-party requests
   (analytics, embeds); they are identical in both builds.
 - **Lab, not field.** These are lab measurements on one machine. They say how
@@ -113,7 +113,7 @@ pnpm exec tsx benchmarks/report.ts
 
 # Page metadata
 pnpm exec tsx benchmarks/head-diff.ts --a http://localhost:3200 --b http://127.0.0.1:4321 \
-  --sitemap http://127.0.0.1:4321/sitemap.xml --out benchmarks/results/head-diff.json
+  --sitemap http://127.0.0.1:4321/sitemap-index.xml --out benchmarks/results/head-diff.json
 
 # Visual comparison
 pnpm exec tsx benchmarks/visual-diff.ts --a http://localhost:3200 --b http://127.0.0.1:4321 \
@@ -132,9 +132,9 @@ pnpm exec tsx benchmarks/route-diff.ts --next-build ../before \
 
 # Internal links
 pnpm exec tsx benchmarks/link-check.ts --origin http://localhost:3200 \
-  --sitemap http://127.0.0.1:4321/sitemap.xml --out benchmarks/results/links-next.json
+  --sitemap http://127.0.0.1:4321/sitemap-index.xml --out benchmarks/results/links-next.json
 pnpm exec tsx benchmarks/link-check.ts --origin http://127.0.0.1:4330 \
-  --sitemap http://127.0.0.1:4321/sitemap.xml --out benchmarks/results/links-astro.json
+  --sitemap http://127.0.0.1:4321/sitemap-index.xml --out benchmarks/results/links-astro.json
 ```
 
 ## Paths, redirects and the Vercel emulator

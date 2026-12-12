@@ -1,7 +1,7 @@
 /// <reference types="astro/client" />
 
 interface ImportMetaEnv {
-  /** URL of the image optimizer endpoint. */
+  /** URL of a resized image, with `{url}`, `{width}` and `{quality}`. */
   readonly PUBLIC_IMAGE_OPTIMIZER?: string
 }
 
