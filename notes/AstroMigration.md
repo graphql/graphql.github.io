@@ -153,7 +153,7 @@ and of
 | Hosting       | Vercel                                        | Vercel; redirects, proxies and headers still live in `vercel.json`, which now also names the framework |
 | Commands      | `pnpm dev`, `pnpm build`, `pnpm start`        | The same three                                                                                         |
 | Patches       | 3                                             | 1 (`mermaid-isomorphic`)                                                                               |
-| Sitemap, RSS  | `next-sitemap` (not served), `/blog/rss.xml`  | `/sitemap.xml` with 942 URLs, `/blog/rss.xml`                                                          |
+| Sitemap, RSS  | `next-sitemap` (not served), `/blog/rss.xml`  | `/sitemap-index.xml` with 942 URLs, `/blog/rss.xml`                                                    |
 
 For someone writing a blog post or fixing a Learn page, the change is the
 folder name. For someone writing components, the one new idea is the island:
@@ -411,7 +411,7 @@ compares status, final address, content type and, for files, the bytes.
 - **4 exist only as rules.** `/conf/attendee/…` answers 404 on both (the rule
   is broken today, and the branch removes it), and `/conf/gallery/` reaches
   the same photo album through a slightly different hop.
-- **3 are files the current site does not have:** `/sitemap.xml`,
+- **3 are files the current site does not have:** the sitemap,
   `/404.html`, and `index.html` behind a page's address.
 - **7 are cosmetic:** the two feeds name their generator and build date,
   `favicon.ico` gets a different but equivalent content type (twice),
@@ -460,7 +460,7 @@ instant it has loaded; they now wait for that explicitly.
 
 **What is deliberately different.**
 
-- The site now serves `/sitemap.xml` (942 URLs). Today that URL is a 404.
+- The site now serves a sitemap, `/sitemap-index.xml` (942 URLs). Today `/sitemap.xml` is a 404.
 - Generated social images have a `.png` extension. The old addresses
   redirect.
 - Nextra's `_meta` files are no longer reachable as pages (`/learn/_meta/`
@@ -485,9 +485,9 @@ This is not free, and some of it is permanent.
   and 5,600 removed. A quarter of the files (190) change by six lines or
   fewer, mostly an import (`next/link` to `@/lib/link`).
 - **Code we now own.** Nextra did things for us that the repository now does
-  itself: about 1,100 lines in `plugins/` (the page map built from `_meta`
-  files, the Markdown pipeline, sitemap, redirects, the local image
-  optimizer) and about 1,300 in `src/components/docs/` (callouts, tabs, code
+  itself: about 1,000 lines in `plugins/` (the page map built from `_meta`
+  files, the Markdown pipeline, redirects, blur placeholders) and about 1,300
+  in `src/components/docs/` (callouts, tabs, code
   blocks, and `normalizePages` copied from Nextra 3.3.1 so `_meta` files keep
   their meaning). That replaces patches against someone else's build output
   with ordinary source files, but it is more source.

@@ -24,7 +24,7 @@ Design rules: @DESIGN.md.
   (resources, community, conf, day), plus the request handlers behind the
   endpoints. Plain React; not a router.
 - `plugins/` — build-time code: the Markdown pipeline shared by content and
-  `.mdx` snippets, the page map, sitemap, redirects, image optimizer.
+  `.mdx` snippets, the page map, redirects, blur placeholders.
 
 ## Rules
 
