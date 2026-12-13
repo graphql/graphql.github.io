@@ -23,7 +23,7 @@ export function generateMetadata({ params }: SessionProps): Metadata {
     event.event_type,
     event.audience,
     event.event_subtype,
-    ...event.speakers!.map(s => s.name),
+    ...(event.speakers || []).map(s => s.name),
   ].filter(Boolean)
 
   return {
@@ -36,9 +36,13 @@ export function generateMetadata({ params }: SessionProps): Metadata {
   }
 }
 
+// Every session, with speakers or without: the schedule links to all of them.
 export function generateStaticParams() {
-  return schedule.filter(s => s.speakers).map(s => ({ id: s.id }))
+  return schedule.map(s => ({ id: s.id }))
 }
+
+// Any other ID is a 404, not an error while rendering it.
+export const dynamicParams = false
 
 const Tag = ({
   text,
