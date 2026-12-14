@@ -93,9 +93,54 @@
       "permanent": false
     },
     {
-      "source": "/conf/sponsor",
-      "destination": "/conf/partner",
+      "source": "/conf/sponsor{/}?",
+      "destination": "/conf/2026/#sponsors",
       "permanent": false
+    },
+    {
+      "source": "/conf/partner{/}?",
+      "destination": "/conf/2026/#sponsors",
+      "permanent": false
+    },
+    {
+      "source": "/conf/schedule{/}?",
+      "destination": "/conf/2026/schedule/",
+      "permanent": false
+    },
+    {
+      "source": "/conf/sessions{/}?",
+      "destination": "/conf/2026/schedule/",
+      "permanent": false
+    },
+    {
+      "source": "/conf/speakers{/}?",
+      "destination": "/conf/2026/speakers/",
+      "permanent": false
+    },
+    {
+      "source": "/conf/faq{/}?",
+      "destination": "/conf/2026/",
+      "permanent": false
+    },
+    {
+      "source": "/swapi{/}?",
+      "destination": "/swapi-graphql/",
+      "permanent": true
+    },
+    {
+      "source": "/tutorials{/}?",
+      "destination": "/learn/",
+      "permanent": true
+    },
+    {
+      "source": "/join{/}?",
+      "destination": "/community/foundation/join/",
+      "permanent": true
+    },
+    {
+      "source": "/:section(code|community)/packages/:path*{/}?",
+      "destination": "/community/tools-and-libraries/",
+      "permanent": true
     },
     {
       "source": "/conf/program",

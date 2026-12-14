@@ -41,7 +41,7 @@ export function ImageLoaded({
   return (
     <div
       data-loaded={alreadyLoaded || loaded}
-      // Lets `src/layouts/page-scripts.astro` flip `data-loaded` when this
+      // Lets `src/lib/page-scripts.ts` flip `data-loaded` when this
       // is rendered as static HTML, without hydration.
       data-image-loaded={src}
       data-fetch-priority={fetchPriority}

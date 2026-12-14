@@ -4,7 +4,6 @@ import { Font } from "astro:assets"
 import type { Metadata } from "@/lib/metadata"
 import { resolveMetadata, rootMetadata } from "@/lib/resolve-metadata"
 
-import PageScripts from "./page-scripts.astro"
 import Seo from "./seo.astro"
 import ThemeScript from "./theme-script.astro"
 
@@ -99,6 +98,8 @@ const gaId = import.meta.env.PROD && variant === "app" ? "UA-44373548-16" : ""
   </head>
   <body class={variant === "app" ? "bg-neu-0" : undefined}>
     <slot />
-    <PageScripts />
+    <script>
+      import "@/lib/page-scripts"
+    </script>
   </body>
 </html>
