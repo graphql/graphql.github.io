@@ -44,7 +44,9 @@ export interface CodePageTag {
  */
 export async function getCodePageData() {
   // Sorted: the glob returns files in whatever order the disk yields them,
-  // and that order decides how libraries with equal stars are listed.
+  // and that order decides how libraries with equal stars are listed. Ties
+  // therefore come out in a different order than on the Next.js site, on
+  // purpose.
   const filePaths = (await fg("./src/code/**/*.md")).sort()
   const readmes: Record<string, string> = {}
   const allTags: Record<string, number> = Object.create(null)

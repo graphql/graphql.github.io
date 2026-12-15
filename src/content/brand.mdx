@@ -163,7 +163,12 @@ of the hexagraph and the GraphQL wordmark set in Rubik Light.
 Give the logo some space to breathe. Keep a clear space of at least
 half the height of the hexagraph along on all sides.
 
-<div className="mt-6 flex flex-wrap justify-center *:max-h-36 *:w-auto gap-9">
+{/* Full height on purpose. The Next.js site had `*:max-h-36 *:w-auto` here,
+    which clipped the wrappers to 144px so the logos overlapped the "Color use"
+    heading. The wrappers are islands now, so those classes did nothing and are
+    gone. The block is 56px taller than before: intentional, not a regression. */}
+
+<div className="mt-6 flex flex-wrap justify-center gap-9">
   <>![GraphQL Logo](/img/brand/logos/logo-space.svg)</>
   <>![GraphQL Logo](/img/brand/logos/logo-wordmark-space.svg)</>
 </div>

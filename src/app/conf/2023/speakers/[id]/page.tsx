@@ -44,9 +44,6 @@ export function generateStaticParams() {
   return speakers.map(s => ({ id: s.username }))
 }
 
-// Any other ID is a 404, not an error while rendering it.
-export const dynamicParams = false
-
 export default function SpeakerPage({ params }: SpeakerProps) {
   const speaker = speakers.find(s => s.username === params.id)
   if (!speaker) {
