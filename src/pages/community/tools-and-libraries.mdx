@@ -12,7 +12,9 @@ import githubInfo from "../../../scripts/get-github-info/github-stats.json"
 {<QueryParamProvider adapter={NextAdapter}><CodePage {...props} /></QueryParamProvider>}
 
 export const getStaticProps = async () => {
-  const filePaths = await fg("./src/code/**/*.md")
+  // Sorted: the glob returns files in whatever order the disk yields them,
+  // and that order decides how libraries with equal stars are listed.
+  const filePaths = (await fg("./src/code/**/*.md")).sort()
   const results = []
   const allTags = Object.create(null)
   //

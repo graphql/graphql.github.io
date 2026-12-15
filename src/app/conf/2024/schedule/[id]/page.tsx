@@ -67,6 +67,9 @@ export function generateStaticParams() {
   return schedule.filter(s => s.id).map(s => ({ id: s.id }))
 }
 
+// Any other ID is a 404, not an error while rendering it.
+export const dynamicParams = false
+
 const Tag = ({
   text,
   featured = false,
