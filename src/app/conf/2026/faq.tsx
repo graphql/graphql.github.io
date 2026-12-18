@@ -30,7 +30,7 @@ const FAQS = [
     answer: (
       <>
         Yes! We offer various sponsorship packages. See the{" "}
-        <a className="typography-link" href="#sponsors">
+        <a className="typography-link" href="/conf/2026/#sponsors">
           Sponsors
         </a>{" "}
         section for more information.
