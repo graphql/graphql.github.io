@@ -25,7 +25,7 @@
     "test:e2e": "playwright test",
     "test:show-report": "playwright show-report",
     "test:ui": "playwright test --ui",
-    "test:unit": "node --import=tsx --import=./test/unit-setup.mjs --test 'src/**/*.test.tsx'",
+    "test:unit": "node --import=tsx --import=./test/unit-setup.mjs --test 'src/**/*.test.tsx' 'plugins/**/*.test.ts'",
     "validate:snippets": "node scripts/validate-snippets.js"
   },
   "dependencies": {
