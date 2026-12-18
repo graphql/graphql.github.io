@@ -1,321 +1,1533 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GraphQL 2026 Wrapped</title>
-<meta name="claude:search" content="A Wrapped-style story recapping the GraphQL community's 2026 in numbers: merged pull requests, top repositories, spec releases, working groups, grants, events and community programs. Tap through full-screen animated slides with generated music and a guess-the-number quiz.">
-<style>
-@font-face{font-family:"Host Grotesk";src:url(/fonts/HostGrotesk-VariableFont_wght.woff2) format("woff2");font-weight:300 800;font-display:swap}
-@font-face{font-family:"Commit Mono";src:url(/fonts/CommitMono-VariableFont.woff2) format("woff2");font-weight:200 700;font-display:swap}
-:root{
-  --cream:#FAFCF3; --ink:#0E0F0B; --orange:#E10098; --lime:#C3F655; --violet:#990069; --pink:#FF99E0;
-  --sky:#F3F4F0; --sun:#DBF6A2; --forest:#507401; --mint:#EDFAD1; --night:#660046; --blue:#37BDF8;
-  --display:"Host Grotesk", system-ui, sans-serif;
-  --mono:"Commit Mono", ui-monospace, Menlo, Consolas, monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0E0F0B;color:var(--ink);font-family:var(--display);overflow:hidden;-webkit-tap-highlight-color:transparent}
-body{display:grid;place-items:center;transition:background .8s ease}
-#backdrop{position:fixed;inset:-10%;filter:blur(80px) saturate(1.2);opacity:.55;transition:background .8s ease;z-index:0}
-.stage{position:relative;z-index:1;height:min(calc(100dvh - 28px),940px);aspect-ratio:9/16;max-width:100vw;container-type:size;border-radius:0;overflow:clip;box-shadow:0 30px 120px rgba(0,0,0,.55);user-select:none;-webkit-user-select:none;touch-action:manipulation}
-@media (max-width:640px),(max-height:520px){.stage{height:100dvh;width:100vw;aspect-ratio:auto;border-radius:0}}
-.grain{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* chrome */
-.bars{position:absolute;top:2.6cqw;left:3cqw;right:3cqw;display:flex;gap:1cqw;z-index:50}
-.bar{flex:1;height:.8cqw;min-height:3px;border-radius:9px;background:rgba(127,127,127,.35);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:currentColor;border-radius:9px}
-.chrome{position:absolute;top:5.2cqw;left:4cqw;right:4cqw;display:flex;justify-content:space-between;align-items:center;z-index:50;font:700 2.7cqw/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.chrome .btns{display:flex;gap:2cqw}
-.chrome button{all:unset;cursor:pointer;width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;background:rgba(127,127,127,.18)}
-.chrome button svg{width:4.2cqw;height:4.2cqw;fill:currentColor}
-.tapzone{position:absolute;top:14cqw;bottom:0;z-index:30}
-.tapzone.prev{left:0;width:30%}.tapzone.next{right:0;width:70%}
-.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:5;width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer}
-.nav:hover{background:rgba(255,255,255,.2)}
-@media (max-width:900px){.nav{display:none}}
-/* slides */
-.slide{position:absolute;inset:0;padding:17cqw 8cqw 9cqw;display:flex;flex-direction:column;overflow:clip;opacity:0;pointer-events:none;transition:opacity .45s ease}
-.slide.active{opacity:1;pointer-events:auto}
-.slide .shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.slide .content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%}
-.a{opacity:0}
-.active .a{animation:rise .9s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d,0s)}
-.active .pop{animation:pop .7s cubic-bezier(.3,1.6,.4,1) both;animation-delay:var(--d,0s)}
-.active .slideL{animation:slideL .9s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d,0s)}
-.active .fade{animation:fadein 1.2s ease both;animation-delay:var(--d,0s)}
-@keyframes rise{from{opacity:0;transform:translateY(7cqw)}to{opacity:1;transform:none}}
-@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-6deg)}to{opacity:1;transform:none}}
-@keyframes slideL{from{opacity:0;transform:translateX(-30cqw)}to{opacity:1;transform:none}}
-@keyframes fadein{from{opacity:0}to{opacity:1}}
-@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--dx,3cqw),var(--dy,-4cqw)) rotate(var(--rot,20deg))}100%{transform:translate(0,0) rotate(0)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes blink{50%{opacity:0}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
-.shape{position:absolute;animation:drift var(--t,14s) ease-in-out infinite}
-.kicker{font-feature-settings:"ss01","ss02","ss04","ss05","cv08";font:700 3.1cqw/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.h1{font-weight:600;font-size:12cqw;line-height:1;letter-spacing:-.04em}
-.h2{font-weight:500;font-size:8.2cqw;line-height:1.05;letter-spacing:-.03em}
-.h3{font-weight:500;font-size:6cqw;line-height:1.05;letter-spacing:-.02em}
-.big{font-weight:700;font-size:25cqw;line-height:.88;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-.body{font-weight:400;font-size:4.5cqw;line-height:1.28}
-.small{font:500 2.7cqw/1.35 var(--mono);opacity:.75}
-.spacer{flex:1}
-.mt1{margin-top:2cqw}.mt2{margin-top:4cqw}.mt3{margin-top:7cqw}
-.hl{background:currentColor;padding:0 1.4cqw;border-radius:1.4cqw}
-.hl span{filter:invert(1)}
-/* lists */
-.rank{display:flex;flex-direction:column;gap:2.6cqw}
-.row{display:flex;align-items:center;gap:3.4cqw}
-.row .n{font-weight:800;font-size:7cqw;width:8cqw;font-variant-numeric:tabular-nums}
-.row .t{flex:1;min-width:0}
-.row .t b{display:block;font-weight:600;font-size:5.6cqw;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
-.row .t small{font:500 2.9cqw/1.3 var(--mono);opacity:.75}
-.hero1{display:flex;align-items:center;gap:4cqw;padding:4cqw;border-radius:0;margin-bottom:3cqw}
-.hero1 .disc{width:24cqw;height:24cqw;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:12cqw}
-.barrow{display:grid;grid-template-columns:30cqw 1fr 12cqw;align-items:center;gap:2.6cqw}.barrow .val{font:700 3.2cqw/1 var(--mono);text-align:right}
-.barrow .lab{font-weight:700;font-size:4.2cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.barrow .track{height:7cqw;border-radius:0;position:relative}
-.barrow .fill{display:block;height:100%;border-radius:0;width:0;transition:width 1.3s cubic-bezier(.2,.9,.2,1)}
-/* terminal */
-.term{border-radius:0;overflow:hidden;background:#0E0F0B;color:#FAFCF3;box-shadow:none;border:.5cqw solid #6D7557}
-.term .top{display:flex;gap:1.6cqw;padding:3cqw;background:#363A2C}
-.term .top i{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#ff5f57}.term .top i:nth-child(2){background:#febc2e}.term .top i:nth-child(3){background:#28c840}
-.term pre{font:500 4.4cqw/1.45 var(--mono);padding:5cqw;white-space:pre-wrap;word-break:break-word;min-height:30cqw}
-.term .cur{display:inline-block;width:2.4cqw;height:5cqw;background:var(--orange);vertical-align:-.8cqw;animation:blink 1s steps(1) infinite}
-/* heatmap */
-.months{display:grid;grid-template-columns:repeat(4,1fr);gap:3cqw 3.4cqw}.mon .mn{font:700 2.4cqw/1 var(--mono);text-transform:uppercase;margin-bottom:1.2cqw}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.4cqw}.cal i{aspect-ratio:1;border-radius:.6cqw;opacity:0}.active .cal i{animation:pop .45s cubic-bezier(.3,1.6,.4,1) both;animation-delay:var(--d)}
-.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:.45cqw;width:100%;aspect-ratio:53/7.6}
-.heat i{border-radius:.5cqw;opacity:0;transform:scale(.2)}
-.active .heat i{animation:pop .5s cubic-bezier(.3,1.6,.4,1) both;animation-delay:var(--d)}
-/* quiz */
-.opts{display:flex;flex-direction:column;gap:3cqw}
-.opt{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:4.6cqw 5cqw;border-radius:0;font-weight:500;font-size:6.6cqw;border:.4cqw solid currentColor;transition:transform .2s, background .3s, color .3s;position:relative;z-index:35}
-.opt:hover{transform:scale(1.02)}
-.opt.right{background:var(--lime);color:var(--ink);border-color:var(--lime)}
-.opt.wrong{opacity:.4;animation:shake .4s}
-@keyframes shake{25%{transform:translateX(-2cqw)}75%{transform:translateX(2cqw)}}
-/* tiles */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
-.tile{border-radius:0;padding:4cqw;display:flex;flex-direction:column;gap:1cqw;min-height:30cqw}
-.tile b{font-weight:600;font-size:10cqw;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.tile span{font-weight:600;font-size:3.4cqw;line-height:1.2}
-.tile em{font:500 2.5cqw/1.3 var(--mono);font-style:normal;opacity:.7;margin-top:auto}
-/* personality */
-.code{display:flex;gap:2.4cqw}
-.code div{flex:1;border-radius:0;padding:3cqw 2cqw;text-align:center;background:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
-.code b{display:block;font-weight:800;font-size:11cqw;line-height:1}
-.code small{display:block;font:700 2.3cqw/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;margin-top:1cqw}
-.aura{position:absolute;inset:-20%;filter:blur(14cqw);opacity:.95}
-.aura i{position:absolute;border-radius:50%;animation:drift 9s ease-in-out infinite}
-/* summary */
-.cardimg{width:100%;flex:1;min-height:0;object-fit:contain;border-radius:0}
-.swatches{display:flex;gap:3cqw;justify-content:center;margin:3cqw 0}
-.swatches button{all:unset;cursor:pointer;width:8cqw;height:8cqw;border-radius:0;border:.7cqw solid rgba(255,255,255,.5);position:relative;z-index:35}
-.swatches button.on{border-color:#fff;transform:scale(1.15)}
-.actions{display:flex;gap:2.4cqw;position:relative;z-index:35}
-.actions button{all:unset;cursor:pointer;flex:1;text-align:center;padding:3.2cqw 2cqw;border-radius:0;font-weight:800;font-size:3.7cqw;white-space:nowrap;background:#fff;color:var(--ink)}
-.actions button.ghost{background:transparent;color:#fff;border:.5cqw solid rgba(255,255,255,.6)}
-.presented{display:flex;align-items:center;justify-content:center;gap:2.4cqw;margin-top:3.6cqw;font:700 2.6cqw/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.9}
-.presented img{height:6.2cqw;width:auto}
-.start{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3cqw;padding:4.4cqw 8cqw;border-radius:0;background:var(--ink);color:var(--cream);font-weight:800;font-size:5.4cqw;position:relative;z-index:35}
-.start svg{width:5cqw;height:5cqw;fill:currentColor}
-.traits{display:grid;gap:2.2cqw}.trait{display:grid;grid-template-columns:24cqw 1fr 9cqw;align-items:center;gap:2.4cqw;font:700 2.8cqw/1 var(--mono);text-transform:uppercase}.trait span:last-child{text-align:right}.tm{position:relative;height:2.4cqw;border-radius:2cqw;background:rgba(255,255,255,.28);overflow:hidden}.tm i{position:absolute;left:0;top:0;bottom:0;border-radius:2cqw;background:#fff}
-.ring{position:absolute;width:150cqw;height:150cqw;right:-80cqw;bottom:-72cqw;animation:spin 40s linear infinite}
-.ring text{font:800 7.4px var(--display);letter-spacing:1.4px;text-transform:uppercase}
-.books{display:grid;grid-template-columns:repeat(18,1fr);align-items:end;gap:2cqw .8cqw;border-bottom:1cqw solid #0E0F0B}
-.books i{width:100%;border-radius:.8cqw .8cqw .3cqw .3cqw;opacity:0;transform:translateY(-60cqw)}
-.active .books i{animation:drop .7s cubic-bezier(.3,1.3,.5,1) both;animation-delay:var(--d)}
-@keyframes drop{to{opacity:1;transform:none}}
-.dots{display:grid;grid-template-columns:repeat(40,1fr);gap:.55cqw}
-.dots i{aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.22}
-.dots i.me{opacity:1;background:var(--lime);animation:pulse 1.4s ease-in-out infinite;box-shadow:0 0 0 .6cqw var(--lime)}
-.foot{font:500 2.4cqw/1.35 var(--mono);opacity:.65;margin-top:3cqw}
-.paused-ind{position:absolute;inset:0;display:none;place-items:center;z-index:45;pointer-events:none}
-.paused .paused-ind{display:grid}
-.paused-ind span{background:rgba(0,0,0,.55);color:#fff;font:700 3cqw/1 var(--mono);padding:3cqw 5cqw;border-radius:99cqw;letter-spacing:.1em}
-.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqw}
-.mchip{border-radius:0;padding:3.4cqw 2cqw;text-align:center;background:rgba(13,14,11,.09);min-height:17cqw;display:flex;flex-direction:column;justify-content:center;gap:1cqw}
-.mchip b{font-weight:800;font-size:5.6cqw}.mchip small{font:700 2.3cqw/1 var(--mono);text-transform:uppercase}
-.mchip.peak{background:#990069;color:#FAFCF3}.mchip.quiet{background:#FAFCF3;opacity:.7}
-.chips{display:flex;flex-wrap:wrap;gap:1.6cqw}.chips span{padding:1.8cqw 3cqw;border-radius:0;border:.3cqw solid currentColor;font-weight:700;font-size:3.4cqw}
-.tour{display:flex;flex-direction:column;gap:2.2cqw;border-left:.8cqw solid #0E0F0B;margin-left:2cqw;padding-left:5cqw}
-.stop{position:relative}.stop i{position:absolute;left:-7.6cqw;top:1.4cqw;width:4.4cqw;height:4.4cqw;border-radius:50%;background:#FAFCF3;border:.8cqw solid #0E0F0B}
-.stop b{font-weight:800;font-size:6.4cqw;letter-spacing:-.02em}
-@media (prefers-reduced-motion:reduce){.shape,.ring,.aura i{animation:none!important}}
-</style>
-</head>
-<body>
-<div id="backdrop"></div>
-<button class="nav" id="navPrev" style="left:calc(50% - min(calc(100dvh - 28px),940px)*9/32 - 84px)" aria-label="Previous">&#8249;</button>
-<button class="nav" id="navNext" style="right:calc(50% - min(calc(100dvh - 28px),940px)*9/32 - 84px)" aria-label="Next">&#8250;</button>
-<main class="stage" id="stage">
-  <div class="bars" id="bars"></div>
-  <div class="chrome" id="chrome">
-    <span id="brandline">GraphQL Wrapped</span>
-    <span class="btns">
-      <button id="btnPause" aria-label="Pause"><svg viewBox="0 0 24 24" id="icoPause"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
-      <button id="btnSound" aria-label="Sound"><svg viewBox="0 0 24 24" id="icoSound"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
-    </span>
-  </div>
-  <div id="slides"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>GraphQL 2026 Wrapped</title>
+    <meta
+      name="claude:search"
+      content="A Wrapped-style story recapping the GraphQL community's 2026 in numbers: merged pull requests, top repositories, spec releases, working groups, grants, events and community programs. Tap through full-screen animated slides with generated music and a guess-the-number quiz."
+    />
+    <style>
+      @font-face {
+        font-family: "Host Grotesk";
+        src: url(/fonts/HostGrotesk-VariableFont_wght.woff2) format("woff2");
+        font-weight: 300 800;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Commit Mono";
+        src: url(/fonts/CommitMono-VariableFont.woff2) format("woff2");
+        font-weight: 200 700;
+        font-display: swap;
+      }
+      :root {
+        --cream: #fafcf3;
+        --ink: #0e0f0b;
+        --orange: #e10098;
+        --lime: #c3f655;
+        --violet: #990069;
+        --pink: #ff99e0;
+        --sky: #f3f4f0;
+        --sun: #dbf6a2;
+        --forest: #507401;
+        --mint: #edfad1;
+        --night: #660046;
+        --blue: #37bdf8;
+        --display: "Host Grotesk", system-ui, sans-serif;
+        --mono: "Commit Mono", ui-monospace, Menlo, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        background: #0e0f0b;
+        color: var(--ink);
+        font-family: var(--display);
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        transition: background 0.8s ease;
+      }
+      #backdrop {
+        position: fixed;
+        inset: -10%;
+        filter: blur(80px) saturate(1.2);
+        opacity: 0.55;
+        transition: background 0.8s ease;
+        z-index: 0;
+      }
+      .stage {
+        position: relative;
+        z-index: 1;
+        height: min(calc(100dvh - 28px), 940px);
+        aspect-ratio: 9/16;
+        max-width: 100vw;
+        container-type: size;
+        border-radius: 0;
+        overflow: clip;
+        box-shadow: 0 30px 120px rgba(0, 0, 0, 0.55);
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+      }
+      @media (max-width: 640px), (max-height: 520px) {
+        .stage {
+          height: 100dvh;
+          width: 100vw;
+          aspect-ratio: auto;
+          border-radius: 0;
+        }
+      }
+      .grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 40;
+        opacity: 0.05;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      /* chrome */
+      .bars {
+        position: absolute;
+        top: 2.6cqw;
+        left: 3cqw;
+        right: 3cqw;
+        display: flex;
+        gap: 1cqw;
+        z-index: 50;
+      }
+      .bar {
+        flex: 1;
+        height: 0.8cqw;
+        min-height: 3px;
+        border-radius: 9px;
+        background: rgba(127, 127, 127, 0.35);
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: currentColor;
+        border-radius: 9px;
+      }
+      .chrome {
+        position: absolute;
+        top: 5.2cqw;
+        left: 4cqw;
+        right: 4cqw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 50;
+        font: 700 2.7cqw/1 var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .chrome .btns {
+        display: flex;
+        gap: 2cqw;
+      }
+      .chrome button {
+        all: unset;
+        cursor: pointer;
+        width: 8cqw;
+        height: 8cqw;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(127, 127, 127, 0.18);
+      }
+      .chrome button svg {
+        width: 4.2cqw;
+        height: 4.2cqw;
+        fill: currentColor;
+      }
+      .tapzone {
+        position: absolute;
+        top: 14cqw;
+        bottom: 0;
+        z-index: 30;
+      }
+      .tapzone.prev {
+        left: 0;
+        width: 30%;
+      }
+      .tapzone.next {
+        right: 0;
+        width: 70%;
+      }
+      .nav {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 26px;
+        cursor: pointer;
+      }
+      .nav:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      @media (max-width: 900px) {
+        .nav {
+          display: none;
+        }
+      }
+      /* slides */
+      .slide {
+        position: absolute;
+        inset: 0;
+        padding: 17cqw 8cqw 9cqw;
+        display: flex;
+        flex-direction: column;
+        overflow: clip;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.45s ease;
+      }
+      .slide.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .slide .shapes {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .slide .content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .a {
+        opacity: 0;
+      }
+      .active .a {
+        animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+        animation-delay: var(--d, 0s);
+      }
+      .active .pop {
+        animation: pop 0.7s cubic-bezier(0.3, 1.6, 0.4, 1) both;
+        animation-delay: var(--d, 0s);
+      }
+      .active .slideL {
+        animation: slideL 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+        animation-delay: var(--d, 0s);
+      }
+      .active .fade {
+        animation: fadein 1.2s ease both;
+        animation-delay: var(--d, 0s);
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(7cqw);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.4) rotate(-6deg);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes slideL {
+        from {
+          opacity: 0;
+          transform: translateX(-30cqw);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes drift {
+        0% {
+          transform: translate(0, 0) rotate(0);
+        }
+        50% {
+          transform: translate(var(--dx, 3cqw), var(--dy, -4cqw))
+            rotate(var(--rot, 20deg));
+        }
+        100% {
+          transform: translate(0, 0) rotate(0);
+        }
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.35);
+        }
+      }
+      .shape {
+        position: absolute;
+        animation: drift var(--t, 14s) ease-in-out infinite;
+      }
+      .kicker {
+        font-feature-settings: "ss01", "ss02", "ss04", "ss05", "cv08";
+        font: 700 3.1cqw/1.2 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.85;
+      }
+      .h1 {
+        font-weight: 600;
+        font-size: 12cqw;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+      .h2 {
+        font-weight: 500;
+        font-size: 8.2cqw;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+      .h3 {
+        font-weight: 500;
+        font-size: 6cqw;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+      .big {
+        font-weight: 700;
+        font-size: 25cqw;
+        line-height: 0.88;
+        letter-spacing: -0.06em;
+        font-variant-numeric: tabular-nums;
+      }
+      .body {
+        font-weight: 400;
+        font-size: 4.5cqw;
+        line-height: 1.28;
+      }
+      .small {
+        font: 500 2.7cqw/1.35 var(--mono);
+        opacity: 0.75;
+      }
+      .spacer {
+        flex: 1;
+      }
+      .mt1 {
+        margin-top: 2cqw;
+      }
+      .mt2 {
+        margin-top: 4cqw;
+      }
+      .mt3 {
+        margin-top: 7cqw;
+      }
+      .hl {
+        background: currentColor;
+        padding: 0 1.4cqw;
+        border-radius: 1.4cqw;
+      }
+      .hl span {
+        filter: invert(1);
+      }
+      /* lists */
+      .rank {
+        display: flex;
+        flex-direction: column;
+        gap: 2.6cqw;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 3.4cqw;
+      }
+      .row .n {
+        font-weight: 800;
+        font-size: 7cqw;
+        width: 8cqw;
+        font-variant-numeric: tabular-nums;
+      }
+      .row .t {
+        flex: 1;
+        min-width: 0;
+      }
+      .row .t b {
+        display: block;
+        font-weight: 600;
+        font-size: 5.6cqw;
+        line-height: 1.05;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        letter-spacing: -0.02em;
+      }
+      .row .t small {
+        font: 500 2.9cqw/1.3 var(--mono);
+        opacity: 0.75;
+      }
+      .hero1 {
+        display: flex;
+        align-items: center;
+        gap: 4cqw;
+        padding: 4cqw;
+        border-radius: 0;
+        margin-bottom: 3cqw;
+      }
+      .hero1 .disc {
+        width: 24cqw;
+        height: 24cqw;
+        border-radius: 50%;
+        flex: none;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 12cqw;
+      }
+      .barrow {
+        display: grid;
+        grid-template-columns: 30cqw 1fr 12cqw;
+        align-items: center;
+        gap: 2.6cqw;
+      }
+      .barrow .val {
+        font: 700 3.2cqw/1 var(--mono);
+        text-align: right;
+      }
+      .barrow .lab {
+        font-weight: 700;
+        font-size: 4.2cqw;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .barrow .track {
+        height: 7cqw;
+        border-radius: 0;
+        position: relative;
+      }
+      .barrow .fill {
+        display: block;
+        height: 100%;
+        border-radius: 0;
+        width: 0;
+        transition: width 1.3s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      /* terminal */
+      .term {
+        border-radius: 0;
+        overflow: hidden;
+        background: #0e0f0b;
+        color: #fafcf3;
+        box-shadow: none;
+        border: 0.5cqw solid #6d7557;
+      }
+      .term .top {
+        display: flex;
+        gap: 1.6cqw;
+        padding: 3cqw;
+        background: #363a2c;
+      }
+      .term .top i {
+        width: 2.6cqw;
+        height: 2.6cqw;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+      .term .top i:nth-child(2) {
+        background: #febc2e;
+      }
+      .term .top i:nth-child(3) {
+        background: #28c840;
+      }
+      .term pre {
+        font: 500 4.4cqw/1.45 var(--mono);
+        padding: 5cqw;
+        white-space: pre-wrap;
+        word-break: break-word;
+        min-height: 30cqw;
+      }
+      .term .cur {
+        display: inline-block;
+        width: 2.4cqw;
+        height: 5cqw;
+        background: var(--orange);
+        vertical-align: -0.8cqw;
+        animation: blink 1s steps(1) infinite;
+      }
+      /* heatmap */
+      .months {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3cqw 3.4cqw;
+      }
+      .mon .mn {
+        font: 700 2.4cqw/1 var(--mono);
+        text-transform: uppercase;
+        margin-bottom: 1.2cqw;
+      }
+      .cal {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.4cqw;
+      }
+      .cal i {
+        aspect-ratio: 1;
+        border-radius: 0.6cqw;
+        opacity: 0;
+      }
+      .active .cal i {
+        animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.4, 1) both;
+        animation-delay: var(--d);
+      }
+      .heat {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(7, 1fr);
+        gap: 0.45cqw;
+        width: 100%;
+        aspect-ratio: 53/7.6;
+      }
+      .heat i {
+        border-radius: 0.5cqw;
+        opacity: 0;
+        transform: scale(0.2);
+      }
+      .active .heat i {
+        animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.4, 1) both;
+        animation-delay: var(--d);
+      }
+      /* quiz */
+      .opts {
+        display: flex;
+        flex-direction: column;
+        gap: 3cqw;
+      }
+      .opt {
+        all: unset;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 4.6cqw 5cqw;
+        border-radius: 0;
+        font-weight: 500;
+        font-size: 6.6cqw;
+        border: 0.4cqw solid currentColor;
+        transition:
+          transform 0.2s,
+          background 0.3s,
+          color 0.3s;
+        position: relative;
+        z-index: 35;
+      }
+      .opt:hover {
+        transform: scale(1.02);
+      }
+      .opt.right {
+        background: var(--lime);
+        color: var(--ink);
+        border-color: var(--lime);
+      }
+      .opt.wrong {
+        opacity: 0.4;
+        animation: shake 0.4s;
+      }
+      @keyframes shake {
+        25% {
+          transform: translateX(-2cqw);
+        }
+        75% {
+          transform: translateX(2cqw);
+        }
+      }
+      /* tiles */
+      .tiles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3cqw;
+      }
+      .tile {
+        border-radius: 0;
+        padding: 4cqw;
+        display: flex;
+        flex-direction: column;
+        gap: 1cqw;
+        min-height: 30cqw;
+      }
+      .tile b {
+        font-weight: 600;
+        font-size: 10cqw;
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+      .tile span {
+        font-weight: 600;
+        font-size: 3.4cqw;
+        line-height: 1.2;
+      }
+      .tile em {
+        font: 500 2.5cqw/1.3 var(--mono);
+        font-style: normal;
+        opacity: 0.7;
+        margin-top: auto;
+      }
+      /* personality */
+      .code {
+        display: flex;
+        gap: 2.4cqw;
+      }
+      .code div {
+        flex: 1;
+        border-radius: 0;
+        padding: 3cqw 2cqw;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(6px);
+      }
+      .code b {
+        display: block;
+        font-weight: 800;
+        font-size: 11cqw;
+        line-height: 1;
+      }
+      .code small {
+        display: block;
+        font: 700 2.3cqw/1.2 var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-top: 1cqw;
+      }
+      .aura {
+        position: absolute;
+        inset: -20%;
+        filter: blur(14cqw);
+        opacity: 0.95;
+      }
+      .aura i {
+        position: absolute;
+        border-radius: 50%;
+        animation: drift 9s ease-in-out infinite;
+      }
+      /* summary */
+      .cardimg {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        object-fit: contain;
+        border-radius: 0;
+      }
+      .swatches {
+        display: flex;
+        gap: 3cqw;
+        justify-content: center;
+        margin: 3cqw 0;
+      }
+      .swatches button {
+        all: unset;
+        cursor: pointer;
+        width: 8cqw;
+        height: 8cqw;
+        border-radius: 0;
+        border: 0.7cqw solid rgba(255, 255, 255, 0.5);
+        position: relative;
+        z-index: 35;
+      }
+      .swatches button.on {
+        border-color: #fff;
+        transform: scale(1.15);
+      }
+      .actions {
+        display: flex;
+        gap: 2.4cqw;
+        position: relative;
+        z-index: 35;
+      }
+      .actions button {
+        all: unset;
+        cursor: pointer;
+        flex: 1;
+        text-align: center;
+        padding: 3.2cqw 2cqw;
+        border-radius: 0;
+        font-weight: 800;
+        font-size: 3.7cqw;
+        white-space: nowrap;
+        background: #fff;
+        color: var(--ink);
+      }
+      .actions button.ghost {
+        background: transparent;
+        color: #fff;
+        border: 0.5cqw solid rgba(255, 255, 255, 0.6);
+      }
+      .presented {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2.4cqw;
+        margin-top: 3.6cqw;
+        font: 700 2.6cqw/1 var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        opacity: 0.9;
+      }
+      .presented img {
+        height: 6.2cqw;
+        width: auto;
+      }
+      .start {
+        all: unset;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 3cqw;
+        padding: 4.4cqw 8cqw;
+        border-radius: 0;
+        background: var(--ink);
+        color: var(--cream);
+        font-weight: 800;
+        font-size: 5.4cqw;
+        position: relative;
+        z-index: 35;
+      }
+      .start svg {
+        width: 5cqw;
+        height: 5cqw;
+        fill: currentColor;
+      }
+      .traits {
+        display: grid;
+        gap: 2.2cqw;
+      }
+      .trait {
+        display: grid;
+        grid-template-columns: 24cqw 1fr 9cqw;
+        align-items: center;
+        gap: 2.4cqw;
+        font: 700 2.8cqw/1 var(--mono);
+        text-transform: uppercase;
+      }
+      .trait span:last-child {
+        text-align: right;
+      }
+      .tm {
+        position: relative;
+        height: 2.4cqw;
+        border-radius: 2cqw;
+        background: rgba(255, 255, 255, 0.28);
+        overflow: hidden;
+      }
+      .tm i {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        border-radius: 2cqw;
+        background: #fff;
+      }
+      .ring {
+        position: absolute;
+        width: 150cqw;
+        height: 150cqw;
+        right: -80cqw;
+        bottom: -72cqw;
+        animation: spin 40s linear infinite;
+      }
+      .ring text {
+        font: 800 7.4px var(--display);
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+      }
+      .books {
+        display: grid;
+        grid-template-columns: repeat(18, 1fr);
+        align-items: end;
+        gap: 2cqw 0.8cqw;
+        border-bottom: 1cqw solid #0e0f0b;
+      }
+      .books i {
+        width: 100%;
+        border-radius: 0.8cqw 0.8cqw 0.3cqw 0.3cqw;
+        opacity: 0;
+        transform: translateY(-60cqw);
+      }
+      .active .books i {
+        animation: drop 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+        animation-delay: var(--d);
+      }
+      @keyframes drop {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .dots {
+        display: grid;
+        grid-template-columns: repeat(40, 1fr);
+        gap: 0.55cqw;
+      }
+      .dots i {
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.22;
+      }
+      .dots i.me {
+        opacity: 1;
+        background: var(--lime);
+        animation: pulse 1.4s ease-in-out infinite;
+        box-shadow: 0 0 0 0.6cqw var(--lime);
+      }
+      .foot {
+        font: 500 2.4cqw/1.35 var(--mono);
+        opacity: 0.65;
+        margin-top: 3cqw;
+      }
+      .paused-ind {
+        position: absolute;
+        inset: 0;
+        display: none;
+        place-items: center;
+        z-index: 45;
+        pointer-events: none;
+      }
+      .paused .paused-ind {
+        display: grid;
+      }
+      .paused-ind span {
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        font: 700 3cqw/1 var(--mono);
+        padding: 3cqw 5cqw;
+        border-radius: 99cqw;
+        letter-spacing: 0.1em;
+      }
+      .mgrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2.4cqw;
+      }
+      .mchip {
+        border-radius: 0;
+        padding: 3.4cqw 2cqw;
+        text-align: center;
+        background: rgba(13, 14, 11, 0.09);
+        min-height: 17cqw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1cqw;
+      }
+      .mchip b {
+        font-weight: 800;
+        font-size: 5.6cqw;
+      }
+      .mchip small {
+        font: 700 2.3cqw/1 var(--mono);
+        text-transform: uppercase;
+      }
+      .mchip.peak {
+        background: #990069;
+        color: #fafcf3;
+      }
+      .mchip.quiet {
+        background: #fafcf3;
+        opacity: 0.7;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.6cqw;
+      }
+      .chips span {
+        padding: 1.8cqw 3cqw;
+        border-radius: 0;
+        border: 0.3cqw solid currentColor;
+        font-weight: 700;
+        font-size: 3.4cqw;
+      }
+      .tour {
+        display: flex;
+        flex-direction: column;
+        gap: 2.2cqw;
+        border-left: 0.8cqw solid #0e0f0b;
+        margin-left: 2cqw;
+        padding-left: 5cqw;
+      }
+      .stop {
+        position: relative;
+      }
+      .stop i {
+        position: absolute;
+        left: -7.6cqw;
+        top: 1.4cqw;
+        width: 4.4cqw;
+        height: 4.4cqw;
+        border-radius: 50%;
+        background: #fafcf3;
+        border: 0.8cqw solid #0e0f0b;
+      }
+      .stop b {
+        font-weight: 800;
+        font-size: 6.4cqw;
+        letter-spacing: -0.02em;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .shape,
+        .ring,
+        .aura i {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="backdrop"></div>
+    <button
+      class="nav"
+      id="navPrev"
+      style="left: calc(50% - min(calc(100dvh - 28px), 940px) * 9 / 32 - 84px)"
+      aria-label="Previous"
+    >
+      &#8249;
+    </button>
+    <button
+      class="nav"
+      id="navNext"
+      style="right: calc(50% - min(calc(100dvh - 28px), 940px) * 9 / 32 - 84px)"
+      aria-label="Next"
+    >
+      &#8250;
+    </button>
+    <main class="stage" id="stage">
+      <div class="bars" id="bars"></div>
+      <div class="chrome" id="chrome">
+        <span id="brandline">GraphQL Wrapped</span>
+        <span class="btns">
+          <button id="btnPause" aria-label="Pause">
+            <svg viewBox="0 0 24 24" id="icoPause">
+              <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+            </svg>
+          </button>
+          <button id="btnSound" aria-label="Sound">
+            <svg viewBox="0 0 24 24" id="icoSound">
+              <path
+                d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"
+              />
+            </svg>
+          </button>
+        </span>
+      </div>
+      <div id="slides"></div>
 
+      <div class="paused-ind"><span>PAUSED</span></div>
+      <div class="grain"></div>
+    </main>
+    <script>
+      "use strict"
+      /* Built on claude-wrapped by Nate Herk (MIT): https://github.com/nateherkai/claude-wrapped */
+      const params = new URLSearchParams(location.search)
+      const MUTED_START = params.has("mute")
+      /* ============================== helpers ============================== */
+      const $ = s => document.querySelector(s)
+      const fmt = n => Math.round(n || 0).toLocaleString("en-US")
+      const short = n => {
+        n = n || 0
+        const a = Math.abs(n)
+        if (a >= 1e12) return (n / 1e12).toFixed(1).replace(/\.0$/, "") + "T"
+        if (a >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, "") + "B"
+        if (a >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M"
+        if (a >= 1e4) return (n / 1e3).toFixed(0) + "K"
+        return fmt(n)
+      }
+      const esc = s =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          c =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        )
+      const MONTHS = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ]
+      const DAYS = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ]
+      const dt = k => {
+        const [y, m, d] = k.split("-").map(Number)
+        return new Date(y, m - 1, d)
+      }
+      const dateLong = k => {
+        const d = dt(k)
+        return `${MONTHS[d.getMonth()]} ${d.getDate()}`
+      }
+      const pct = x => {
+        const p = x * 100
+        return p >= 10
+          ? Math.round(p) + "%"
+          : p >= 1
+            ? p.toFixed(1).replace(/\.0$/, "") + "%"
+            : "<1%"
+      }
+      const bigSize = (str, max = 46) =>
+        Math.min(max, 150 / Math.max(1, String(str).length))
+      const plural = (n, w, ws) => `${fmt(n)} ${n === 1 ? w : ws || w + "s"}`
+      /* ============================== palette ============================== */
+      const P = {
+        cream: {
+          bg: "#FAFCF3",
+          fg: "#0E0F0B",
+          ac: "#E10098",
+          soft: "rgba(13,14,11,.08)",
+        },
+        orange: {
+          bg: "#E10098",
+          fg: "#FFFFFF",
+          ac: "#C3F655",
+          soft: "rgba(255,255,255,.16)",
+        },
+        ink: {
+          bg: "#0E0F0B",
+          fg: "#FAFCF3",
+          ac: "#C3F655",
+          soft: "rgba(255,255,255,.08)",
+        },
+        violet: {
+          bg: "#660046",
+          fg: "#FFEBF9",
+          ac: "#C3F655",
+          soft: "rgba(255,255,255,.12)",
+        },
+        pink: {
+          bg: "#FFCCEF",
+          fg: "#0E0F0B",
+          ac: "#E10098",
+          soft: "rgba(13,14,11,.08)",
+        },
+        lime: {
+          bg: "#C3F655",
+          fg: "#0E0F0B",
+          ac: "#E10098",
+          soft: "rgba(13,14,11,.09)",
+        },
+        sky: {
+          bg: "#F3F4F0",
+          fg: "#0E0F0B",
+          ac: "#E10098",
+          soft: "rgba(13,14,11,.08)",
+        },
+        forest: {
+          bg: "#507401",
+          fg: "#EDFAD1",
+          ac: "#C3F655",
+          soft: "rgba(255,255,255,.1)",
+        },
+        sun: {
+          bg: "#EDFAD1",
+          fg: "#0E0F0B",
+          ac: "#E10098",
+          soft: "rgba(13,14,11,.08)",
+        },
+        gql: {
+          bg: "#E10098",
+          fg: "#FFFFFF",
+          ac: "#0E0F0B",
+          soft: "rgba(255,255,255,.16)",
+        },
+        night: {
+          bg: "#363A2C",
+          fg: "#FAFCF3",
+          ac: "#FF99E0",
+          soft: "rgba(255,255,255,.1)",
+        },
+      }
 
-  <div class="paused-ind"><span>PAUSED</span></div>
-  <div class="grain"></div>
-</main>
-<script>
-"use strict";
-/* Built on claude-wrapped by Nate Herk (MIT): https://github.com/nateherkai/claude-wrapped */
-const params = new URLSearchParams(location.search);
-const MUTED_START = params.has('mute');
-/* ============================== helpers ============================== */
-const $ = s => document.querySelector(s);
-const fmt = n => Math.round(n || 0).toLocaleString('en-US');
-const short = n => { n = n || 0; const a = Math.abs(n);
-  if (a >= 1e12) return (n/1e12).toFixed(1).replace(/\.0$/,'')+'T';
-  if (a >= 1e9) return (n/1e9).toFixed(1).replace(/\.0$/,'')+'B';
-  if (a >= 1e6) return (n/1e6).toFixed(1).replace(/\.0$/,'')+'M';
-  if (a >= 1e4) return (n/1e3).toFixed(0)+'K';
-  return fmt(n); };
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const dt = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
-const dateLong = k => { const d = dt(k); return `${MONTHS[d.getMonth()]} ${d.getDate()}`; };
-const pct = x => { const p = x*100; return p >= 10 ? Math.round(p)+'%' : p >= 1 ? p.toFixed(1).replace(/\.0$/,'')+'%' : '<1%'; };
-const bigSize = (str, max = 46) => Math.min(max, 150 / Math.max(1, String(str).length));
-const plural = (n, w, ws) => `${fmt(n)} ${n === 1 ? w : (ws || w + 's')}`;
-/* ============================== palette ============================== */
-const P = {
-  cream:  {bg:'#FAFCF3', fg:'#0E0F0B', ac:'#E10098', soft:'rgba(13,14,11,.08)'},
-  orange: {bg:'#E10098', fg:'#FFFFFF', ac:'#C3F655', soft:'rgba(255,255,255,.16)'},
-  ink:    {bg:'#0E0F0B', fg:'#FAFCF3', ac:'#C3F655', soft:'rgba(255,255,255,.08)'},
-  violet: {bg:'#660046', fg:'#FFEBF9', ac:'#C3F655', soft:'rgba(255,255,255,.12)'},
-  pink:   {bg:'#FFCCEF', fg:'#0E0F0B', ac:'#E10098', soft:'rgba(13,14,11,.08)'},
-  lime:   {bg:'#C3F655', fg:'#0E0F0B', ac:'#E10098', soft:'rgba(13,14,11,.09)'},
-  sky:    {bg:'#F3F4F0', fg:'#0E0F0B', ac:'#E10098', soft:'rgba(13,14,11,.08)'},
-  forest: {bg:'#507401', fg:'#EDFAD1', ac:'#C3F655', soft:'rgba(255,255,255,.1)'},
-  sun:    {bg:'#EDFAD1', fg:'#0E0F0B', ac:'#E10098', soft:'rgba(13,14,11,.08)'},
-  gql:    {bg:'#E10098', fg:'#FFFFFF', ac:'#0E0F0B', soft:'rgba(255,255,255,.16)'},
-  night:  {bg:'#363A2C', fg:'#FAFCF3', ac:'#FF99E0', soft:'rgba(255,255,255,.1)'},
-};
+      /* decorative shapes: cut-paper feel, never logos */
+      function shapes(list) {
+        return `<div class="shapes">${list
+          .map(s => {
+            const st = `left:${s.x}cqw;top:${s.y}cqh;width:${s.w}cqw;height:${s.w}cqw;--t:${s.t || 14}s;--dx:${s.dx || 3}cqw;--dy:${s.dy || -4}cqw;--rot:${s.r || 18}deg;opacity:${s.o ?? 1}`
+            let svg = ""
+            if (s.k === "circle")
+              svg = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="${s.c}"/></svg>`
+            if (s.k === "ring")
+              svg = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="${s.c}" stroke-width="12"/></svg>`
+            if (s.k === "half")
+              svg = `<svg viewBox="0 0 100 100"><path d="M0 50a50 50 0 0 1 100 0z" fill="${s.c}"/></svg>`
+            if (s.k === "star") {
+              let d = ""
+              for (let i = 0; i < 16; i++) {
+                const r = i % 2 ? 22 : 50,
+                  a = (i * Math.PI) / 8
+                d +=
+                  (i ? "L" : "M") +
+                  (50 + r * Math.cos(a)).toFixed(1) +
+                  " " +
+                  (50 + r * Math.sin(a)).toFixed(1)
+              }
+              svg = `<svg viewBox="0 0 100 100"><path d="${d}z" fill="${s.c}"/></svg>`
+            }
+            if (s.k === "flower") {
+              let d = ""
+              for (let i = 0; i <= 72; i++) {
+                const a = (i / 72) * Math.PI * 2,
+                  r = 40 + 10 * Math.sin(a * 6)
+                d +=
+                  (i ? "L" : "M") +
+                  (50 + r * Math.cos(a)).toFixed(1) +
+                  " " +
+                  (50 + r * Math.sin(a)).toFixed(1)
+              }
+              svg = `<svg viewBox="0 0 100 100"><path d="${d}z" fill="${s.c}"/></svg>`
+            }
+            if (s.k === "squiggle")
+              svg = `<svg viewBox="0 0 200 60"><path d="M5 30q20-30 40 0t40 0 40 0 40 0 30 0" fill="none" stroke="${s.c}" stroke-width="14" stroke-linecap="round"/></svg>`
+            if (s.k === "stripes")
+              svg = `<svg viewBox="0 0 100 100">${[0, 1, 2, 3, 4].map(i => `<rect x="0" y="${i * 20}" width="100" height="10" rx="5" fill="${s.c}"/>`).join("")}</svg>`
+            if (s.k === "pill")
+              svg = `<svg viewBox="0 0 100 40"><rect width="100" height="40" rx="20" fill="${s.c}"/></svg>`
+            if (s.k === "grid")
+              svg = `<svg viewBox="0 0 100 100">${Array.from({ length: 25 }, (_, i) => `<circle cx="${10 + (i % 5) * 20}" cy="${10 + Math.floor(i / 5) * 20}" r="4" fill="${s.c}"/>`).join("")}</svg>`
+            return `<div class="shape" style="${st}">${svg}</div>`
+          })
+          .join("")}</div>`
+      }
 
-/* decorative shapes: cut-paper feel, never logos */
-function shapes(list) {
-  return `<div class="shapes">${list.map(s => {
-    const st = `left:${s.x}cqw;top:${s.y}cqh;width:${s.w}cqw;height:${s.w}cqw;--t:${s.t||14}s;--dx:${s.dx||3}cqw;--dy:${s.dy||-4}cqw;--rot:${s.r||18}deg;opacity:${s.o??1}`;
-    let svg = '';
-    if (s.k === 'circle') svg = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="${s.c}"/></svg>`;
-    if (s.k === 'ring') svg = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="${s.c}" stroke-width="12"/></svg>`;
-    if (s.k === 'half') svg = `<svg viewBox="0 0 100 100"><path d="M0 50a50 50 0 0 1 100 0z" fill="${s.c}"/></svg>`;
-    if (s.k === 'star') { let d=''; for(let i=0;i<16;i++){const r=i%2?22:50,a=i*Math.PI/8; d+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1);} svg = `<svg viewBox="0 0 100 100"><path d="${d}z" fill="${s.c}"/></svg>`; }
-    if (s.k === 'flower') { let d=''; for(let i=0;i<=72;i++){const a=i/72*Math.PI*2,r=40+10*Math.sin(a*6); d+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1);} svg = `<svg viewBox="0 0 100 100"><path d="${d}z" fill="${s.c}"/></svg>`; }
-    if (s.k === 'squiggle') svg = `<svg viewBox="0 0 200 60"><path d="M5 30q20-30 40 0t40 0 40 0 40 0 30 0" fill="none" stroke="${s.c}" stroke-width="14" stroke-linecap="round"/></svg>`;
-    if (s.k === 'stripes') svg = `<svg viewBox="0 0 100 100">${[0,1,2,3,4].map(i=>`<rect x="0" y="${i*20}" width="100" height="10" rx="5" fill="${s.c}"/>`).join('')}</svg>`;
-    if (s.k === 'pill') svg = `<svg viewBox="0 0 100 40"><rect width="100" height="40" rx="20" fill="${s.c}"/></svg>`;
-    if (s.k === 'grid') svg = `<svg viewBox="0 0 100 100">${Array.from({length:25},(_,i)=>`<circle cx="${10+(i%5)*20}" cy="${10+Math.floor(i/5)*20}" r="4" fill="${s.c}"/>`).join('')}</svg>`;
-    return `<div class="shape" style="${st}">${svg}</div>`;
-  }).join('')}</div>`;
-}
+      /* ============================== music (all generated live, no samples) ============================== */
+      const Music = (() => {
+        let ctx,
+          master,
+          comp,
+          verbIn,
+          delayIn,
+          noise,
+          timer,
+          step = 0,
+          nextT = 0,
+          energy = 0,
+          muted = MUTED_START,
+          started = false
+        const BPM = 112,
+          SPB = 60 / BPM / 4,
+          VOL = 0.5
+        const f = n => 440 * Math.pow(2, (n - 69) / 12)
+        const CH = [
+          [53, 57, 60, 64],
+          [52, 55, 60, 62],
+          [50, 53, 57, 60],
+          [50, 53, 58, 62],
+        ] // Fmaj7, C(add9), Dm7, Bbmaj7
+        const BASS = [41, 36, 38, 34]
+        function init() {
+          const AC = window.AudioContext || window.webkitAudioContext
+          if (!AC) return false
+          ctx = new AC()
+          comp = ctx.createDynamicsCompressor()
+          comp.threshold.value = -16
+          comp.ratio.value = 4
+          master = ctx.createGain()
+          master.gain.value = 0
+          master.connect(comp)
+          comp.connect(ctx.destination)
+          const conv = ctx.createConvolver()
+          const len = ctx.sampleRate * 2.6
+          const ib = ctx.createBuffer(2, len, ctx.sampleRate)
+          for (let c = 0; c < 2; c++) {
+            const d = ib.getChannelData(c)
+            for (let i = 0; i < len; i++)
+              d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3)
+          }
+          conv.buffer = ib
+          verbIn = ctx.createGain()
+          const vg = ctx.createGain()
+          vg.gain.value = 0.32
+          verbIn.connect(conv)
+          conv.connect(vg)
+          vg.connect(master)
+          const dl = ctx.createDelay(1)
+          dl.delayTime.value = SPB * 3
+          const fb = ctx.createGain()
+          fb.gain.value = 0.3
+          const dg = ctx.createGain()
+          dg.gain.value = 0.22
+          delayIn = ctx.createGain()
+          delayIn.connect(dl)
+          dl.connect(fb)
+          fb.connect(dl)
+          dl.connect(dg)
+          dg.connect(master)
+          noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate)
+          const nd = noise.getChannelData(0)
+          for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1
+          return true
+        }
+        const env = (g, t, a, peak, dec) => {
+          g.gain.setValueAtTime(0.0001, t)
+          g.gain.exponentialRampToValueAtTime(peak, t + a)
+          g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec)
+        }
+        function noiseSrc(t, dur) {
+          const s = ctx.createBufferSource()
+          s.buffer = noise
+          s.start(t, Math.random())
+          s.stop(t + dur)
+          return s
+        }
+        function kick(t, v = 1, long = 0) {
+          const o = ctx.createOscillator(),
+            g = ctx.createGain()
+          o.frequency.setValueAtTime(150, t)
+          o.frequency.exponentialRampToValueAtTime(40, t + 0.13 + long * 0.2)
+          env(g, t, 0.003, 0.9 * v, 0.32 + long)
+          o.connect(g)
+          g.connect(master)
+          o.start(t)
+          o.stop(t + 0.5 + long)
+        }
+        function clap(t) {
+          const s = noiseSrc(t, 0.3),
+            bp = ctx.createBiquadFilter(),
+            g = ctx.createGain()
+          bp.type = "bandpass"
+          bp.frequency.value = 1600
+          bp.Q.value = 0.9
+          env(g, t, 0.002, 0.35, 0.16)
+          s.connect(bp)
+          bp.connect(g)
+          g.connect(master)
+          g.connect(verbIn)
+        }
+        function hat(t, v = 1) {
+          const s = noiseSrc(t, 0.1),
+            hp = ctx.createBiquadFilter(),
+            g = ctx.createGain()
+          hp.type = "highpass"
+          hp.frequency.value = 7500
+          env(g, t, 0.001, 0.12 * v, 0.045)
+          s.connect(hp)
+          hp.connect(g)
+          g.connect(master)
+        }
+        function bass(t, n, dur) {
+          const o = ctx.createOscillator(),
+            lp = ctx.createBiquadFilter(),
+            g = ctx.createGain()
+          o.type = "sawtooth"
+          o.frequency.value = f(n)
+          lp.type = "lowpass"
+          lp.frequency.setValueAtTime(1300, t)
+          lp.frequency.exponentialRampToValueAtTime(380, t + dur)
+          env(g, t, 0.006, 0.2, dur)
+          o.connect(lp)
+          lp.connect(g)
+          g.connect(master)
+          o.start(t)
+          o.stop(t + dur + 0.05)
+        }
+        function pad(t, notes, dur, cut) {
+          const lp = ctx.createBiquadFilter(),
+            g = ctx.createGain()
+          lp.type = "lowpass"
+          lp.frequency.value = cut
+          g.gain.setValueAtTime(0.0001, t)
+          g.gain.exponentialRampToValueAtTime(0.06, t + 0.7)
+          g.gain.setValueAtTime(0.06, t + dur - 0.3)
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.6)
+          lp.connect(g)
+          g.connect(master)
+          g.connect(verbIn)
+          notes.forEach(n =>
+            [-7, 7].forEach(dc => {
+              const o = ctx.createOscillator()
+              o.type = "sawtooth"
+              o.frequency.value = f(n)
+              o.detune.value = dc
+              o.connect(lp)
+              o.start(t)
+              o.stop(t + dur + 0.7)
+            }),
+          )
+        }
+        function pluck(t, n, v = 1) {
+          const o = ctx.createOscillator(),
+            lp = ctx.createBiquadFilter(),
+            g = ctx.createGain()
+          o.type = "triangle"
+          o.frequency.value = f(n)
+          lp.type = "lowpass"
+          lp.frequency.setValueAtTime(4200, t)
+          lp.frequency.exponentialRampToValueAtTime(700, t + 0.25)
+          env(g, t, 0.004, 0.11 * v, 0.26)
+          o.connect(lp)
+          lp.connect(g)
+          g.connect(master)
+          g.connect(delayIn)
+          o.start(t)
+          o.stop(t + 0.35)
+        }
+        function bell(t, n, v = 1) {
+          ;[1, 2.01, 3.98].forEach((m, i) => {
+            const o = ctx.createOscillator(),
+              g = ctx.createGain()
+            o.frequency.value = f(n) * m
+            env(g, t, 0.004, (0.07 / (i + 1)) * v, 1.4 / (i + 1))
+            o.connect(g)
+            g.connect(master)
+            g.connect(verbIn)
+            o.start(t)
+            o.stop(t + 1.6)
+          })
+        }
+        function schedule(s, t) {
+          const bar = Math.floor(s / 16) % 4,
+            i = s % 16,
+            E = energy
+          if (E <= 0) return
+          if (i === 0) pad(t, CH[bar], 16 * SPB, 500 + E * 650)
+          if (i % 2 === 0) {
+            const ch = CH[bar]
+            pluck(t, ch[(i / 2) % ch.length] + 12, E >= 3 ? 0.9 : 0.55)
+          }
+          if (
+            E >= 2 &&
+            (i === 0 || i === 8 || (E >= 3 && (i === 4 || i === 12)))
+          )
+            kick(t)
+          if (E >= 3 && (i === 4 || i === 12)) clap(t)
+          if (E >= 2 && i % 4 === 2) hat(t)
+          if (E >= 4 && i % 2 === 1) hat(t, 0.45)
+          if (E >= 2 && [0, 3, 6, 8, 11, 14].includes(i))
+            bass(t, BASS[bar], SPB * 1.7)
+        }
+        function tick() {
+          if (!ctx) return
+          while (nextT < ctx.currentTime + 0.14) {
+            schedule(step, nextT)
+            nextT += SPB
+            step++
+          }
+        }
+        return {
+          get on() {
+            return started && !muted
+          },
+          get muted() {
+            return muted
+          },
+          start() {
+            if (!started) {
+              if (!init()) return
+              started = true
+              nextT = ctx.currentTime + 0.08
+              timer = setInterval(tick, 25)
+            }
+            ctx.resume()
+            this.applyVol()
+          },
+          applyVol() {
+            if (!ctx) return
+            const t = ctx.currentTime
+            master.gain.cancelScheduledValues(t)
+            master.gain.setValueAtTime(master.gain.value, t)
+            master.gain.linearRampToValueAtTime(muted ? 0 : VOL, t + 0.4)
+          },
+          toggle() {
+            muted = !muted
+            if (muted) this.applyVol()
+            else this.start()
+            return muted
+          },
+          suspend() {
+            ctx && ctx.suspend()
+          },
+          resume() {
+            ctx && started && ctx.resume()
+          },
+          setEnergy(e) {
+            energy = e
+          },
+          riser(dur) {
+            if (!ctx) return
+            const t = ctx.currentTime + 0.02
+            const s = noiseSrc(t, dur),
+              bp = ctx.createBiquadFilter(),
+              g = ctx.createGain()
+            bp.type = "bandpass"
+            bp.Q.value = 3
+            bp.frequency.setValueAtTime(300, t)
+            bp.frequency.exponentialRampToValueAtTime(6000, t + dur)
+            g.gain.setValueAtTime(0.0001, t)
+            g.gain.exponentialRampToValueAtTime(0.22, t + dur)
+            g.gain.linearRampToValueAtTime(0, t + dur + 0.05)
+            s.connect(bp)
+            bp.connect(g)
+            g.connect(master)
+            for (let k = 0; k < dur / 0.25; k++) {
+              const tt = t + dur - (k * k * 0.02 + k * 0.05)
+              if (tt > t) hat(tt, 0.6)
+            }
+          },
+          impact() {
+            if (!ctx) return
+            const t = ctx.currentTime + 0.02
+            kick(t, 1.3, 0.8)
+            const s = noiseSrc(t, 2),
+              hp = ctx.createBiquadFilter(),
+              g = ctx.createGain()
+            hp.type = "highpass"
+            hp.frequency.value = 2500
+            env(g, t, 0.002, 0.22, 1.6)
+            s.connect(hp)
+            hp.connect(g)
+            g.connect(master)
+            g.connect(verbIn)
+            ;[65, 69, 72, 77].forEach((n, i) => bell(t + i * 0.07, n, 0.9))
+            step = Math.ceil(step / 16) * 16
+            nextT = Math.max(nextT, t + 0.05)
+          },
+          sparkle() {
+            if (!ctx) return
+            const t = ctx.currentTime + 0.02
+            ;[72, 76, 79, 84].forEach((n, i) => bell(t + i * 0.09, n, 0.7))
+          },
+          tap() {
+            if (!ctx || muted) return
+            const t = ctx.currentTime
+            const o = ctx.createOscillator(),
+              g = ctx.createGain()
+            o.frequency.value = 1800
+            env(g, t, 0.001, 0.03, 0.03)
+            o.connect(g)
+            g.connect(master)
+            o.start(t)
+            o.stop(t + 0.06)
+          },
+        }
+      })()
 
-/* ============================== music (all generated live, no samples) ============================== */
-const Music = (() => {
-  let ctx, master, comp, verbIn, delayIn, noise, timer, step = 0, nextT = 0, energy = 0, muted = MUTED_START, started = false;
-  const BPM = 112, SPB = 60 / BPM / 4, VOL = 0.5;
-  const f = n => 440 * Math.pow(2, (n - 69) / 12);
-  const CH = [[53,57,60,64],[52,55,60,62],[50,53,57,60],[50,53,58,62]]; // Fmaj7, C(add9), Dm7, Bbmaj7
-  const BASS = [41,36,38,34];
-  function init() {
-    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
-    ctx = new AC();
-    comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
-    master = ctx.createGain(); master.gain.value = 0; master.connect(comp); comp.connect(ctx.destination);
-    const conv = ctx.createConvolver(); const len = ctx.sampleRate * 2.6; const ib = ctx.createBuffer(2, len, ctx.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = ib.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 3); }
-    conv.buffer = ib; verbIn = ctx.createGain(); const vg = ctx.createGain(); vg.gain.value = .32; verbIn.connect(conv); conv.connect(vg); vg.connect(master);
-    const dl = ctx.createDelay(1); dl.delayTime.value = SPB * 3; const fb = ctx.createGain(); fb.gain.value = .3; const dg = ctx.createGain(); dg.gain.value = .22;
-    delayIn = ctx.createGain(); delayIn.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(dg); dg.connect(master);
-    noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random()*2-1;
-    return true;
-  }
-  const env = (g, t, a, peak, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); };
-  function noiseSrc(t, dur) { const s = ctx.createBufferSource(); s.buffer = noise; s.start(t, Math.random()); s.stop(t + dur); return s; }
-  function kick(t, v = 1, long = 0) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(40, t + .13 + long*.2); env(g, t, .003, .9*v, .32 + long); o.connect(g); g.connect(master); o.start(t); o.stop(t + .5 + long); }
-  function clap(t) { const s = noiseSrc(t, .3), bp = ctx.createBiquadFilter(), g = ctx.createGain(); bp.type='bandpass'; bp.frequency.value=1600; bp.Q.value=.9; env(g, t, .002, .35, .16); s.connect(bp); bp.connect(g); g.connect(master); g.connect(verbIn); }
-  function hat(t, v = 1) { const s = noiseSrc(t, .1), hp = ctx.createBiquadFilter(), g = ctx.createGain(); hp.type='highpass'; hp.frequency.value=7500; env(g, t, .001, .12*v, .045); s.connect(hp); hp.connect(g); g.connect(master); }
-  function bass(t, n, dur) { const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(); o.type='sawtooth'; o.frequency.value=f(n); lp.type='lowpass'; lp.frequency.setValueAtTime(1300,t); lp.frequency.exponentialRampToValueAtTime(380,t+dur); env(g, t, .006, .2, dur); o.connect(lp); lp.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.05); }
-  function pad(t, notes, dur, cut) { const lp = ctx.createBiquadFilter(), g = ctx.createGain(); lp.type='lowpass'; lp.frequency.value=cut; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(.06,t+.7); g.gain.setValueAtTime(.06,t+dur-.3); g.gain.exponentialRampToValueAtTime(0.0001,t+dur+.6); lp.connect(g); g.connect(master); g.connect(verbIn);
-    notes.forEach(n => [-7, 7].forEach(dc => { const o = ctx.createOscillator(); o.type='sawtooth'; o.frequency.value=f(n); o.detune.value=dc; o.connect(lp); o.start(t); o.stop(t+dur+.7); })); }
-  function pluck(t, n, v = 1) { const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(); o.type='triangle'; o.frequency.value=f(n); lp.type='lowpass'; lp.frequency.setValueAtTime(4200,t); lp.frequency.exponentialRampToValueAtTime(700,t+.25); env(g, t, .004, .11*v, .26); o.connect(lp); lp.connect(g); g.connect(master); g.connect(delayIn); o.start(t); o.stop(t+.35); }
-  function bell(t, n, v = 1) { [1, 2.01, 3.98].forEach((m, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f(n)*m; env(g, t, .004, (.07/(i+1))*v, 1.4/(i+1)); o.connect(g); g.connect(master); g.connect(verbIn); o.start(t); o.stop(t+1.6); }); }
-  function schedule(s, t) {
-    const bar = Math.floor(s/16) % 4, i = s % 16, E = energy;
-    if (E <= 0) return;
-    if (i === 0) pad(t, CH[bar], 16*SPB, 500 + E*650);
-    if (i % 2 === 0) { const ch = CH[bar]; pluck(t, ch[(i/2) % ch.length] + 12, E >= 3 ? .9 : .55); }
-    if (E >= 2 && (i === 0 || i === 8 || (E >= 3 && (i === 4 || i === 12)))) kick(t);
-    if (E >= 3 && (i === 4 || i === 12)) clap(t);
-    if (E >= 2 && i % 4 === 2) hat(t);
-    if (E >= 4 && i % 2 === 1) hat(t, .45);
-    if (E >= 2 && [0,3,6,8,11,14].includes(i)) bass(t, BASS[bar], SPB*1.7);
-  }
-  function tick() { if (!ctx) return; while (nextT < ctx.currentTime + .14) { schedule(step, nextT); nextT += SPB; step++; } }
-  return {
-    get on() { return started && !muted; },
-    get muted() { return muted; },
-    start() {
-      if (!started) { if (!init()) return; started = true; nextT = ctx.currentTime + .08; timer = setInterval(tick, 25); }
-      ctx.resume(); this.applyVol();
-    },
-    applyVol() { if (!ctx) return; const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(muted ? 0 : VOL, t + .4); },
-    toggle() { muted = !muted; if (muted) this.applyVol(); else this.start(); return muted; },
-    suspend() { ctx && ctx.suspend(); }, resume() { ctx && started && ctx.resume(); },
-    setEnergy(e) { energy = e; },
-    riser(dur) { if (!ctx) return; const t = ctx.currentTime + .02; const s = noiseSrc(t, dur), bp = ctx.createBiquadFilter(), g = ctx.createGain(); bp.type='bandpass'; bp.Q.value=3; bp.frequency.setValueAtTime(300,t); bp.frequency.exponentialRampToValueAtTime(6000,t+dur); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(.22,t+dur); g.gain.linearRampToValueAtTime(0,t+dur+.05); s.connect(bp); bp.connect(g); g.connect(master);
-      for (let k = 0; k < dur / .25; k++) { const tt = t + dur - (k * k * .02 + k * .05); if (tt > t) hat(tt, .6); } },
-    impact() { if (!ctx) return; const t = ctx.currentTime + .02; kick(t, 1.3, .8); const s = noiseSrc(t, 2), hp = ctx.createBiquadFilter(), g = ctx.createGain(); hp.type='highpass'; hp.frequency.value=2500; env(g, t, .002, .22, 1.6); s.connect(hp); hp.connect(g); g.connect(master); g.connect(verbIn);
-      [65,69,72,77].forEach((n, i) => bell(t + i*.07, n, .9)); step = Math.ceil(step/16)*16; nextT = Math.max(nextT, t + .05); },
-    sparkle() { if (!ctx) return; const t = ctx.currentTime + .02; [72,76,79,84].forEach((n,i) => bell(t + i*.09, n, .7)); },
-    tap() { if (!ctx || muted) return; const t = ctx.currentTime; const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 1800; env(g, t, .001, .03, .03); o.connect(g); g.connect(master); o.start(t); o.stop(t + .06); },
-  };
-})();
+      /* ============================== data (from the GraphQL Foundation's "GraphQL 2026: Wrapped" post, Dec 15 2026) ============================== */
+      const D = {
+        year: 2026,
+        prs: 2142,
+        contributors: 139,
+        repos: [
+          { name: "graphql-js", prs: 543, issues: 27, people: 29 },
+          { name: "graphiql", prs: 496, issues: 77, people: 28 },
+          { name: "graphql.github.io", prs: 276, issues: 28, people: 54 },
+          { name: "graphql-wg", prs: 202, issues: 5, people: 24 },
+          { name: "ai-wg", prs: 119, issues: 3, people: 21 },
+          { name: "graphql-over-http", prs: 70, issues: 5, people: 6 },
+          { name: "golden-path-wg", prs: 62, issues: 1, people: 14 },
+          { name: "composite-schemas-wg", prs: 60, issues: 0, people: 9 },
+          { name: "community-wg", prs: 39, issues: 7, people: 6 },
+          { name: "otel-wg", prs: 34, issues: 0, people: 5 },
+        ],
+        days: [
+          "Singapore",
+          "New York City",
+          "Amsterdam",
+          "Bengaluru",
+          "London",
+          "Melbourne",
+          "Paris",
+        ],
+        locals: [
+          "Kerala, India",
+          "Montreal, Canada",
+          "Philadelphia, USA",
+          "Toronto, Canada",
+        ],
+        grants: [
+          { name: "GraphiQL 6", who: "Trevor Scheer" },
+          { name: "GraphQL.js maintenance", who: "Yaacov Rydzinski" },
+          { name: "Interactive GraphQL tutorial", who: "Alec Aivazis" },
+        ],
+      }
+      const YEAR = D.year
 
-/* ============================== data (from the GraphQL Foundation's "GraphQL 2026: Wrapped" post, Dec 15 2026) ============================== */
-const D = {
-  year: 2026,
-  prs: 2142, contributors: 139,
-  repos: [
-    { name: 'graphql-js', prs: 543, issues: 27, people: 29 },
-    { name: 'graphiql', prs: 496, issues: 77, people: 28 },
-    { name: 'graphql.github.io', prs: 276, issues: 28, people: 54 },
-    { name: 'graphql-wg', prs: 202, issues: 5, people: 24 },
-    { name: 'ai-wg', prs: 119, issues: 3, people: 21 },
-    { name: 'graphql-over-http', prs: 70, issues: 5, people: 6 },
-    { name: 'golden-path-wg', prs: 62, issues: 1, people: 14 },
-    { name: 'composite-schemas-wg', prs: 60, issues: 0, people: 9 },
-    { name: 'community-wg', prs: 39, issues: 7, people: 6 },
-    { name: 'otel-wg', prs: 34, issues: 0, people: 5 },
-  ],
-  days: ['Singapore', 'New York City', 'Amsterdam', 'Bengaluru', 'London', 'Melbourne', 'Paris'],
-  locals: ['Kerala, India', 'Montreal, Canada', 'Philadelphia, USA', 'Toronto, Canada'],
-  grants: [
-    { name: 'GraphiQL 6', who: 'Trevor Scheer' },
-    { name: 'GraphQL.js maintenance', who: 'Yaacov Rydzinski' },
-    { name: 'Interactive GraphQL tutorial', who: 'Alec Aivazis' },
-  ],
-};
-const YEAR = D.year;
+      /* ============================== slides ============================== */
+      const S = []
+      const add = o => S.push(Object.assign({ dur: 7500, energy: 2 }, o))
 
-/* ============================== slides ============================== */
-const S = [];
-const add = (o) => S.push(Object.assign({ dur: 7500, energy: 2 }, o));
-
-// 1. Cover
-add({ id: 'cover', theme: 'cream', dur: 0, energy: 0, html: () => `
+      // 1. Cover
+      add({
+        id: "cover",
+        theme: "cream",
+        dur: 0,
+        energy: 0,
+        html: () => `
   <svg class="ring" viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
   <text fill="#E10098"><textPath href="#cp">graphql wrapped ${YEAR} &#183; the year in graphql &#183; graphql wrapped ${YEAR} &#183; the year &#183;</textPath></text></svg>
-  ${shapes([{k:'flower',x:-18,y:68,w:56,c:'#E10098',t:18},{k:'circle',x:72,y:3,w:32,c:'#990069',t:12}])}
+  ${shapes([
+    { k: "flower", x: -18, y: 68, w: 56, c: "#E10098", t: 18 },
+    { k: "circle", x: 72, y: 3, w: 32, c: "#990069", t: 12 },
+  ])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">This is</div>
     <div class="h1 a mt1" style="--d:.2s;font-size:19cqw">GraphQL<br>${YEAR}<br>Wrapped</div>
@@ -323,39 +1535,92 @@ add({ id: 'cover', theme: 'cream', dur: 0, energy: 0, html: () => `
     <div class="spacer"></div>
     <div class="a" style="--d:.7s"><button class="start" id="startBtn"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Let's go</button></div>
     <div class="small a mt2" style="--d:.9s">Sound on for the full experience.</div>
-  </div>` });
+  </div>`,
+      })
 
-// 2. Intro
-add({ id: 'intro', theme: 'gql', dur: 6000, energy: 1, html: () => `
-  ${shapes([{k:'circle',x:58,y:-6,w:70,c:'#FF99E0',t:16},{k:'star',x:-10,y:70,w:46,c:'#0E0F0B',t:20,r:60},{k:'stripes',x:68,y:74,w:34,c:'#FAFCF3',o:.5}])}
+      // 2. Intro
+      add({
+        id: "intro",
+        theme: "gql",
+        dur: 6000,
+        energy: 1,
+        html: () => `
+  ${shapes([
+    { k: "circle", x: 58, y: -6, w: 70, c: "#FF99E0", t: 16 },
+    { k: "star", x: -10, y: 70, w: 46, c: "#0E0F0B", t: 20, r: 60 },
+    { k: "stripes", x: 68, y: 74, w: 34, c: "#FAFCF3", o: 0.5 },
+  ])}
   <div class="content" style="justify-content:center">
     <div class="h1 a" style="--d:.15s">${YEAR} was a big year for GraphQL.</div>
     <div class="h3 a mt3" style="--d:1.4s">The community shipped, organised and celebrated.<br>Let's look back at all of it.</div>
-  </div>` });
+  </div>`,
+      })
 
-// 3. Quiz
-{
-  const actual = D.prs;
-  const opts = [actual, 860, 5400].map(v => ({ v, right: v === actual })).sort(() => Math.random() - .5);
-  add({ id: 'quiz', theme: 'violet', dur: 0, energy: 2, quiz: true, html: () => `
-    ${shapes([{k:'star',x:72,y:38,w:30,c:'#C3F655',t:22,r:90},{k:'ring',x:-22,y:34,w:36,c:'#FF99E0'}])}
+      // 3. Quiz
+      {
+        const actual = D.prs
+        const opts = [actual, 860, 5400]
+          .map(v => ({ v, right: v === actual }))
+          .sort(() => Math.random() - 0.5)
+        add({
+          id: "quiz",
+          theme: "violet",
+          dur: 0,
+          energy: 2,
+          quiz: true,
+          html: () => `
+    ${shapes([
+      { k: "star", x: 72, y: 38, w: 30, c: "#C3F655", t: 22, r: 90 },
+      { k: "ring", x: -22, y: 34, w: 36, c: "#FF99E0" },
+    ])}
     <div class="content">
       <div class="kicker a" style="--d:.1s">Quick game</div>
       <div class="h2 a mt1" style="--d:.2s">How many pull requests do you think were merged across the GraphQL repos this year?</div>
       <div class="spacer"></div>
-      <div class="opts">${opts.map((o, i) => `<button class="opt a" style="--d:${.5 + i*.15}s" data-right="${o.right}"><span>${fmt(o.v)}</span><span class="mark"></span></button>`).join('')}</div>
+      <div class="opts">${opts.map((o, i) => `<button class="opt a" style="--d:${0.5 + i * 0.15}s" data-right="${o.right}"><span>${fmt(o.v)}</span><span class="mark"></span></button>`).join("")}</div>
       <div class="h3 mt2" id="quizMsg" style="min-height:8cqw"></div>
     </div>`,
-    enter(el) { el.querySelectorAll('.opt').forEach(b => { b.classList.remove('right', 'wrong'); b.disabled = false; b.querySelector('.mark').textContent = ''; b.onclick = (e) => {
-      e.stopPropagation(); if (el.dataset.done) return; el.dataset.done = 1; const ok = b.dataset.right === 'true';
-      el.querySelectorAll('.opt').forEach(x => { if (x.dataset.right === 'true') { x.classList.add('right'); x.querySelector('.mark').textContent = '✓'; } else x.classList.add('wrong'); });
-      el.querySelector('#quizMsg').textContent = ok ? 'Nailed it. You know your ecosystem.' : 'Not quite. Here is the real number.';
-      ok ? Music.sparkle() : Music.tap(); Player.resumeAfter(2400); }; }); delete el.dataset.done; el.querySelector('#quizMsg').textContent = ''; } });
-}
+          enter(el) {
+            el.querySelectorAll(".opt").forEach(b => {
+              b.classList.remove("right", "wrong")
+              b.disabled = false
+              b.querySelector(".mark").textContent = ""
+              b.onclick = e => {
+                e.stopPropagation()
+                if (el.dataset.done) return
+                el.dataset.done = 1
+                const ok = b.dataset.right === "true"
+                el.querySelectorAll(".opt").forEach(x => {
+                  if (x.dataset.right === "true") {
+                    x.classList.add("right")
+                    x.querySelector(".mark").textContent = "✓"
+                  } else x.classList.add("wrong")
+                })
+                el.querySelector("#quizMsg").textContent = ok
+                  ? "Nailed it. You know your ecosystem."
+                  : "Not quite. Here is the real number."
+                ok ? Music.sparkle() : Music.tap()
+                Player.resumeAfter(2400)
+              }
+            })
+            delete el.dataset.done
+            el.querySelector("#quizMsg").textContent = ""
+          },
+        })
+      }
 
-// 4. PRs reveal
-add({ id: 'prs', theme: 'pink', dur: 8000, energy: 3, cue: 'impact', html: () => `
-  ${shapes([{k:'circle',x:30,y:26,w:100,c:'#FF99E0',t:16},{k:'star',x:74,y:13,w:20,c:'#0E0F0B',r:90}])}
+      // 4. PRs reveal
+      add({
+        id: "prs",
+        theme: "pink",
+        dur: 8000,
+        energy: 3,
+        cue: "impact",
+        html: () => `
+  ${shapes([
+    { k: "circle", x: 30, y: 26, w: 100, c: "#FF99E0", t: 16 },
+    { k: "star", x: 74, y: 13, w: 20, c: "#0E0F0B", r: 90 },
+  ])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">Merged and shipped</div>
     <div class="spacer"></div>
@@ -364,45 +1629,78 @@ add({ id: 'prs', theme: 'pink', dur: 8000, energy: 3, cue: 'impact', html: () =>
     <div class="h2 a" style="--d:.5s">pull requests.</div>
     <div class="spacer"></div>
     <div class="h3 a" style="--d:1.6s">From <b>${D.contributors}</b> people who got at least one PR merged. Bots not counted.</div>
-  </div>` });
+  </div>`,
+      })
 
-// 5. Months
-{
-  const tag = { 4: 'Peak', 10: 'Peak', 7: 'Quietest' };
-  add({ id: 'months', theme: 'lime', dur: 8500, energy: 2, html: () => `
+      // 5. Months
+      {
+        const tag = { 4: "Peak", 10: "Peak", 7: "Quietest" }
+        add({
+          id: "months",
+          theme: "lime",
+          dur: 8500,
+          energy: 2,
+          html: () => `
     <div class="content">
       <div class="kicker a" style="--d:.1s">The rhythm of the year</div>
       <div class="h1 a mt1" style="--d:.2s">Two peaks: <span style="color:#990069">May</span> and <span style="color:#990069">November</span>.</div>
-      <div class="mgrid mt3">${MONTHS.map((m, i) => `<div class="mchip pop ${tag[i] ? (tag[i] === 'Peak' ? 'peak' : 'quiet') : ''}" style="--d:${(.6 + i*.08).toFixed(2)}s"><b>${m.slice(0,3)}</b>${tag[i] ? `<small>${tag[i]}</small>` : ''}</div>`).join('')}</div>
+      <div class="mgrid mt3">${MONTHS.map((m, i) => `<div class="mchip pop ${tag[i] ? (tag[i] === "Peak" ? "peak" : "quiet") : ""}" style="--d:${(0.6 + i * 0.08).toFixed(2)}s"><b>${m.slice(0, 3)}</b>${tag[i] ? `<small>${tag[i]}</small>` : ""}</div>`).join("")}</div>
       <div class="spacer"></div>
       <div class="body a" style="--d:1.8s"><b>May:</b> graphql-js v17 betas and GraphiQL 6 work.<br><b>November:</b> the GraphiQL 6 launch, the September 2026 spec edition post and GraphQL Days Paris.<br><b>August:</b> everyone was on holiday.</div>
-    </div>` });
-}
+    </div>`,
+        })
+      }
 
-// 6-7. Top repo tease + reveal
-add({ id: 'repo-tease', theme: 'night', dur: 3800, energy: 2, cue: 'riser', html: () => `
-  ${shapes([{k:'ring',x:10,y:30,w:80,c:'#E10098',t:8,o:.6},{k:'ring',x:24,y:38,w:52,c:'#990069',t:10,o:.8}])}
+      // 6-7. Top repo tease + reveal
+      add({
+        id: "repo-tease",
+        theme: "night",
+        dur: 3800,
+        energy: 2,
+        cue: "riser",
+        html: () => `
+  ${shapes([
+    { k: "ring", x: 10, y: 30, w: 80, c: "#E10098", t: 8, o: 0.6 },
+    { k: "ring", x: 24, y: 38, w: 52, c: "#990069", t: 10, o: 0.8 },
+  ])}
   <div class="content" style="justify-content:center;text-align:center">
     <div class="h2 a" style="--d:.1s">Out of every GraphQL repo,</div>
     <div class="h2 a mt2" style="--d:1.2s;color:#FF99E0">one merged more than any other.</div>
-  </div>` });
-{
-  const [r1, ...rest] = D.repos; const max = r1.prs;
-  add({ id: 'repo', theme: 'sun', dur: 10000, energy: 4, cue: 'impact', html: () => `
-    ${shapes([{k:'star',x:46,y:4,w:66,c:'#FFFFFF',t:26,r:120,o:.55}])}
+  </div>`,
+      })
+      {
+        const [r1, ...rest] = D.repos
+        const max = r1.prs
+        add({
+          id: "repo",
+          theme: "sun",
+          dur: 10000,
+          energy: 4,
+          cue: "impact",
+          html: () => `
+    ${shapes([{ k: "star", x: 46, y: 4, w: 66, c: "#FFFFFF", t: 26, r: 120, o: 0.55 }])}
     <div class="content">
       <div class="kicker a" style="--d:.1s">Most active repo</div>
       <div class="big pop" style="--d:.25s;font-size:19cqw;margin-top:3cqw;line-height:.9">graphql<span style="margin:0 .14em">-</span>js</div>
       <div class="h3 a" style="--d:.8s;margin-top:5cqw">${r1.prs} PRs merged by ${r1.people} contributors, on the way to v17.</div>
       <div class="spacer"></div>
       <div class="kicker a" style="--d:1.3s">The rest of the top 10</div>
-      <div class="rank mt1" style="gap:1.5cqw">${rest.map((r, i) => `<div class="barrow a" style="--d:${1.4 + i*.1}s;grid-template-columns:40cqw 1fr 9cqw"><span class="lab" style="font-size:3.6cqw">${i+2}. ${esc(r.name)}</span><span class="track" style="background:rgba(13,14,11,.1);height:4.6cqw"><span class="fill" data-w="${Math.max(4, r.prs / max * 100)}" style="background:#0E0F0B"></span></span><span class="val">${r.prs}</span></div>`).join('')}</div>
-    </div>` });
-}
+      <div class="rank mt1" style="gap:1.5cqw">${rest.map((r, i) => `<div class="barrow a" style="--d:${1.4 + i * 0.1}s;grid-template-columns:40cqw 1fr 9cqw"><span class="lab" style="font-size:3.6cqw">${i + 2}. ${esc(r.name)}</span><span class="track" style="background:rgba(13,14,11,.1);height:4.6cqw"><span class="fill" data-w="${Math.max(4, (r.prs / max) * 100)}" style="background:#0E0F0B"></span></span><span class="val">${r.prs}</span></div>`).join("")}</div>
+    </div>`,
+        })
+      }
 
-// 8. graphql.github.io has the most contributors
-add({ id: 'people', theme: 'sky', dur: 7000, energy: 3, html: () => `
-  ${shapes([{k:'circle',x:-14,y:42,w:30,c:'#FAFCF3',o:.55},{k:'grid',x:64,y:8,w:30,c:'#0E0F0B',o:.4}])}
+      // 8. graphql.github.io has the most contributors
+      add({
+        id: "people",
+        theme: "sky",
+        dur: 7000,
+        energy: 3,
+        html: () => `
+  ${shapes([
+    { k: "circle", x: -14, y: 42, w: 30, c: "#FAFCF3", o: 0.55 },
+    { k: "grid", x: 64, y: 8, w: 30, c: "#0E0F0B", o: 0.4 },
+  ])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">The crowd favourite</div>
     <div class="h2 a mt1" style="--d:.2s">But the repo with the most people in it was</div>
@@ -411,13 +1709,22 @@ add({ id: 'people', theme: 'sky', dur: 7000, energy: 3, html: () => `
     <div class="big a" style="--d:1.1s;font-size:30cqw" data-count="54">0</div>
     <div class="h2 a" style="--d:1.3s">contributors to the website and docs.</div>
     <div class="body a mt2" style="--d:1.9s">Nearly as many as graphql-js (29) and GraphiQL (28) combined.</div>
-  </div>` });
+  </div>`,
+      })
 
-// 9. Specs: typed terminal
-{
-  const line = 'Content-Type: application/graphql-response+json';
-  add({ id: 'http', theme: 'ink', dur: 9000, energy: 2, html: () => `
-    ${shapes([{k:'grid',x:62,y:6,w:36,c:'#C3F655',o:.5},{k:'half',x:-8,y:80,w:56,c:'#E10098',t:15}])}
+      // 9. Specs: typed terminal
+      {
+        const line = "Content-Type: application/graphql-response+json"
+        add({
+          id: "http",
+          theme: "ink",
+          dur: 9000,
+          energy: 2,
+          html: () => `
+    ${shapes([
+      { k: "grid", x: 62, y: 6, w: 36, c: "#C3F655", o: 0.5 },
+      { k: "half", x: -8, y: 80, w: 56, c: "#E10098", t: 15 },
+    ])}
     <div class="content">
       <div class="kicker a" style="--d:.1s">A first, after years of collaboration</div>
       <div class="h2 a mt1" style="--d:.2s">The first-ever GraphQL over HTTP specification shipped. It starts with:</div>
@@ -425,13 +1732,29 @@ add({ id: 'people', theme: 'sky', dur: 7000, energy: 3, html: () => `
       <div class="spacer"></div>
       <div class="h3 a" style="--d:2.4s">Plus clear status codes, so "200 Not OK" is finally a thing of the past.</div>
     </div>`,
-    enter(el) { const out = el.querySelector('#typed'); out.textContent = ''; let i = 0; clearInterval(this._t);
-      setTimeout(() => { this._t = setInterval(() => { out.textContent = line.slice(0, ++i); if (i >= line.length) clearInterval(this._t); }, 40); }, 900); } });
-}
+          enter(el) {
+            const out = el.querySelector("#typed")
+            out.textContent = ""
+            let i = 0
+            clearInterval(this._t)
+            setTimeout(() => {
+              this._t = setInterval(() => {
+                out.textContent = line.slice(0, ++i)
+                if (i >= line.length) clearInterval(this._t)
+              }, 40)
+            }, 900)
+          },
+        })
+      }
 
-// 10. Specs tiles
-add({ id: 'specs', theme: 'cream', dur: 9000, energy: 3, html: () => `
-  ${shapes([{k:'flower',x:66,y:-6,w:44,c:'#E10098',t:20}])}
+      // 10. Specs tiles
+      add({
+        id: "specs",
+        theme: "cream",
+        dur: 9000,
+        energy: 3,
+        html: () => `
+  ${shapes([{ k: "flower", x: 66, y: -6, w: 44, c: "#E10098", t: 20 }])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">On paper</div>
     <div class="h2 a mt1" style="--d:.2s">Specs, written down and shipped.</div>
@@ -440,11 +1763,17 @@ add({ id: 'specs', theme: 'cream', dur: 9000, energy: 3, html: () => `
       <div class="tile pop" style="--d:0.8s;background:#0E0F0B;color:#FAFCF3;min-height:0"><b style="font-size:8cqw;line-height:1;letter-spacing:-.03em">GraphQL over HTTP</b><em>First-ever release. Goodbye, “200 Not OK”.</em></div>
       <div class="tile pop" style="--d:1.0s;background:#990069;color:#FAFCF3;min-height:0"><b data-count="8">0</b><span>GAPs published</span><em>Community specs, incl. @mock (GAP-10)</em></div>
     </div>
-  </div>` });
+  </div>`,
+      })
 
-// 11. Releases
-add({ id: 'releases', theme: 'forest', dur: 12000, energy: 3, html: () => `
-  ${shapes([{k:'star',x:70,y:4,w:34,c:'#DBF6A2',t:24,r:120}])}
+      // 11. Releases
+      add({
+        id: "releases",
+        theme: "forest",
+        dur: 12000,
+        energy: 3,
+        html: () => `
+  ${shapes([{ k: "star", x: 70, y: 4, w: 34, c: "#DBF6A2", t: 24, r: 120 }])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">The big releases</div>
     <div class="hero1 a mt1" style="--d:.3s;padding:3cqw;margin-bottom:0;background:#EDFAD1;color:#507401">
@@ -452,48 +1781,72 @@ add({ id: 'releases', theme: 'forest', dur: 12000, energy: 3, html: () => `
       <div style="min-width:0"><div class="h2">GraphQL.js</div><div class="small" style="opacity:.85">Shipped in June</div></div>
     </div>
     <div class="kicker a mt2" style="--d:.8s">New in GraphQL.js v17</div>
-    <div class="chips mt1">${['Directives on directive definitions','Empty selection sets','Spec alignment'].map((c, i) => `<span class="pop" style="--d:${.9 + i*.1}s">${c}</span>`).join('')}</div>
+    <div class="chips mt1">${["Directives on directive definitions", "Empty selection sets", "Spec alignment"].map((c, i) => `<span class="pop" style="--d:${0.9 + i * 0.1}s">${c}</span>`).join("")}</div>
     <div class="small a mt2" style="--d:1.4s">Still fresh. Try them today.</div>
     <div class="hero1 a mt3" style="--d:2.2s;padding:3cqw;margin-bottom:0;background:#DBF6A2;color:#507401">
       <div class="disc" style="background:#507401;color:#DBF6A2;font-size:8cqw;width:17cqw;height:17cqw">6</div>
       <div style="min-width:0"><div class="h2">GraphiQL</div><div class="small" style="opacity:.85">Stable in November</div></div>
     </div>
     <div class="kicker a mt2" style="--d:2.6s">New in GraphiQL 6</div>
-    <div class="chips mt1">${['Modern design','Query builder','Operation collections','Bring your own transport'].map((c, i) => `<span class="pop" style="--d:${2.7 + i*.1}s">${c}</span>`).join('')}</div>
-  </div>` });
+    <div class="chips mt1">${["Modern design", "Query builder", "Operation collections", "Bring your own transport"].map((c, i) => `<span class="pop" style="--d:${2.7 + i * 0.1}s">${c}</span>`).join("")}</div>
+  </div>`,
+      })
 
-// 12. Working groups
-add({ id: 'wg', theme: 'violet', dur: 9000, energy: 3, html: () => `
-  ${shapes([{k:"ring",x:74,y:40,w:36,c:"#C3F655",o:.8}])}
+      // 12. Working groups
+      add({
+        id: "wg",
+        theme: "violet",
+        dur: 9000,
+        energy: 3,
+        html: () => `
+  ${shapes([{ k: "ring", x: 74, y: 40, w: 36, c: "#C3F655", o: 0.8 }])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">Open to anyone</div>
     <div class="big a" style="--d:.25s;font-size:26cqw;margin-top:2cqw"><span data-count="100">0</span>+</div>
     <div class="h2 a" style="--d:.45s">working group meetings, with agendas and notes on GitHub.</div>
     <div class="spacer"></div>
     <div class="rank" style="gap:2cqw">${[
-      ['GraphQL.js', 'Shipped v17'],
-      ['Composite Schemas', 'The busiest, meeting almost every week'],
-      ['AI', 'Semantic introspection, @mock, schema-aware embeddings'],
-      ['Golden Path', 'New this year, meeting since February'],
-      ['OpenTelemetry', 'Semantic conventions for GraphQL'],
-      ['Community', 'Grants, events, Locals and outreach'],
-    ].map(([n, s], i) => `<div class="row slideL" style="--d:${.9 + i*.15}s"><span class="n" style="color:#C3F655">${i+1}</span><span class="t"><b>${n}</b><small>${s}</small></span></div>`).join('')}</div>
-  </div>` });
+      ["GraphQL.js", "Shipped v17"],
+      ["Composite Schemas", "The busiest, meeting almost every week"],
+      ["AI", "Semantic introspection, @mock, schema-aware embeddings"],
+      ["Golden Path", "New this year, meeting since February"],
+      ["OpenTelemetry", "Semantic conventions for GraphQL"],
+      ["Community", "Grants, events, Locals and outreach"],
+    ]
+      .map(
+        ([n, s], i) =>
+          `<div class="row slideL" style="--d:${0.9 + i * 0.15}s"><span class="n" style="color:#C3F655">${i + 1}</span><span class="t"><b>${n}</b><small>${s}</small></span></div>`,
+      )
+      .join("")}</div>
+  </div>`,
+      })
 
-// 13. Grants
-add({ id: 'grants', theme: 'sun', dur: 8500, energy: 3, html: () => `
-  ${shapes([{k:'circle',x:-16,y:60,w:34,c:'#990069'}])}
+      // 13. Grants
+      add({
+        id: "grants",
+        theme: "sun",
+        dur: 8500,
+        energy: 3,
+        html: () => `
+  ${shapes([{ k: "circle", x: -16, y: 60, w: 34, c: "#990069" }])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">Money where it matters</div>
     <div class="big a" style="--d:.25s;font-size:24cqw;margin-top:3cqw">$<span data-count="18000">0</span></div>
     <div class="h2 a" style="--d:.45s">in community grants, across 3 projects.</div>
     <div class="spacer"></div>
-    <div class="rank">${D.grants.map((g, i) => `<div class="row slideL" style="--d:${1 + i*.2}s"><span class="n">${i+1}</span><span class="t"><b>${esc(g.name)}</b><small>by ${esc(g.who)}</small></span></div>`).join('')}</div>
-  </div>` });
+    <div class="rank">${D.grants.map((g, i) => `<div class="row slideL" style="--d:${1 + i * 0.2}s"><span class="n">${i + 1}</span><span class="t"><b>${esc(g.name)}</b><small>by ${esc(g.who)}</small></span></div>`).join("")}</div>
+  </div>`,
+      })
 
-// 14. GraphQLConf
-add({ id: 'conf', theme: 'night', dur: 9000, energy: 4, cue: 'impact', html: () => `
-  ${shapes([{k:'flower',x:52,y:-8,w:60,c:'#E10098',t:12,o:.7}])}
+      // 14. GraphQLConf
+      add({
+        id: "conf",
+        theme: "night",
+        dur: 9000,
+        energy: 4,
+        cue: "impact",
+        html: () => `
+  ${shapes([{ k: "flower", x: 52, y: -8, w: 60, c: "#E10098", t: 12, o: 0.7 }])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">Back to its roots</div>
     <div class="h1 a mt1" style="--d:.2s">GraphQLConf went home to the Bay Area.</div>
@@ -504,30 +1857,51 @@ add({ id: 'conf', theme: 'night', dur: 9000, energy: 4, cue: 'impact', html: () 
       <div class="tile pop" style="--d:1s;background:#FAFCF3;color:#660046"><b data-count="77">0</b><span>speakers</span></div>
       <div class="tile pop" style="--d:1.2s;background:#990069;color:#FAFCF3;grid-column:span 2"><b data-count="71">0</b><span>session recordings up on GraphQL TV</span></div>
     </div>
-  </div>` });
+  </div>`,
+      })
 
-// 15. World tour
-add({ id: 'tour', theme: 'orange', dur: 9500, energy: 4, html: () => `
-  ${shapes([{k:'squiggle',x:40,y:8,w:60,c:'#0E0F0B',o:.7}])}
+      // 15. World tour
+      add({
+        id: "tour",
+        theme: "orange",
+        dur: 9500,
+        energy: 4,
+        html: () => `
+  ${shapes([{ k: "squiggle", x: 40, y: 8, w: 60, c: "#0E0F0B", o: 0.7 }])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">On tour with FOST</div>
     <div class="h1 a mt1" style="--d:.2s">7 GraphQL Days. 45 sessions.</div>
-    <div class="tour mt3">${D.days.map((c, i) => `<div class="stop slideL" style="--d:${.7 + i*.18}s"><i></i><b>${c}</b></div>`).join('')}</div>
-  </div>` });
+    <div class="tour mt3">${D.days.map((c, i) => `<div class="stop slideL" style="--d:${0.7 + i * 0.18}s"><i></i><b>${c}</b></div>`).join("")}</div>
+  </div>`,
+      })
 
-// 15b. New GraphQL Locals
-add({ id: 'locals', theme: 'lime', dur: 8500, energy: 3, html: () => `
-  ${shapes([{k:'circle',x:74,y:-10,w:34,c:'#E10098',t:16},{k:'grid',x:68,y:40,w:26,c:'#0E0F0B',o:.4}])}
+      // 15b. New GraphQL Locals
+      add({
+        id: "locals",
+        theme: "lime",
+        dur: 8500,
+        energy: 3,
+        html: () => `
+  ${shapes([
+    { k: "circle", x: 74, y: -10, w: 34, c: "#E10098", t: 16 },
+    { k: "grid", x: 68, y: 40, w: 26, c: "#0E0F0B", o: 0.4 },
+  ])}
   <div class="content">
     <div class="kicker a" style="--d:.1s">Closer to home</div>
     <div class="h1 a mt1" style="--d:.2s">4 new GraphQL Locals.</div>
-    <div class="rank mt3">${D.locals.map((c, i) => `<div class="row slideL" style="--d:${.7 + i*.18}s"><span class="n" style="color:#E10098">${i+1}</span><span class="t"><b>${c}</b><small>GraphQL Local</small></span></div>`).join('')}</div>
+    <div class="rank mt3">${D.locals.map((c, i) => `<div class="row slideL" style="--d:${0.7 + i * 0.18}s"><span class="n" style="color:#E10098">${i + 1}</span><span class="t"><b>${c}</b><small>GraphQL Local</small></span></div>`).join("")}</div>
     <div class="spacer"></div>
     <div class="h3 a" style="--d:1.8s">Plus 14 GraphQL Local events world-wide and 2 GraphQL Virtuals.</div>
-  </div>` });
+  </div>`,
+      })
 
-// 16. Community
-add({ id: 'community', theme: 'pink', dur: 9500, energy: 3, html: () => `
+      // 16. Community
+      add({
+        id: "community",
+        theme: "pink",
+        dur: 9500,
+        energy: 3,
+        html: () => `
   <div class="content">
     <div class="kicker a" style="--d:.1s">The people</div>
     <div class="h2 a mt1" style="--d:.2s">None of it happens without them.</div>
@@ -537,98 +1911,249 @@ add({ id: 'community', theme: 'pink', dur: 9500, energy: 3, html: () => `
       <div class="tile pop" style="--d:.9s;background:#990069;color:#FAFCF3;min-height:0"><b data-count="52">0</b><span>GraphQL Stars</span><em>Third edition, next to People of GraphQL</em></div>
       <div class="tile pop" style="--d:1.1s;background:#C3F655;color:#0E0F0B;min-height:0"><b>+1</b><span>new Foundation member</span><em>Welcome, WunderGraph</em></div>
     </div>
-  </div>` });
+  </div>`,
+      })
 
-// 19. Thank you
-add({ id: 'thanks', theme: 'gql', dur: 0, energy: 3, html: () => `
-  ${shapes([{k:'circle',x:50,y:56,w:80,c:'#FF99E0',t:16},{k:'star',x:-12,y:6,w:40,c:'#FAFCF3',t:20,r:90,o:.8}])}
+      // 19. Thank you
+      add({
+        id: "thanks",
+        theme: "gql",
+        dur: 0,
+        energy: 3,
+        html: () => `
+  ${shapes([
+    { k: "circle", x: 50, y: 56, w: 80, c: "#FF99E0", t: 16 },
+    { k: "star", x: -12, y: 6, w: 40, c: "#FAFCF3", t: 20, r: 90, o: 0.8 },
+  ])}
   <div class="content" style="justify-content:center">
     <div class="body a" style="--d:.1s;max-width:76cqw">To everyone who sent a PR, filed an issue, joined a working group call, gave a talk, organised a meetup or answered a question on Discord:</div>
     <div class="h1 pop mt3" style="--d:.9s;font-size:22cqw">Thank you!</div>
     <div class="h3 a mt3" style="--d:1.6s">See you in 2027.</div>
     <div class="actions a mt3" style="--d:2.2s"><button class="ghost" id="replayBtn">Replay</button></div>
   </div>`,
-  enter(el) { el.querySelector('#replayBtn').onclick = e => { e.stopPropagation(); Player.go(1); }; } });
+        enter(el) {
+          el.querySelector("#replayBtn").onclick = e => {
+            e.stopPropagation()
+            Player.go(1)
+          }
+        },
+      })
 
-/* ============================== player ============================== */
-const Player = (() => {
-  const stage = $('#stage'), host = $('#slides'), barsEl = $('#bars');
-  let idx = 0, t0 = 0, elapsed = 0, paused = false, raf = 0, holdTimer = 0, held = false, started = false, waitUntil = 0;
-  host.innerHTML = S.map((s, i) => `<section class="slide" data-i="${i}" style="background:${P[s.theme].bg};color:${P[s.theme].fg}">${s.html()}</section>`).join('');
-  barsEl.innerHTML = S.map(() => '<div class="bar"><i></i></div>').join('');
-  const slides = [...host.children], fills = [...barsEl.querySelectorAll('i')];
+      /* ============================== player ============================== */
+      const Player = (() => {
+        const stage = $("#stage"),
+          host = $("#slides"),
+          barsEl = $("#bars")
+        let idx = 0,
+          t0 = 0,
+          elapsed = 0,
+          paused = false,
+          raf = 0,
+          holdTimer = 0,
+          held = false,
+          started = false,
+          waitUntil = 0
+        host.innerHTML = S.map(
+          (s, i) =>
+            `<section class="slide" data-i="${i}" style="background:${P[s.theme].bg};color:${P[s.theme].fg}">${s.html()}</section>`,
+        ).join("")
+        barsEl.innerHTML = S.map(() => '<div class="bar"><i></i></div>').join(
+          "",
+        )
+        const slides = [...host.children],
+          fills = [...barsEl.querySelectorAll("i")]
 
-  function countUp(el) {
-    el.querySelectorAll('[data-count]').forEach(n => { const to = +n.dataset.count || 0; const delay = parseFloat(getComputedStyle(n).animationDelay) || parseFloat(getComputedStyle(n.closest('.a,.pop') || n).animationDelay) || 0;
-      const dur = 1400, st = performance.now() + delay * 1000; n.textContent = '0';
-      const step = now => { const k = Math.min(1, Math.max(0, (now - st) / dur)); const e = 1 - Math.pow(1 - k, 4); n.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step); });
-  }
-  function fillBars(el) { el.querySelectorAll('[data-w]').forEach(f => { f.style.width = '0'; setTimeout(() => f.style.width = f.dataset.w + '%', 700); }); }
+        function countUp(el) {
+          el.querySelectorAll("[data-count]").forEach(n => {
+            const to = +n.dataset.count || 0
+            const delay =
+              parseFloat(getComputedStyle(n).animationDelay) ||
+              parseFloat(
+                getComputedStyle(n.closest(".a,.pop") || n).animationDelay,
+              ) ||
+              0
+            const dur = 1400,
+              st = performance.now() + delay * 1000
+            n.textContent = "0"
+            const step = now => {
+              const k = Math.min(1, Math.max(0, (now - st) / dur))
+              const e = 1 - Math.pow(1 - k, 4)
+              n.textContent = fmt(to * e)
+              if (k < 1) requestAnimationFrame(step)
+            }
+            requestAnimationFrame(step)
+          })
+        }
+        function fillBars(el) {
+          el.querySelectorAll("[data-w]").forEach(f => {
+            f.style.width = "0"
+            setTimeout(() => (f.style.width = f.dataset.w + "%"), 700)
+          })
+        }
 
-  function show(i) {
-    idx = Math.max(0, Math.min(S.length - 1, i));
-    const s = S[idx], el = slides[idx];
-    slides.forEach((x, j) => { if (j !== idx) x.classList.remove('active'); });
-    el.classList.remove('active'); void el.offsetWidth; el.classList.add('active');
-    const pal = P[s.theme];
-    stage.style.color = pal.fg; $('#chrome').style.color = pal.fg; barsEl.style.color = pal.fg;
-    $('#backdrop').style.background = `radial-gradient(circle at 30% 30%, ${s.bg || pal.bg}, transparent 60%), radial-gradient(circle at 70% 70%, ${pal.ac}, transparent 55%)`;
-    fills.forEach((f, j) => f.style.width = j < idx ? '100%' : '0');
-    elapsed = 0; t0 = performance.now(); waitUntil = 0;
-    if (s.enter) s.enter(el);
-    countUp(el); fillBars(el);
-    if (started) { Music.setEnergy(s.energy); if (s.cue === 'riser') Music.riser(s.dur / 1000 - .2); if (s.cue === 'impact') Music.impact(); }
-    $('#chrome').style.visibility = barsEl.style.visibility = idx === 0 ? 'hidden' : 'visible';
-  }
-  function loop(now) {
-    raf = requestAnimationFrame(loop);
-    const s = S[idx];
-    if (paused || held || !started) { t0 = now - elapsed; return; }
-    if (s.quiz) { if (waitUntil && now >= waitUntil) next(); return; }
-    if (!s.dur) return;
-    elapsed = now - t0;
-    fills[idx].style.width = Math.min(100, elapsed / s.dur * 100) + '%';
-    if (elapsed >= s.dur) next();
-  }
-  function next() { if (idx < S.length - 1) { show(idx + 1); } }
-  function prev() { show(idx - 1 < 1 && started ? 1 : idx - 1); }
-  function setPaused(p) { paused = p; stage.classList.toggle('paused', p); $('#icoPause').innerHTML = p ? '<path d="M7 4v16l13-8z"/>' : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'; p ? Music.suspend() : Music.resume(); }
-  function begin() { if (started) return; started = true; if (!MUTED_START) Music.start(); updateSound(); show(1); }
-  function updateSound() { $('#icoSound').style.opacity = Music.on ? 1 : .4; }
+        function show(i) {
+          idx = Math.max(0, Math.min(S.length - 1, i))
+          const s = S[idx],
+            el = slides[idx]
+          slides.forEach((x, j) => {
+            if (j !== idx) x.classList.remove("active")
+          })
+          el.classList.remove("active")
+          void el.offsetWidth
+          el.classList.add("active")
+          const pal = P[s.theme]
+          stage.style.color = pal.fg
+          $("#chrome").style.color = pal.fg
+          barsEl.style.color = pal.fg
+          $("#backdrop").style.background =
+            `radial-gradient(circle at 30% 30%, ${s.bg || pal.bg}, transparent 60%), radial-gradient(circle at 70% 70%, ${pal.ac}, transparent 55%)`
+          fills.forEach((f, j) => (f.style.width = j < idx ? "100%" : "0"))
+          elapsed = 0
+          t0 = performance.now()
+          waitUntil = 0
+          if (s.enter) s.enter(el)
+          countUp(el)
+          fillBars(el)
+          if (started) {
+            Music.setEnergy(s.energy)
+            if (s.cue === "riser") Music.riser(s.dur / 1000 - 0.2)
+            if (s.cue === "impact") Music.impact()
+          }
+          $("#chrome").style.visibility = barsEl.style.visibility =
+            idx === 0 ? "hidden" : "visible"
+        }
+        function loop(now) {
+          raf = requestAnimationFrame(loop)
+          const s = S[idx]
+          if (paused || held || !started) {
+            t0 = now - elapsed
+            return
+          }
+          if (s.quiz) {
+            if (waitUntil && now >= waitUntil) next()
+            return
+          }
+          if (!s.dur) return
+          elapsed = now - t0
+          fills[idx].style.width = Math.min(100, (elapsed / s.dur) * 100) + "%"
+          if (elapsed >= s.dur) next()
+        }
+        function next() {
+          if (idx < S.length - 1) {
+            show(idx + 1)
+          }
+        }
+        function prev() {
+          show(idx - 1 < 1 && started ? 1 : idx - 1)
+        }
+        function setPaused(p) {
+          paused = p
+          stage.classList.toggle("paused", p)
+          $("#icoPause").innerHTML = p
+            ? '<path d="M7 4v16l13-8z"/>'
+            : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'
+          p ? Music.suspend() : Music.resume()
+        }
+        function begin() {
+          if (started) return
+          started = true
+          if (!MUTED_START) Music.start()
+          updateSound()
+          show(1)
+        }
+        function updateSound() {
+          $("#icoSound").style.opacity = Music.on ? 1 : 0.4
+        }
 
-  // input: tap left third = back, rest = next, press and hold = pause. Buttons keep their own clicks.
-  let downAt = null;
-  const release = () => { if (held) { held = false; stage.classList.toggle('paused', paused); if (!paused) Music.resume(); return true; } return false; };
-  stage.addEventListener('pointerdown', e => {
-    if (e.target.closest('button') || !started) { downAt = null; return; }
-    downAt = { x: e.clientX }; held = false; clearTimeout(holdTimer);
-    holdTimer = setTimeout(() => { held = true; stage.classList.add('paused'); Music.suspend(); }, 260);
-  });
-  stage.addEventListener('pointerup', e => {
-    clearTimeout(holdTimer);
-    if (!downAt) return; const d = downAt; downAt = null;
-    if (release()) return;
-    const r = stage.getBoundingClientRect(); const back = d.x - r.left < r.width * .3;
-    Music.tap(); back ? prev() : next();
-  });
-  stage.addEventListener('pointerleave', () => { clearTimeout(holdTimer); downAt = null; release(); });
-  $('#navPrev').onclick = () => started && prev(); $('#navNext').onclick = () => started ? next() : begin();
-  $('#btnPause').onclick = e => { e.stopPropagation(); setPaused(!paused); };
-  $('#btnSound').onclick = e => { e.stopPropagation(); Music.toggle(); updateSound(); };
-  document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); started ? next() : begin(); }
-    if (e.key === 'ArrowLeft') started && prev();
-    if (e.key === 'p') setPaused(!paused);
-    if (e.key === 'm') { Music.toggle(); updateSound(); }
-  });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) Music.suspend(); else if (!paused) Music.resume(); });
+        // input: tap left third = back, rest = next, press and hold = pause. Buttons keep their own clicks.
+        let downAt = null
+        const release = () => {
+          if (held) {
+            held = false
+            stage.classList.toggle("paused", paused)
+            if (!paused) Music.resume()
+            return true
+          }
+          return false
+        }
+        stage.addEventListener("pointerdown", e => {
+          if (e.target.closest("button") || !started) {
+            downAt = null
+            return
+          }
+          downAt = { x: e.clientX }
+          held = false
+          clearTimeout(holdTimer)
+          holdTimer = setTimeout(() => {
+            held = true
+            stage.classList.add("paused")
+            Music.suspend()
+          }, 260)
+        })
+        stage.addEventListener("pointerup", e => {
+          clearTimeout(holdTimer)
+          if (!downAt) return
+          const d = downAt
+          downAt = null
+          if (release()) return
+          const r = stage.getBoundingClientRect()
+          const back = d.x - r.left < r.width * 0.3
+          Music.tap()
+          back ? prev() : next()
+        })
+        stage.addEventListener("pointerleave", () => {
+          clearTimeout(holdTimer)
+          downAt = null
+          release()
+        })
+        $("#navPrev").onclick = () => started && prev()
+        $("#navNext").onclick = () => (started ? next() : begin())
+        $("#btnPause").onclick = e => {
+          e.stopPropagation()
+          setPaused(!paused)
+        }
+        $("#btnSound").onclick = e => {
+          e.stopPropagation()
+          Music.toggle()
+          updateSound()
+        }
+        document.addEventListener("keydown", e => {
+          if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") {
+            e.preventDefault()
+            started ? next() : begin()
+          }
+          if (e.key === "ArrowLeft") started && prev()
+          if (e.key === "p") setPaused(!paused)
+          if (e.key === "m") {
+            Music.toggle()
+            updateSound()
+          }
+        })
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) Music.suspend()
+          else if (!paused) Music.resume()
+        })
 
-  show(0);
-  document.getElementById('startBtn').onclick = e => { e.stopPropagation(); begin(); };
-  raf = requestAnimationFrame(loop);
-  return { go: i => { if (!started) begin(); show(i); }, resumeAfter: ms => { waitUntil = performance.now() + ms; }, get idx() { return idx; }, count: S.length };
-})();
-</script>
-</body>
+        show(0)
+        document.getElementById("startBtn").onclick = e => {
+          e.stopPropagation()
+          begin()
+        }
+        raf = requestAnimationFrame(loop)
+        return {
+          go: i => {
+            if (!started) begin()
+            show(i)
+          },
+          resumeAfter: ms => {
+            waitUntil = performance.now() + ms
+          },
+          get idx() {
+            return idx
+          },
+          count: S.length,
+        }
+      })()
+    </script>
+  </body>
 </html>
