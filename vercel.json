@@ -679,6 +679,11 @@
       "source": "/blog/2026-06-19-graphql-embedding-model-for-agents/",
       "destination": "/blog/2026-07-17-graphql-embedding-model-for-agents",
       "permanent": true
+    },
+    {
+      "source": "/wrapped-2026.html",
+      "destination": "/wrapped-2026/",
+      "permanent": true
     }
   ]
 }
