@@ -82,8 +82,10 @@ const sectionClassName = "py-8 lg:py-16 xl:py-20 2xl:py-24"
     {sections.map(kind => {
       const resources = grouped.get(kind) ?? []
 
-      // "event" section uses working group meetings, not resources
-      if (kind !== "event" && resources.length === 0) return null
+      // "event" uses working group meetings and "docs" uses Learn pages from
+      // the config, not resources
+      if (kind !== "event" && kind !== "docs" && resources.length === 0)
+        return null
 
       if (kind === "tools-and-libraries") {
         return (
