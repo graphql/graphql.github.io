@@ -83,7 +83,7 @@ For this reason, it's a good idea to limit the maximum depth of fields that a si
 
 Since nesting list fields can result in exponential increases to the amount of data returned, it's recommended to apply a separate smaller limit to how deeply lists can be nested.
 
-For cases where a client may have a legitimate use case for a deeply nested query and it's impractical to set a low blanket limit on all queries, you may need to rely on techniques such as [rate limiting](/#rate-limiting) or [query complexity analysis](#query-complexity-analysis).
+For cases where a client may have a legitimate use case for a deeply nested query and it's impractical to set a low blanket limit on all queries, you may need to rely on techniques such as [rate limiting](#rate-limiting) or [query complexity analysis](#query-complexity-analysis).
 
 ### Breadth and batch limiting
 

@@ -34,7 +34,10 @@ export function CommonQuestionsSection(
         />
         <CommonQuestionsItem title="Specification" href="/faq#specification" />
         <CommonQuestionsItem title="Frontend" href="/faq#frontend" />
-        <CommonQuestionsItem title="Foundation" href="/faq#foundation" />
+        <CommonQuestionsItem
+          title="Foundation"
+          href="/faq/#graphql-foundation"
+        />
       </ul>
     </section>
   )
