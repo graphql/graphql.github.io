@@ -1,6 +1,6 @@
 import { ComponentProps, ReactElement } from "react"
 import { clsx } from "clsx"
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 
 export function Card({
   children,

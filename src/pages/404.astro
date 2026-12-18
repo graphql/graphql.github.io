@@ -1,0 +1,9 @@
+---
+import NotFoundPage from "@/app/not-found"
+import MainLayout from "@/layouts/main-layout.astro"
+---
+
+<MainLayout metadata={{ title: "Page not found", robots: "noindex" }}>
+  {/* Hydrated: the "report this link" button reads the URL and referrer. */}
+  <NotFoundPage client:paint />
+</MainLayout>

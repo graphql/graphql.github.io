@@ -1,6 +1,6 @@
 import { ForwardedRef, forwardRef, ReactElement } from "react"
-import NextLink from "next/link"
-import type { LinkProps as NextLinkProps } from "next/link"
+import NextLink from "@/lib/link"
+import type { LinkProps as NextLinkProps } from "@/lib/link"
 
 const EXTERNAL_LINK_REGEX = /^(http|\/\/|#)/
 const SIMPLE_LINK_REGEX = /^(#|mailto:)/

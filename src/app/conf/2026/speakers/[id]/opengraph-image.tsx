@@ -1,4 +1,4 @@
-import { ImageResponse } from "next/og"
+import { ImageResponse } from "@/lib/image-response"
 
 import { loadFontsForOG } from "@/app/fonts/og/load-fonts-for-og"
 

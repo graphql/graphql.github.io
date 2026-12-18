@@ -1,4 +1,4 @@
-import type { ImageResponse } from "next/og"
+import type { ImageResponse } from "@/lib/image-response"
 
 import { readFile } from "node:fs/promises"
 import { resolve } from "node:path"

@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/lib/link"
 
 import ArrowRightIcon from "@/app/conf/_design-system/pixelarticons/arrow-down.svg?svgr"
 import { BlogTags } from "@/components/blog-page/blog-tags"

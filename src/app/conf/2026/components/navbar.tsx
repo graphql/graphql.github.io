@@ -2,7 +2,7 @@
 
 import { ReactElement, useCallback, useEffect, useState } from "react"
 import { clsx } from "clsx"
-import { usePathname } from "next/navigation"
+import { useTheme } from "@/lib/theme"
 
 import { Badge } from "../../_components/badge"
 
@@ -14,11 +14,16 @@ import { Anchor } from "../../_design-system/anchor"
 export interface NavbarProps {
   links: { href: string; children: React.ReactNode; "aria-disabled"?: true }[]
   year: number
+  /** `<Navbar pathname={Astro.url.pathname} client:paint />` */
+  pathname: string
 }
 
-export function Navbar({ links, year }: NavbarProps): ReactElement {
-  const pathname = usePathname()
+export function Navbar({ links, year, pathname }: NavbarProps): ReactElement {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false)
+
+  // Subscribing to the theme is what makes the page follow the system colour
+  // scheme while it is open. No other component on these pages subscribes.
+  useTheme()
 
   const handleDrawerClick = useCallback(() => {
     setMobileDrawerOpen(prev => !prev)

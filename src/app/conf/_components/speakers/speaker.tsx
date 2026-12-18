@@ -1,4 +1,4 @@
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 import { ConferenceYear, SchedSpeaker } from "@/app/conf/_api/sched-types"
 
 import { SocialMediaIcon, SocialMediaIconServiceType } from "./social-media"

@@ -1,5 +1,5 @@
 import { clsx } from "clsx"
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 
 export function GraphQLDayLogo(props: React.SVGProps<SVGSVGElement>) {
   return (

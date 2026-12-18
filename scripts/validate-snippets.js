@@ -12,7 +12,7 @@ const __dirname = path.dirname(__filename)
 const projectRoot = path.resolve(__dirname, "../")
 
 /** @type {string} Glob pattern for MDX files to validate */
-const MDX_GLOB = "./src/pages/learn/**/*.mdx"
+const MDX_GLOB = "./src/content/learn/**/*.mdx"
 /** @type {RegExp} Regex to match code blocks in markdown */
 const CODE_BLOCK_REGEX = /^(`{3,})(\w+)\s*\n([\s\S]*?)\r?\n\1$/gm
 /** @type {string} Comment to ignore code snippets */

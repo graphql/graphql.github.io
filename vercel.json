@@ -1,57 +1,64 @@
 {
+  "framework": "astro",
+  "buildCommand": "pnpm build",
   "redirects": [
     {
-      "source": "/graphql-js",
+      "source": "/day/2026",
+      "destination": "/day/",
+      "permanent": false
+    },
+    {
+      "source": "/graphql-js{/}?",
       "destination": "https://graphql-js.org",
       "permanent": true
     },
     {
-      "source": "/graphql-js/getting-started",
+      "source": "/graphql-js/getting-started{/}?",
       "destination": "https://graphql-js.org",
       "permanent": true
     },
     {
-      "source": "/graphql-js/graphql",
+      "source": "/graphql-js/graphql{/}?",
       "destination": "https://graphql-js.org/api-v16/graphql",
       "permanent": true
     },
     {
-      "source": "/graphql-js/error",
+      "source": "/graphql-js/error{/}?",
       "destination": "https://graphql-js.org/api-v16/error",
       "permanent": true
     },
     {
-      "source": "/graphql-js/execution",
+      "source": "/graphql-js/execution{/}?",
       "destination": "https://graphql-js.org/api-v16/execution",
       "permanent": true
     },
     {
-      "source": "/graphql-js/language",
+      "source": "/graphql-js/language{/}?",
       "destination": "https://graphql-js.org/api-v16/language",
       "permanent": true
     },
     {
-      "source": "/graphql-js/type",
+      "source": "/graphql-js/type{/}?",
       "destination": "https://graphql-js.org/api-v16/type",
       "permanent": true
     },
     {
-      "source": "/graphql-js/utilities",
+      "source": "/graphql-js/utilities{/}?",
       "destination": "https://graphql-js.org/api-v16/utilities",
       "permanent": true
     },
     {
-      "source": "/graphql-js/validation",
+      "source": "/graphql-js/validation{/}?",
       "destination": "https://graphql-js.org/api-v16/validation",
       "permanent": true
     },
     {
-      "source": "/graphql-js/graphql-http",
+      "source": "/graphql-js/graphql-http{/}?",
       "destination": "https://graphql-js.org/api-v16/graphql-http",
       "permanent": true
     },
     {
-      "source": "/graphql-js/:path*",
+      "source": "/graphql-js/:path*{/}?",
       "destination": "https://graphql-js.org/docs/:path*",
       "permanent": true
     },
@@ -86,9 +93,54 @@
       "permanent": false
     },
     {
-      "source": "/conf/sponsor",
-      "destination": "/conf/partner",
+      "source": "/conf/sponsor{/}?",
+      "destination": "/conf/2026/#sponsors",
       "permanent": false
+    },
+    {
+      "source": "/conf/partner{/}?",
+      "destination": "/conf/2026/#sponsors",
+      "permanent": false
+    },
+    {
+      "source": "/conf/schedule{/}?",
+      "destination": "/conf/2026/schedule/",
+      "permanent": false
+    },
+    {
+      "source": "/conf/sessions{/}?",
+      "destination": "/conf/2026/schedule/",
+      "permanent": false
+    },
+    {
+      "source": "/conf/speakers{/}?",
+      "destination": "/conf/2026/speakers/",
+      "permanent": false
+    },
+    {
+      "source": "/conf/faq{/}?",
+      "destination": "/conf/2026/",
+      "permanent": false
+    },
+    {
+      "source": "/swapi{/}?",
+      "destination": "/swapi-graphql/",
+      "permanent": true
+    },
+    {
+      "source": "/tutorials{/}?",
+      "destination": "/learn/",
+      "permanent": true
+    },
+    {
+      "source": "/join{/}?",
+      "destination": "/community/foundation/join/",
+      "permanent": true
+    },
+    {
+      "source": "/:section(code|community)/packages/:path*{/}?",
+      "destination": "/community/tools-and-libraries/",
+      "permanent": true
     },
     {
       "source": "/conf/program",
@@ -631,7 +683,7 @@
       "permanent": true
     },
     {
-      "source": "/foundation/:path*",
+      "source": "/foundation/:path*{/}?",
       "destination": "/community/foundation/:path*",
       "permanent": true
     },
@@ -681,9 +733,32 @@
       "permanent": true
     },
     {
-      "source": "/wrapped-2026.html",
-      "destination": "/wrapped-2026/",
+      "source": "/:path*/opengraph-image{/}?",
+      "destination": "/:path*/opengraph-image.png",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/swapi-graphql/:path*{/}?",
+      "destination": "https://swapi-graphql.netlify.app/:path*"
+    },
+    {
+      "source": "/graphql{/}?",
+      "destination": "https://swapi-graphql.netlify.app/graphql"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/graphql{/}?",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, OPTIONS"
+        },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type" }
+      ]
     }
   ]
 }

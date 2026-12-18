@@ -1,0 +1,17 @@
+---
+import TalkPage, {
+  generateMetadata,
+  generateStaticParams,
+} from "@/app/day/2026/[city]/talks/[id]/page"
+import Layout from "@/app/day/2026/layout.astro"
+
+export function getStaticPaths() {
+  return generateStaticParams().map(params => ({ params }))
+}
+
+const params = Astro.params as { city: string; id: string }
+---
+
+<Layout metadata={generateMetadata({ params })}>
+  <TalkPage params={params} />
+</Layout>

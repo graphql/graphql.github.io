@@ -1,0 +1,14 @@
+---
+/**
+ * Layout for the development-only pages (`src/dev-pages`): no site chrome.
+ * The routes are only registered in `astro dev` and on preview deployments —
+ * see `astro.config.ts`.
+ */
+import Base from "@/layouts/base.astro"
+---
+
+<Base>
+  <div class="min-h-screen bg-neu-0 text-neu-900 antialiased">
+    <slot />
+  </div>
+</Base>

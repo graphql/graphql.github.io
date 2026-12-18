@@ -51,9 +51,11 @@ Run the `dev` script to launch the server:
 pnpm dev
 ```
 
-Finally, open http://localhost:3000 to view it in the browser.
+Finally, open http://localhost:4321 to view it in the browser.
 
-The GraphQL website is built with [Nextra](https://nextra.site). This means that a hot-reloading development environment will be accessible by default.
+The GraphQL website is built with [Astro](https://astro.build). This means that a hot-reloading development environment will be accessible by default.
+
+Content pages live in [`src/content`](./src/content) as `.mdx` files; the `_meta` file in each folder sets the order and titles in the navigation. To check a production build locally, run `pnpm build` and then `pnpm start`.
 
 ### Checking for broken links
 
@@ -93,7 +95,7 @@ Your changes will be merged into the `source` branch. Then, the CI will automati
 
 If you notice something wrong in the text or code samples, please follow our [development guide](#development-guide) to [open a pull request](https://github.com/graphql/graphql.github.io/pulls) with your fix.
 
-All of the content on https://graphql.org is written and formatted in [Markdown](https://nextra.site/docs/guide/markdown).
+All of the content on https://graphql.org is written and formatted in [Markdown](https://mdxjs.com/docs/what-is-mdx/).
 
 ### Add a library, tool, or service to the Code page
 
@@ -122,7 +124,7 @@ We rely on these concrete signals before removing a resource. Even if a project 
 
 To add or remove a resource to this page, follow our [development guide](#development-guide) to [open a pull request](https://github.com/graphql/graphql.github.io/pulls).
 
-The content for this page is located in [various directories under `src/code`](./src/code). Everything is written and formatted in [Markdown](https://nextra.site/docs/guide/markdown).
+The content for this page is located in [various directories under `src/code`](./src/code). Everything is written and formatted in [Markdown](https://mdxjs.com/docs/what-is-mdx/).
 
 ### Add a vendor to the Vendors page
 
@@ -175,13 +177,13 @@ The [Community page](https://graphql.org/community) highlights resources and gro
 
 To add something to this page, follow our [development guide](#development-guide) to [open a pull request](https://github.com/graphql/graphql.github.io/pulls).
 
-The content for this page is located in a [directory under `src/pages/community`](./src/pages/community). Everything is written and formatted in [Markdown](https://nextra.site/docs/guide/markdown).
+The content for this page is located in a [directory under `src/content/community`](./src/content/community). Everything is written and formatted in [Markdown](https://mdxjs.com/docs/what-is-mdx/).
 
 ### Add a question to the FAQ
 
 Our [Frequently Asked Questions (FAQ) page](https://graphql.org/faq) is designed to help answer questions from the community. This page is still in development, so if you think there's a question missing - please [open an issue](https://github.com/graphql/graphql.github.io/issues/new)! It'd be great if you could include both the question and a proposed answer outline in the issue description.
 
-Once you have approval from a maintainer, use the [development guide](#development-guide) to add your question and answer. The content for the FAQ is located in [`src/pages/faq`](./src/pages/faq). Each section has its own [Markdown](https://nextra.site/docs/guide/markdown) file.
+Once you have approval from a maintainer, use the [development guide](#development-guide) to add your question and answer. The content for the FAQ is located in [`src/content/faq`](./src/content/faq). Each section has its own [Markdown](https://mdxjs.com/docs/what-is-mdx/) file.
 
 > Note: All answers in this section should be vendor-neutral and accessible to GraphQL users of all levels.
 
@@ -191,13 +193,13 @@ When your answer is ready, [open a pull request](https://github.com/graphql/grap
 
 There are still several [Best Practices guides that no one has written](https://github.com/graphql/graphql.github.io/issues/41) yet. If you want to take one of these, comment on [the original issue](https://github.com/graphql/graphql.github.io/issues/41) and mention which topic you'll work on.
 
-Then, use our [development guide](#development-guide) to determine where your new page best fits. Our documentation is written and formatted in [Markdown](https://nextra.site/docs/guide/markdown).
+Then, use our [development guide](#development-guide) to determine where your new page best fits. Our documentation is written and formatted in [Markdown](https://mdxjs.com/docs/what-is-mdx/).
 
 Once it's ready for review, please [open a pull request](https://github.com/graphql/graphql.github.io/pulls).
 
 ### Add a blog post
 
-This repository holds the [graphql.org blog](https://graphql.org/blog/) at [source/src/pages/blog](https://github.com/graphql/graphql.github.io/tree/source/src/pages/blog). Blog posts may contain announcements, news, best practices and more.
+This repository holds the [graphql.org blog](https://graphql.org/blog/) at [source/src/content/blog](https://github.com/graphql/graphql.github.io/tree/source/src/content/blog). Blog posts may contain announcements, news, best practices and more.
 
 Contributions are very welcome! Please see the [BLOG_STYLE_GUIDE](BLOG_STYLE_GUIDE.md) for more information.
 

@@ -1,0 +1,12 @@
+---
+import Layout from "@/app/(development)/layout.astro"
+import { ResourcesTable } from "@/app/(development)/resources/internal/resources-table"
+import { readResources } from "@/resources/data"
+
+const resources = await readResources()
+---
+
+<Layout>
+  {/* Hydrated: search, hover tooltip and click-to-copy. */}
+  <ResourcesTable resources={resources} client:load />
+</Layout>

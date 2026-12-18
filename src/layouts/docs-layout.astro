@@ -1,0 +1,238 @@
+---
+/**
+ * Layout for content pages (`src/content/**`): navbar, sidebar, table of
+ * contents, breadcrumbs, the page body, previous/next links and footer.
+ *
+ * What a page gets is decided by its `_meta` entry (`theme.layout`,
+ * `theme.sidebar`, `theme.toc`, …), exactly as it was under Nextra.
+ */
+import { pageMap } from "virtual:page-map"
+
+import { Breadcrumbs } from "@/_design-system/breadcrumbs"
+import {
+  normalizePages,
+  type FrontMatter,
+  type Heading,
+  type PageTheme,
+} from "@/components/docs/normalize-pages"
+import { Footer } from "@/components/footer"
+import { ArrowNavLinks, LearnNavLinkCard } from "@/components/nav-links"
+import { NavbarIsland } from "@/components/navbar/navbar-island"
+import { SidebarIsland } from "@/components/sidebar/sidebar-island"
+import { TableOfContents } from "@/components/table-of-contents"
+import { getGitTimestamp } from "@/lib/git-timestamps"
+import type { Metadata } from "@/lib/metadata"
+import { getSocialImage, SITE_DESCRIPTION, SITE_URL } from "@/social-metadata"
+
+import Base from "./base.astro"
+
+interface Props {
+  /** Page title: front matter `title`, else the first `# heading`. */
+  title: string
+  frontMatter: FrontMatter
+  /** Source file, relative to the repository root. */
+  filePath: string
+  /** Headings (h2–h6) of the page. */
+  toc?: Heading[]
+  /**
+   * Theme settings for a page that has no `_meta` entry because it is not
+   * part of the content tree (generated routes such as the tag pages).
+   */
+  theme?: Partial<PageTheme>
+}
+
+const {
+  title,
+  frontMatter,
+  filePath,
+  toc: headings = [],
+  theme: themeOverride,
+} = Astro.props
+const pathname = Astro.url.pathname
+const route = pathname.replace(/\/$/, "") || "/"
+
+const {
+  activeType,
+  activeIndex,
+  activePath,
+  flatDocsDirectories,
+  ...normalized
+} = normalizePages({ list: pageMap, route })
+const theme = { ...normalized.activeThemeContext, ...themeOverride }
+
+const toc = Array.isArray(theme.toc) ? theme.toc : headings
+const hideSidebar =
+  !theme.sidebar || theme.layout === "raw" || activeType === "page"
+const isLearnPage = filePath.includes("/learn/")
+const showToc =
+  activeType !== "page" && !!theme.toc && theme.layout === "default"
+
+const timestamp = theme.timestamp ? getGitTimestamp(filePath) : undefined
+const updated = timestamp ? new Date(timestamp) : undefined
+
+const { description = SITE_DESCRIPTION, canonical, image } = frontMatter
+const pageUrl = new URL(pathname, SITE_URL).href
+const socialImage = getSocialImage({
+  path: pathname,
+  title: frontMatter.title || title,
+  description: frontMatter.description,
+  byline:
+    typeof frontMatter.byline === "string" ? frontMatter.byline : undefined,
+  // Front matter dates are written as `YYYY-MM-DD`.
+  date:
+    frontMatter.date instanceof Date
+      ? frontMatter.date.toISOString().slice(0, 10)
+      : typeof frontMatter.date === "string"
+        ? frontMatter.date
+        : undefined,
+})
+const metadata: Metadata = {
+  title: { absolute: `${title}${pathname === "/" ? "" : " | GraphQL"}` },
+  description,
+  keywords: undefined,
+  applicationName: undefined,
+  alternates: canonical ? { canonical } : undefined,
+  openGraph: {
+    url: canonical || pageUrl,
+    siteName: "GraphQL",
+    // Posts are articles; the blog index is not.
+    type:
+      pathname.startsWith("/blog/") && pathname !== "/blog/"
+        ? "article"
+        : "website",
+    images: image ? [new URL(image, SITE_URL).href] : [socialImage],
+  },
+  twitter: { site: "@graphql", card: "summary_large_image" },
+}
+
+const mainClass = "w-full break-words"
+---
+
+<Base variant="docs" metadata={metadata}>
+  <slot name="head" slot="head" />
+  {theme.navbar && (
+    <NavbarIsland pathname={pathname} scope="content" client:paint />
+  )}
+  <div
+    class:list={[
+      "mx-auto flex pb-8 xl:pb-12",
+      theme.layout !== "raw" && "max-w-[90rem]",
+    ]}
+  >
+    <SidebarIsland
+      pathname={pathname}
+      scope="content"
+      toc={toc}
+      asPopover={hideSidebar}
+      includePlaceholder={theme.layout === "default"}
+      client:paint
+    />
+    {showToc ? (
+      <nav
+        class="nextra-toc order-last w-64 shrink-0 max-xl:hidden print:hidden"
+        aria-label="table of contents"
+      >
+        <TableOfContents
+          toc={toc}
+          filePath={filePath}
+          pageTitle={title}
+          client:paint
+        />
+      </nav>
+    ) : (
+      theme.layout !== "full" &&
+      theme.layout !== "raw" && (
+        <nav
+          class="nextra-toc order-last w-64 shrink-0 max-xl:hidden print:hidden"
+          aria-label="table of contents"
+        />
+      )
+    )}
+    <div id="reach-skip-nav"></div>
+    {theme.layout === "raw" ? (
+      <div class={mainClass}>
+        <slot />
+      </div>
+    ) : (
+      <article
+        class:list={[
+          mainClass,
+          "nextra-content min-h-[calc(100vh-var(--nextra-navbar-height))]",
+          theme.layout === "full"
+            ? "pl-[max(env(safe-area-inset-left),1.5rem)] pr-[max(env(safe-area-inset-right),1.5rem)]"
+            : [
+                "flex min-w-0 justify-center pr-[calc(env(safe-area-inset-right)-1.5rem)]",
+                isLearnPage ? "pb-4" : "pb-8",
+                theme.typesetting === "article" &&
+                  "nextra-body-typesetting-article",
+              ],
+        ]}
+      >
+        <Fragment>
+          {theme.layout === "full" ? (
+            <Fragment>
+              <slot name="top" />
+              <slot />
+            </Fragment>
+          ) : (
+            <main
+              class="w-full min-w-0 max-w-6xl px-6 pt-4 md:px-12"
+              data-pagefind-body
+            >
+              {activeType !== "page" && theme.breadcrumb && (
+                <Breadcrumbs activePath={activePath} className="mt-1.5" />
+              )}
+              <slot name="top" />
+              <slot />
+              {updated ? (
+                <div class="mb-8 mt-12 block text-xs text-neu-500 ltr:text-right rtl:text-left">
+                  Last updated on{" "}
+                  <time datetime={updated.toISOString()} data-local-date>
+                    {updated.toLocaleDateString("en-US", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                      timeZone: "UTC",
+                    })}
+                  </time>
+                </div>
+              ) : (
+                <div class="mt-16" />
+              )}
+              <slot name="bottom" />
+              {activeType !== "page" &&
+                theme.pagination &&
+                (isLearnPage ? (
+                  <LearnNavLinkCard
+                    flatDocsDirectories={flatDocsDirectories as never}
+                    currentIndex={activeIndex}
+                    articleNoun="lesson"
+                  />
+                ) : (
+                  <ArrowNavLinks
+                    flatDocsDirectories={flatDocsDirectories as never}
+                    currentIndex={activeIndex}
+                  />
+                ))}
+            </main>
+          )}
+        </Fragment>
+      </article>
+    )}
+  </div>
+  {/* Hydrated for its theme switcher; nothing in it is needed before idle. */}
+  {theme.footer && <Footer client:paint />}
+</Base>
+
+<script>
+  // The date is rendered in UTC at build time; show it in the reader's zone.
+  for (const time of document.querySelectorAll<HTMLTimeElement>(
+    "time[data-local-date]",
+  )) {
+    time.textContent = new Date(time.dateTime).toLocaleDateString("en-US", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    })
+  }
+</script>

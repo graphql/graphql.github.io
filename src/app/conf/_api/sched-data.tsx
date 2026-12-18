@@ -1,8 +1,9 @@
 import { ConferenceYear, SchedSpeaker } from "./sched-types"
 import { mergeSpeaker } from "./sched-client"
 
-const speakersData = require("../../../../scripts/sync-sched/speakers.json")
-const allSpeakers: SchedSpeaker[] = speakersData.speakers
+import speakersData from "../../../../scripts/sync-sched/speakers.json"
+
+const allSpeakers = speakersData.speakers as SchedSpeaker[]
 const equalitySets: string[][] = speakersData.equal || []
 
 export function readSpeakers(year: ConferenceYear): SchedSpeaker[] {

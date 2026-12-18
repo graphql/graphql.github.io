@@ -1,5 +1,5 @@
-import { Metadata } from "next"
-import MDXPage from "./client-mdx"
+import type { Metadata } from "@/lib/metadata"
+import MDXPage from "./index.mdx?react"
 import { Sponsors } from "../sponsors"
 
 export const metadata: Metadata = {
