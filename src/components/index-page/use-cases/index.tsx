@@ -180,6 +180,9 @@ function Stripes() {
         WebkitMaskImage: mask,
         maskPosition: "bottom 150% right 50%",
         WebkitMaskPosition: "bottom 150% right 50%",
+        // The mask file is stored small; draw it at its original size.
+        maskSize: "1421px 1138px",
+        WebkitMaskSize: "1421px 1138px",
         maskRepeat: "no-repeat",
         WebkitMaskRepeat: "no-repeat",
       }}
