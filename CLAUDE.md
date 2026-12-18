@@ -83,6 +83,10 @@ locally, Vercel adapter when `VERCEL` is set).
   slash before a rewrite runs. A rule with `:params`, a rewrite or a header
   rule ends in `{/}?` so that both forms match. A relative link in content
   (`./queries`) is relative to the file, not to the page's URL.
+- The first matching redirect wins. `plugins/redirects.test.ts` fails when a
+  rule can never run; `test/e2e/links.spec.ts` (CI, or `CHECK_LINKS=1` against
+  `pnpm start`) fails on any internal link or redirect that ends on a 404 or a
+  missing anchor.
 - `prebuild` fetches GitHub stats and syncs the landing schema and working
   groups. Cold build needs network.
 - Search is Pagefind, indexed after the build (`postbuild`). In dev it serves
