@@ -137,7 +137,7 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-tailwindcss": "3.18.3",
     "jsdom": "^26.1.0",
-    "prettier": "3.5.3",
+    "prettier": "3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-pkg": "^0.21.0",
     "prettier-plugin-tailwindcss": "^0.7.0",
