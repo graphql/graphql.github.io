@@ -120,6 +120,9 @@ function Stripes({ className }: { className?: string }) {
         WebkitMaskImage: mask,
         maskPosition: "center",
         WebkitMaskPosition: "center",
+        // The mask file is stored small; draw it at its original size.
+        maskSize: "2284px 808px",
+        WebkitMaskSize: "2284px 808px",
         maskRepeat: "no-repeat",
         WebkitMaskRepeat: "no-repeat",
       }}
