@@ -53,4 +53,28 @@ describe(formatDescription.name, () => {
       `<a href="https://example.com" class="custom typography-link" rel="noopener noreferrer" target="_blank">Click here</a>`,
     )
   })
+  it("keeps a closing bracket after a URL out of the link", () => {
+    assert.equal(
+      formatDescription(`The docs (https://graphql.org/learn/schema/) say so.`),
+      `The docs (<a href="https://graphql.org/learn/schema/" target="_blank" rel="noopener noreferrer" class="typography-link">graphql.org/learn/schema/</a>) say so.`,
+    )
+  })
+
+  it("keeps a bracket that belongs to the URL", () => {
+    assert.equal(
+      formatDescription(
+        `See https://en.wikipedia.org/wiki/Graph_(abstract_data_type)`,
+      ),
+      `See <a href="https://en.wikipedia.org/wiki/Graph_(abstract_data_type)" target="_blank" rel="noopener noreferrer" class="typography-link">en.wikipedia.org/wiki/Graph_(abstract_data_type)</a>`,
+    )
+  })
+
+  it("does not wrap the URL of a link whose text spans lines", () => {
+    assert.equal(
+      formatDescription(
+        `<a href="https://example.com/t" target="_blank">Thread\n</a>`,
+      ),
+      `<a href="https://example.com/t" target="_blank" rel="noopener noreferrer" class=" typography-link">Thread\n</a>`,
+    )
+  })
 })
