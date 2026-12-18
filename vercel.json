@@ -223,8 +223,8 @@
       "permanent": true
     },
     {
-      "source": "/docs/videos",
-      "destination": "/community/#videos/",
+      "source": "/docs/videos{/}?",
+      "destination": "/resources/video/",
       "permanent": true
     },
     {

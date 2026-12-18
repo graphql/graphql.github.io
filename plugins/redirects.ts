@@ -31,37 +31,14 @@ export function redirectsFromVercelJson(
   const { redirects = [] } = JSON.parse(readFileSync(path, "utf-8")) as {
     redirects?: VercelRedirect[]
   }
-  // `statusCode: 200` entries are rewrites (proxies); only Vercel serves those.
-  const real = redirects.filter(redirect => redirect.statusCode !== 200)
-  // `{/}?` is how a source says "with or without the trailing slash".
-  const bare = (source: string) =>
-    source.replace(/\{\/\}\?$/, "").replace(/(.)\/$/, "$1")
-
-  const rules = real.map(redirect => {
-    const names: string[] = []
-    const pattern = new RegExp(
-      "^" +
-        bare(redirect.source)
-          .replace(/[.+?^${}[\]\\]/g, "\\$&")
-          // `(a|b)` is already a group; it must not shift the parameters.
-          .replace(/\((?!\?)/g, "(?:")
-          .replace(/\/:(\w+)(\\\+|\*)?/g, (_, name, modifier) => {
-            names.push(name)
-            return modifier === "*"
-              ? "(?:/(.*))?"
-              : modifier
-                ? "/(.+)"
-                : "/([^/]+)"
-          }) +
-        "$",
-    )
-    return { redirect, names, pattern }
-  })
+  const rules = compileRedirects(redirects)
 
   const paths = new Set(
-    real
-      .filter(redirect => !redirect.source.includes(":"))
-      .flatMap(redirect => expandAlternation(bare(redirect.source))),
+    rules
+      .filter(({ redirect }) => !redirect.source.includes(":"))
+      .flatMap(({ redirect }) =>
+        expandAlternation(bareSource(redirect.source)),
+      ),
   )
   if (contentDir) {
     for (const file of readdirSync(contentDir, { recursive: true })) {
@@ -79,29 +56,80 @@ export function redirectsFromVercelJson(
 
   const result: AstroRedirects = {}
   for (const path of paths) {
-    for (const { redirect, names, pattern } of rules) {
-      const match = path.match(pattern)
-      if (!match) continue
-      result[path] = {
-        status: (redirect.statusCode ??
-          (redirect.permanent === false ? 307 : 308)) as 308,
-        destination: names.reduce(
-          (destination, name, index) =>
-            destination.replace(
-              new RegExp(`:${name}[*+]?`),
-              match[index + 1] ?? "",
-            ),
-          redirect.destination,
-        ),
-      }
-      break
+    const match = firstRedirect(rules, path)
+    if (!match) continue
+    result[path] = {
+      status: (match.redirect.statusCode ??
+        (match.redirect.permanent === false ? 307 : 308)) as 308,
+      destination: match.destination,
     }
   }
   return result
 }
 
+export type CompiledRedirect = ReturnType<typeof compileRedirects>[number]
+
+/**
+ * The redirects of `vercel.json` as patterns, in order. `statusCode: 200`
+ * entries are rewrites (proxies), which only Vercel serves, and are left out.
+ */
+export function compileRedirects(redirects: VercelRedirect[]) {
+  return redirects
+    .filter(redirect => redirect.statusCode !== 200)
+    .map(redirect => {
+      const names: string[] = []
+      const pattern = new RegExp(
+        "^" +
+          bareSource(redirect.source)
+            .replace(/[.+?^${}[\]\\]/g, "\\$&")
+            // `(a|b)` is already a group; it must not shift the parameters.
+            .replace(/\((?!\?)/g, "(?:")
+            // `:name(a|b)` limits the parameter to `a` or `b`.
+            .replace(
+              /\/:(\w+)(?:\(\?:([^)]*)\))?(\\\+|\*)?/g,
+              (_, name, choices, modifier) => {
+                names.push(name)
+                return choices
+                  ? `/(${choices})`
+                  : modifier === "*"
+                    ? "(?:/(.*))?"
+                    : modifier
+                      ? "/(.+)"
+                      : "/([^/]+)"
+              },
+            ) +
+          "$",
+      )
+      return { redirect, names, pattern }
+    })
+}
+
+/** The first rule that matches `path` (no trailing slash), as on Vercel. */
+export function firstRedirect(rules: CompiledRedirect[], path: string) {
+  for (const { redirect, names, pattern } of rules) {
+    const match = path.match(pattern)
+    if (!match) continue
+    return {
+      redirect,
+      destination: names.reduce(
+        (destination, name, index) =>
+          destination.replace(
+            new RegExp(`:${name}[*+]?`),
+            match[index + 1] ?? "",
+          ),
+        redirect.destination,
+      ),
+    }
+  }
+}
+
+/** `{/}?` is how a source says "with or without the trailing slash". */
+export function bareSource(source: string) {
+  return source.replace(/\{\/\}\?$/, "").replace(/(.)\/$/, "$1")
+}
+
 /** `/a/(x|y)` → `/a/x`, `/a/y` */
-function expandAlternation(source: string): string[] {
+export function expandAlternation(source: string): string[] {
   const match = source.match(/\(([^()]+)\)/)
   if (!match) return [source]
   return match[1]
