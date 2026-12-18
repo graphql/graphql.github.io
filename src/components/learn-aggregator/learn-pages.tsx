@@ -240,7 +240,7 @@ for (const path in learnPages) {
     page.title = path.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())
   }
 
-  page.href = `/learn/${path}`
+  page.href = `/learn/${path}/`
 
   pagesBySection[page.section].push(page)
 }

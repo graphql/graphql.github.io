@@ -58,6 +58,11 @@
       "permanent": true
     },
     {
+      "source": "/graphql-js/express-graphql{/}?",
+      "destination": "https://graphql-js.org/api-v16/graphql-http",
+      "permanent": true
+    },
+    {
       "source": "/graphql-js/:path*{/}?",
       "destination": "https://graphql-js.org/docs/:path*",
       "permanent": true
@@ -159,11 +164,6 @@
     },
     {
       "source": "/docs/api-reference-express-graphql",
-      "destination": "/graphql-js/graphql-http/",
-      "permanent": true
-    },
-    {
-      "source": "/graphql-js/express-graphql",
       "destination": "/graphql-js/graphql-http/",
       "permanent": true
     },
@@ -663,16 +663,6 @@
       "permanent": true
     },
     {
-      "source": "/community",
-      "destination": "/community/official-channels/",
-      "permanent": true
-    },
-    {
-      "source": "/community/",
-      "destination": "/community/official-channels/",
-      "permanent": true
-    },
-    {
       "source": "/code",
       "destination": "/community/tools-and-libraries/",
       "permanent": true
@@ -688,13 +678,13 @@
       "permanent": true
     },
     {
-      "source": "/conf/speak/",
-      "destination": "/conf/2025#speakers",
+      "source": "/conf/speak{/}?",
+      "destination": "/conf/2026/#speakers",
       "permanent": false
     },
     {
-      "source": "/schedule/",
-      "destination": "/conf/2025/schedule/",
+      "source": "/schedule{/}?",
+      "destination": "/conf/2026/schedule/",
       "permanent": false
     },
     {

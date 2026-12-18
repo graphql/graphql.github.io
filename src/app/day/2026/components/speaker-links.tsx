@@ -39,7 +39,13 @@ export function SpeakerLinks({
       {speakerUrls.map(social => (
         <a
           key={social.url}
-          href={social.url}
+          // Sched lets speakers type "linkedin.com/in/…" or "example.org",
+          // which a browser would resolve against this page.
+          href={
+            /^[a-z][a-z\d+.-]*:/i.test(social.url)
+              ? social.url
+              : `https://${social.url}`
+          }
           target="_blank"
           rel="noreferrer"
           className={clsx(

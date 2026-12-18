@@ -40,7 +40,7 @@ export function RegisterToday({ className }: RegisterTodayProps) {
           <Button href={GET_TICKETS_LINK} className="opacity-55" disabled>
             Sold out
           </Button>
-          <Button variant="secondary" href="#sponsors">
+          <Button variant="secondary" href="/conf/2026/#sponsors">
             Explore sponsorship
           </Button>
         </div>
