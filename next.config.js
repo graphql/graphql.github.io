@@ -179,6 +179,10 @@ const config = {
         source: "/graphql",
         destination: "https://swapi-graphql.netlify.app/graphql",
       },
+      {
+        source: "/wrapped-2026",
+        destination: "/wrapped-2026.html",
+      },
     ]
   },
   typedRoutes: true,
