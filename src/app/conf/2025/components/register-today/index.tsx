@@ -44,7 +44,7 @@ export function RegisterToday({ className }: RegisterTodayProps) {
             disabled
             className="opacity-55"
             variant="secondary"
-            href="#sponsors"
+            href="/conf/2025/#sponsors"
           >
             Sponsor Sales Closed
           </Button>
