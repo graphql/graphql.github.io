@@ -6,5 +6,4 @@ export const blogCategories = [
   "spec",
   "grants",
   "in-the-news",
-  "developer-experience",
 ] as const
