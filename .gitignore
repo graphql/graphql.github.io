@@ -78,4 +78,3 @@ CLAUDE.local.md
 dist/
 .astro/
 .vercel/
-benchmarks/.out/

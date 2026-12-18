@@ -23,7 +23,6 @@
     "dist",
     ".vercel",
     "scripts/sync-landing-schema",
-    "scripts/sync-calendar-events",
-    "benchmarks"
+    "scripts/sync-calendar-events"
   ]
 }

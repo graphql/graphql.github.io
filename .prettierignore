@@ -15,8 +15,6 @@ scripts/**/*.json
 dist/
 .astro/
 .vercel/
-benchmarks/.out/
 
 # local agent worktrees
 .claude/
-benchmarks/results/
