@@ -1,11 +1,11 @@
 "use client"
 
 import type { ComponentPropsWithoutRef } from "react"
-import { Code } from "nextra/components"
+import { Code } from "@/components/docs/code"
 
 import { Pre } from "@/components/pre"
 
-import _CityQuery from "./city-query.mdx"
+import _CityQuery from "./city-query.mdx?react"
 
 // Mirrors the components-map override the landing-page Wires illustration
 // uses for its API-gateway query: render the snippet frameless (no header,

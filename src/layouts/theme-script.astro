@@ -1,0 +1,33 @@
+---
+/**
+ * Applies the saved (or system) colour scheme before first paint. Runtime
+ * half: `src/lib/theme.ts`.
+ */
+interface Props {
+  /** Also flag macOS on `<html>` (`.mac`), for keyboard shortcut hints. */
+  detectMac?: boolean
+}
+
+const { detectMac = false } = Astro.props
+---
+
+<script is:inline define:vars={{ detectMac }}>
+  ;(() => {
+    const root = document.documentElement
+    let theme = "system"
+    try {
+      theme = localStorage.getItem("theme") || "system"
+    } catch {}
+    const resolved =
+      theme === "light" || theme === "dark"
+        ? theme
+        : window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light"
+    root.classList.remove("light", "dark")
+    root.classList.add(resolved)
+    root.style.colorScheme = resolved
+    if (detectMac && navigator.platform.includes("Mac"))
+      root.classList.add("mac")
+  })()
+</script>

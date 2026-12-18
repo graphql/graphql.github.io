@@ -2,11 +2,19 @@ import { clsx } from "clsx"
 
 import { ImageLoaded } from "../image-loaded"
 
-import { TicketPeriods } from "./ticket-periods"
-
 import blurBean from "./blur-bean.webp"
 
-export function GetYourTicket({ className }: { className?: string }) {
+export function GetYourTicket({
+  className,
+  children,
+}: {
+  className?: string
+  /**
+   * `<TicketPeriods client:visible />`. It depends on the current date, so
+   * the route hydrates it.
+   */
+  children: React.ReactNode
+}) {
   return (
     <section
       className={clsx(
@@ -26,7 +34,7 @@ export function GetYourTicket({ className }: { className?: string }) {
         </header>
 
         <div className="mt-6 grid gap-px backdrop-blur-[6px] md:mt-10 md:grid-cols-3">
-          <TicketPeriods />
+          {children}
         </div>
       </div>
     </section>

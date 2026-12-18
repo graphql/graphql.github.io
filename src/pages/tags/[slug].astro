@@ -1,0 +1,21 @@
+---
+/** Blog posts carrying one tag: `/tags/<tag>/`. */
+import BlogIndex from "@/components/blog-page/blog-index.astro"
+import DocsLayout from "@/layouts/docs-layout.astro"
+import { getBlogTags } from "@/lib/blog"
+
+export function getStaticPaths() {
+  return Object.keys(getBlogTags()).map(slug => ({ params: { slug } }))
+}
+
+const { slug } = Astro.params
+---
+
+<DocsLayout
+  title={`Posts Tagged with “${slug}”`}
+  frontMatter={{}}
+  filePath="src/pages/tags/[slug].astro"
+  theme={{ layout: "raw" }}
+>
+  <BlogIndex tag={slug} />
+</DocsLayout>

@@ -1,32 +1,23 @@
 import { readFileSync } from "node:fs"
-import { join } from "node:path"
-import { ImageResponse } from "next/og"
-import type { StaticImageData } from "next/image"
+import { ImageResponse } from "@/lib/image-response"
+import type { StaticImageData } from "@/lib/image"
 
 import { loadFontsForOG } from "@/app/fonts/og/load-fonts-for-og"
 
 import type { DayEvent } from "../../day-events"
+import { size } from "../../social-image"
 import type { EventSession } from "../event-schedule-section"
 import { colors, fonts } from "@/components/og-image/styles"
 import { DayOpengraphImageHeader } from "./day-opengraph-image-header"
 
-export const contentType = "image/png"
-export const size = {
-  width: 1200,
-  height: 630,
-}
-
 /**
- * Satori needs the image bytes. Imported images point at the copy Next emits
- * to `.next/static/media`, which exists when OG images are prerendered.
+ * Satori needs the image bytes. On the server an imported image also carries
+ * the path of its source file (`fsPath`, which Astro leaves out of its types).
  */
 function avatarDataUri(avatar: StaticImageData) {
-  const file = join(
-    process.cwd(),
-    ".next",
-    avatar.src.replace(/^\/_next\//, ""),
-  )
-  const type = avatar.src.endsWith(".png") ? "png" : "jpeg"
+  const file = (avatar as StaticImageData & { fsPath?: string }).fsPath
+  if (!file) throw new Error(`No source file for image ${avatar.src}`)
+  const type = file.endsWith(".png") ? "png" : "jpeg"
   return `data:image/${type};base64,${readFileSync(file).toString("base64")}`
 }
 

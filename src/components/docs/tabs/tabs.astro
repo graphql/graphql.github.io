@@ -1,0 +1,173 @@
+---
+/**
+ * Tabs for content pages. Same markup, classes and keyboard behaviour as the
+ * Nextra component the content was written for, as a custom element instead
+ * of a hydrated React tree.
+ *
+ *   <Tabs items={["npm", "pnpm"]}>
+ *     <Tabs.Tab>…</Tabs.Tab>
+ *     <Tabs.Tab>…</Tabs.Tab>
+ *   </Tabs>
+ *
+ * `storageKey` remembers the choice and keeps every tab group that shares the
+ * key in sync (used for the package manager switcher).
+ */
+interface Props {
+  items: (string | { label: string; disabled?: boolean })[]
+  storageKey?: string
+  defaultIndex?: number
+}
+
+const { items, storageKey, defaultIndex = 0 } = Astro.props
+
+const base =
+  "_whitespace-nowrap _rounded-t _p-2 _font-medium _leading-5 _transition-colors _-mb-0.5 _select-none _border-b-2 focus-visible:nextra-focusable focus-visible:_ring-inset"
+const selected = "_outline-none _border-current _text-primary-600"
+const unselected =
+  "_border-transparent _text-gray-600 dark:_text-gray-200 hover:border-gray-200 hover:text-black dark:hover:border-neutral-800 dark:hover:text-white"
+const disabled =
+  "_border-transparent _text-gray-400 dark:_text-neutral-600 _pointer-events-none"
+---
+
+<gql-tabs
+  class="block"
+  data-storage-key={storageKey}
+  data-default-index={defaultIndex}
+  data-selected-class={selected}
+  data-unselected-class={unselected}
+>
+  <div
+    class="nextra-scrollbar _overflow-x-auto _overscroll-x-contain _overflow-y-hidden _mt-4 _flex _w-full _gap-2 _border-b _border-gray-200 _pb-px dark:_border-neutral-800 nextra-focus"
+    role="tablist"
+    aria-orientation="horizontal"
+  >
+    {items.map((item, index) => {
+      const label = typeof item === "string" ? item : item.label
+      const isDisabled = typeof item === "object" && item.disabled
+      const isSelected = index === defaultIndex
+      return (
+        <button
+          class:list={[
+            base,
+            isDisabled ? disabled : isSelected ? selected : unselected,
+          ]}
+          role="tab"
+          type="button"
+          aria-selected={isSelected ? "true" : "false"}
+          tabindex={isSelected ? 0 : -1}
+          disabled={isDisabled}
+        >
+          {label}
+        </button>
+      )
+    })}
+  </div>
+  <div class="gql-tab-panels">
+    <slot />
+  </div>
+</gql-tabs>
+
+<style is:global>
+  /* Before the element upgrades, show the default panel only. */
+  gql-tabs:not([data-ready])
+    > .gql-tab-panels
+    > [role="tabpanel"]:not(:first-child),
+  gql-tabs[data-ready]
+    > .gql-tab-panels
+    > [role="tabpanel"]:not([data-selected]) {
+    display: none;
+  }
+</style>
+
+<script>
+  class GqlTabs extends HTMLElement {
+    tabs: HTMLButtonElement[] = []
+    panels: HTMLElement[] = []
+
+    connectedCallback() {
+      this.tabs = [
+        ...this.querySelectorAll<HTMLButtonElement>(
+          ':scope > [role="tablist"] > [role="tab"]',
+        ),
+      ]
+      this.panels = [
+        ...this.querySelectorAll<HTMLElement>(
+          ':scope > .gql-tab-panels > [role="tabpanel"]',
+        ),
+      ]
+      const key = this.dataset.storageKey
+      let index = Number(this.dataset.defaultIndex) || 0
+      if (key) {
+        const stored = Number(localStorage.getItem(key))
+        if (!Number.isNaN(stored)) index = stored
+        window.addEventListener("storage", this.onStorage)
+      }
+      this.select(index)
+      this.dataset.ready = ""
+
+      this.tabs.forEach((tab, tabIndex) => {
+        tab.addEventListener("click", () => this.change(tabIndex))
+        tab.addEventListener("keydown", event => {
+          const step =
+            event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0
+          let next = tabIndex
+          if (step) {
+            do {
+              next = (next + step + this.tabs.length) % this.tabs.length
+            } while (this.tabs[next].disabled && next !== tabIndex)
+          } else if (event.key === "Home") {
+            next = 0
+          } else if (event.key === "End") {
+            next = this.tabs.length - 1
+          } else {
+            return
+          }
+          event.preventDefault()
+          this.change(next)
+          this.tabs[next].focus()
+        })
+      })
+    }
+
+    disconnectedCallback() {
+      window.removeEventListener("storage", this.onStorage)
+    }
+
+    onStorage = (event: StorageEvent) => {
+      if (event.key === this.dataset.storageKey) {
+        this.select(Number(event.newValue))
+      }
+    }
+
+    change(index: number) {
+      const key = this.dataset.storageKey
+      if (key) {
+        const newValue = String(index)
+        localStorage.setItem(key, newValue)
+        // Same-window listeners do not get native storage events.
+        window.dispatchEvent(new StorageEvent("storage", { key, newValue }))
+        return
+      }
+      this.select(index)
+    }
+
+    select(index: number) {
+      if (!this.tabs[index] || this.tabs[index].disabled) index = 0
+      const selected = (this.dataset.selectedClass || "").split(" ")
+      const unselected = (this.dataset.unselectedClass || "").split(" ")
+      this.tabs.forEach((tab, tabIndex) => {
+        const isSelected = tabIndex === index
+        tab.setAttribute("aria-selected", String(isSelected))
+        tab.tabIndex = isSelected ? 0 : -1
+        if (tab.disabled) return
+        tab.classList.remove(...(isSelected ? unselected : selected))
+        tab.classList.add(...(isSelected ? selected : unselected))
+      })
+      this.panels.forEach((panel, panelIndex) => {
+        panel.toggleAttribute("data-selected", panelIndex === index)
+      })
+    }
+  }
+
+  customElements.define("gql-tabs", GqlTabs)
+</script>

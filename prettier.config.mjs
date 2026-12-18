@@ -18,6 +18,10 @@ export default {
       options: { parser: "html" },
     },
     {
+      files: "*.astro",
+      options: { parser: "astro" },
+    },
+    {
       files: "*.mdx",
       options: {
         proseWrap: "always",
@@ -29,6 +33,7 @@ export default {
   // We need the absolute paths here to ensure classes format the same across CI and editors.
   plugins: [
     import.meta.resolve("prettier-plugin-pkg").replace("file://", ""),
+    import.meta.resolve("prettier-plugin-astro").replace("file://", ""),
     import.meta.resolve("prettier-plugin-tailwindcss").replace("file://", ""),
   ],
   tailwindConfig: resolve(__dirname, "./tailwind.config.ts"),

@@ -2,6 +2,9 @@ import { test, expect, type Locator } from "@playwright/test"
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/community/events")
+  // The filters and the map become interactive once the page has painted
+  // (`client:paint`); an island drops its `ssr` attribute when it has.
+  await expect(page.locator("astro-island[client='paint'][ssr]")).toHaveCount(0)
 })
 
 test("Zurich meetup link works", async ({ page }) => {

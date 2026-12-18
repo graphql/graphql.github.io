@@ -1,5 +1,8 @@
 import { defineConfig, devices } from "@playwright/test"
 
+const PORT = process.env.PORT || "4321"
+const BASE_URL = `http://127.0.0.1:${PORT}`
+
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
@@ -12,7 +15,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: process.env.CI ? [["github"], ["html"]] : "list",
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: BASE_URL,
     trace: "retain-on-first-failure",
     screenshot: "only-on-failure",
   },
@@ -36,7 +39,8 @@ export default defineConfig({
 
   webServer: {
     command: process.env.CI ? "pnpm start" : "pnpm dev",
-    url: "http://localhost:3000",
+    url: BASE_URL,
     reuseExistingServer: !process.env.CI,
+    env: { HOST: "127.0.0.1", PORT },
   },
 })

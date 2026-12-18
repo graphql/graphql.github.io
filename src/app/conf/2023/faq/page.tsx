@@ -1,7 +1,7 @@
-import FAQ from "./client-mdx"
+import FAQ from "./faq.mdx?react"
 import { Sponsors } from "../../_components/sponsors"
 
-import { Metadata } from "next"
+import type { Metadata } from "@/lib/metadata"
 
 export const metadata: Metadata = {
   title: "FAQ Frequently Asked Questions",

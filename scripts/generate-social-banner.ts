@@ -4,7 +4,7 @@
  * Generates social banners (announcement, one per speaker, CFP) for a
  * virtual meetup from a YAML manifest, and adds the event to
  * src/app/(main)/community/events/events.ts. Expects a dev/prod server to
- * already be running on $URL (default http://localhost:3000) — invoke
+ * already be running on $URL (default http://localhost:4321) — invoke
  * after `pnpm dev` is up, same convention as `pnpm conference-kit`.
  *
  * Usage: pnpm generate:social-banner path/to/meetup.yaml
@@ -41,7 +41,7 @@ interface MeetupManifest {
   }>
 }
 
-const BASE_URL = process.env.URL ?? "http://localhost:3000"
+const BASE_URL = process.env.URL ?? "http://localhost:4321"
 const OUTPUT_DIR = resolve(process.cwd(), "social-banners")
 const EVENTS_FILE = resolve(
   process.cwd(),

@@ -1,0 +1,99 @@
+---
+import { Button } from "@/app/conf/_design-system/button"
+import { BecomeASponsor } from "@/app/conf/2026/components/become-a-sponsor"
+import { CallForProposals } from "@/app/conf/2026/components/call-for-proposals"
+import { CtaCardSection } from "@/app/conf/2026/components/cta-card-section"
+import { GalleryStrip } from "@/app/conf/2026/components/gallery-strip"
+import { GraphQLFoundationCard } from "@/app/conf/2026/components/graphql-foundation-card"
+import { Hero, HeroDateAndLocation } from "@/app/conf/2026/components/hero"
+import { HeroImage } from "@/app/conf/2026/components/hero/hero-image"
+import { MarqueeRows } from "@/app/conf/2026/components/marquee-rows"
+import { RegisterToday } from "@/app/conf/2026/components/register-today"
+import { Sponsors } from "@/app/conf/2026/components/sponsors"
+import { Testimonials } from "@/app/conf/2026/components/testimonials"
+import { Venue } from "@/app/conf/2026/components/venue"
+import Layout from "@/app/conf/2026/layout.astro"
+import { GALLERY_LINK, GET_TICKETS_LINK } from "@/app/conf/2026/links"
+import { HERO_MARQUEE_ITEMS } from "@/app/conf/2026/utils"
+import type { Metadata } from "@/lib/metadata"
+
+const metadata: Metadata = {
+  // The site-wide title template: the conference one is for the pages below
+  // this one.
+  title: { absolute: "GraphQLConf 2026 — May 19-20 + WG Day May 21 | GraphQL" },
+}
+---
+
+<Layout metadata={metadata}>
+  <main class="gql-all-anchors-focusable">
+    <div class="bg-amber-100 px-4 py-3 text-center text-sm font-semibold text-amber-900">
+      Important Update: GraphQLConf is changing venues from Meta&#39;s Fremont
+      Campus to the nearby DoubleTree Hotel.
+    </div>
+    <Hero year="2026">
+      <HeroImage slot="bottom" />
+      <HeroDateAndLocation />
+      <div class="flex flex-wrap gap-x-4 gap-y-2 max-xs:*:w-full sm:gap-x-6">
+        <Button variant="tertiary" href={GALLERY_LINK}>
+          Community-sourced Event Photos
+        </Button>
+      </div>
+    </Hero>
+    <div class="gql-container gql-conf-navbar-strip text-neu-900 before:bg-white/40 before:dark:bg-blk/30">
+      {/* Hydrated (here and below): the rows scroll and can be dragged. */}
+      <MarqueeRows
+        client:visible
+        variant="primary"
+        className="pt-4 max-sm:pb-1 sm:pt-6 md:space-y-2 md:pt-12 xl:pt-16"
+        items={HERO_MARQUEE_ITEMS}
+      />
+      <RegisterToday className="md:mb-8 md:mt-16" />
+      {/* Hydrated: tabs, and a button that changes once the CFP has closed
+           (which is why it is not `client:visible`). */}
+      <CallForProposals client:paint />
+    </div>
+    <div class="gql-conf-navbar-strip text-neu-900 before:bg-white/50 before:dark:bg-blk/30">
+      <div class="gql-container">
+        <Sponsors heading="Sponsors" />
+      </div>
+      <BecomeASponsor />
+      <div class="gql-container">
+        <MarqueeRows
+          client:visible
+          variant="secondary"
+          items={[
+            ["FREMONT", "MAY 2026", "TWO DAYS"],
+            ["TWO DAYS", "CALIFORNIA", "GRAPHQL COMMUNITY"],
+            ["CALIFORNIA", "10 YEARS OF GRAPHQL", "19-20 MAY", "FREMONT"],
+          ]}
+          className="my-8 xl:mb-16 xl:mt-10 2xl:mb-24"
+        />
+        {/* Hydrated: opening one accordion item closes the others. */}
+        <Venue client:visible />
+        {/* Hydrated: year buttons and the draggable photo strip. */}
+        <GalleryStrip client:visible />
+        <Testimonials />
+        <GraphQLFoundationCard />
+        <CtaCardSection
+          title="Get your ticket"
+          description="Join two transformative days of expert insights and innovation to shape the next decade of APIs!"
+        >
+          <Button
+            variant="primary"
+            href={GET_TICKETS_LINK}
+            disabled
+            className="opacity-55"
+          >
+            Sold Out
+          </Button>
+        </CtaCardSection>
+        <MarqueeRows
+          client:visible
+          variant="secondary"
+          items={HERO_MARQUEE_ITEMS}
+          className="my-8 xl:my-16"
+        />
+      </div>
+    </div>
+  </main>
+</Layout>

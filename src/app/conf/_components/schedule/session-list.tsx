@@ -5,7 +5,7 @@ import { ComponentProps, ReactElement, useEffect, useState } from "react"
 import { Filters } from "./filters"
 import { SchedSpeaker, ScheduleSession } from "../../2023/types"
 import { clsx } from "clsx"
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 
 export interface ConcurrentSessions {
   [date: string]: ScheduleSession[]

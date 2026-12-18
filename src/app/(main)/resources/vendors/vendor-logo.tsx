@@ -8,7 +8,7 @@ import WundergraphMark from "public/img/vendors/wundergraph.svg?svgr"
 
 import { ApolloIcon, ChillicreamIcon, GraphileIcon } from "@/icons"
 
-type LogoComponent = ({ className }: { className?: string }) => React.ReactNode
+type LogoComponent = React.FC<{ className?: string }>
 
 const iconLogos: Record<string, LogoComponent> = {
   apollo: ApolloIcon,

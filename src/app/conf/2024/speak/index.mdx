@@ -27,6 +27,17 @@ export const isExpired = new Date() > new Date("2024/05/22 12:00")
 
 Click through the tabs on this page to access the information.
 
+{/* The headings below, as Nextra used to provide them to the page. */}
+
+export const toc = [
+  { value: "Dates to Remember", id: "dates-to-remember" },
+  { value: "Suggested Topics", id: "suggested-topics" },
+  { value: "Submission Types", id: "submission-types" },
+  { value: "Important Notes", id: "important-notes" },
+  { value: "Prepare to Submit", id: "prepare-to-submit" },
+  { value: "Code of Conduct", id: "code-of-conduct" },
+]
+
 <div className="mt-6 grid grid-cols-2 gap-x-4">
   {toc.map(({ value, id }) => (
     <a key={id} href={`#${id}`}>

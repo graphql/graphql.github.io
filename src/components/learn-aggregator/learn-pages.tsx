@@ -1,4 +1,30 @@
-import meta from "../../pages/learn/_meta"
+import meta from "../../content/learn/_meta"
+import computerUrl from "./assets/computer.svg?url"
+import hierarchyUrl from "./assets/hierarchy.svg?url"
+import searchUrl from "./assets/search.svg?url"
+import dnaUrl from "./assets/dna.svg?url"
+import syncSquareUrl from "./assets/sync-square.svg?url"
+import checkboxUrl from "./assets/checkbox.svg?url"
+import cogDoubleUrl from "./assets/cog-double.svg?url"
+import navLeftCircleUrl from "./assets/nav-left-circle.svg?url"
+import zoomPageUrl from "./assets/zoom-page.svg?url"
+import keyboardUrl from "./assets/keyboard.svg?url"
+import shareUrl from "./assets/share.svg?url"
+import globeUrl from "./assets/globe.svg?url"
+import noteUrl from "./assets/note.svg?url"
+import keyUrl from "./assets/key.svg?url"
+import layerUrl from "./assets/layer.svg?url"
+import solveUrl from "./assets/solve.svg?url"
+import constructionUrl from "./assets/construction.svg?url"
+import productCheckUrl from "./assets/product-check.svg?url"
+import booksUrl from "./assets/books.svg?url"
+import startupUrl from "./assets/startup.svg?url"
+import safeUrl from "./assets/safe.svg?url"
+import circuitUrl from "./assets/circuit.svg?url"
+import penUrl from "./assets/pen.svg?url"
+import handshakeUrl from "./assets/handshake.svg?url"
+import wrenchUrl from "./assets/wrench.svg?url"
+import mountainUrl from "./assets/mountain.svg?url"
 
 export type LearnPagePath = Exclude<keyof typeof meta, `-- ${string}` | "index">
 
@@ -17,176 +43,176 @@ const _items: Record<
   introduction: {
     description:
       "Get a high-level overview of GraphQL and how it enables flexible, versionless APIs powered by a strong type system.",
-    icon: new URL("./assets/computer.svg", import.meta.url).href,
+    icon: computerUrl,
     section: "getting-started",
   },
   schema: {
     description:
       "Learn how GraphQL’s schema language defines the shape of your data using types.",
-    icon: new URL("./assets/hierarchy.svg", import.meta.url).href,
+    icon: hierarchyUrl,
     section: "getting-started",
   },
   queries: {
     description:
       "Understand how to structure GraphQL queries to request exactly the data you need — including fields, variables and fragments.",
-    icon: new URL("./assets/search.svg", import.meta.url).href,
+    icon: searchUrl,
     section: "getting-started",
   },
   mutations: {
     description:
       "Explore how to modify data with mutations, including how to update and remove records through your schema.",
-    icon: new URL("./assets/dna.svg", import.meta.url).href,
+    icon: dnaUrl,
     section: "getting-started",
   },
   subscriptions: {
     description:
       "Discover how GraphQL supports real-time data with subscriptions and how to use them effectively at scale.",
-    icon: new URL("./assets/sync-square.svg", import.meta.url).href,
+    icon: syncSquareUrl,
     section: "getting-started",
   },
   validation: {
     description:
       "See how GraphQL ensures query correctness through validation rules and how common errors are detected early.",
-    icon: new URL("./assets/checkbox.svg", import.meta.url).href,
+    icon: checkboxUrl,
     section: "getting-started",
   },
   execution: {
     description:
       "Learn how resolvers power GraphQL execution and how the server processes and returns data for each query.",
-    icon: new URL("./assets/cog-double.svg", import.meta.url).href,
+    icon: cogDoubleUrl,
     section: "getting-started",
   },
   response: {
     description:
       "Explore how GraphQL structures its responses, including data, errors and extensions for custom metadata.",
-    icon: new URL("./assets/nav-left-circle.svg", import.meta.url).href,
+    icon: navLeftCircleUrl,
     section: "getting-started",
   },
   introspection: {
     description:
       "Use introspection to explore the schema itself — a powerful way to inspect types and fields dynamically.",
-    icon: new URL("./assets/zoom-page.svg", import.meta.url).href,
+    icon: zoomPageUrl,
     section: "getting-started",
   },
   // ---
   "best-practices": {
     description:
       "Understand the context behind the GraphQL Best Practices lessons.",
-    icon: new URL("./assets/keyboard.svg", import.meta.url).href,
+    icon: keyboardUrl,
     section: "best-practices",
   },
   "thinking-in-graphs": {
     description:
       "Learn how to shift your mindset from RESTful endpoints to graph-based thinking, aligning your schema with business logic and legacy systems.",
-    icon: new URL("./assets/share.svg", import.meta.url).href,
+    icon: shareUrl,
     section: "best-practices",
   },
   "serving-over-http": {
     description:
       "Explore how GraphQL operates over HTTP, including methods, headers, status codes and API endpoint design.",
-    icon: new URL("./assets/globe.svg", import.meta.url).href,
+    icon: globeUrl,
     section: "best-practices",
   },
   "file-uploads": {
     description:
       "Handle file uploads in GraphQL by wrapping them as mutations. Learn the recommended approach for integrating file handling into your API.",
-    icon: new URL("./assets/note.svg", import.meta.url).href,
+    icon: noteUrl,
     section: "best-practices",
   },
   authorization: {
     description:
       "Understand how to secure your GraphQL APIs with type- and field-level authorization patterns.",
-    icon: new URL("./assets/key.svg", import.meta.url).href,
+    icon: keyUrl,
     section: "best-practices",
   },
   pagination: {
     description:
       "Discover different pagination strategies in GraphQL, from simple slicing to fully connected edges and nodes.",
-    icon: new URL("./assets/layer.svg", import.meta.url).href,
+    icon: layerUrl,
     section: "best-practices",
   },
   "schema-design": {
     description:
       "Learn how to design clear, adaptable schemas — including versioning and thoughtful use of nullability.",
-    icon: new URL("./assets/solve.svg", import.meta.url).href,
+    icon: solveUrl,
     section: "best-practices",
   },
   "error-handling": {
     description:
       "Compare top-level errors and errors-as-data, and learn when to use each approach for exceptional versus expected failures.",
-    icon: new URL("./assets/construction.svg", import.meta.url).href,
+    icon: constructionUrl,
     section: "best-practices",
   },
   "global-object-identification": {
     description:
       "Use globally unique IDs and the Node interface to enable caching, refetching, and efficient schema traversal.",
-    icon: new URL("./assets/product-check.svg", import.meta.url).href,
+    icon: productCheckUrl,
     section: "best-practices",
   },
   caching: {
     description:
       "Explore caching techniques and ID strategies that make client-side performance and object reuse more effective.",
-    icon: new URL("./assets/books.svg", import.meta.url).href,
+    icon: booksUrl,
     section: "best-practices",
   },
   performance: {
     description:
       "Get practical tips for improving GraphQL performance — from preventing N+1 problems to monitoring and compression.",
-    icon: new URL("./assets/startup.svg", import.meta.url).href,
+    icon: startupUrl,
     section: "best-practices",
   },
   security: {
     description:
       "Protect your GraphQL API with best practices for query limits, input validation, introspection control and more.",
-    icon: new URL("./assets/safe.svg", import.meta.url).href,
+    icon: safeUrl,
     section: "best-practices",
   },
   federation: {
     description:
       "Learn how GraphQL federation enables modular, scalable APIs by composing services into a unified schema.",
-    icon: new URL("./assets/circuit.svg", import.meta.url).href,
+    icon: circuitUrl,
     section: "best-practices",
   },
   "robust-applications": {
     description:
       "Build applications that gracefully handle schema evolution — unknown enum values, new union members, and nullable fields.",
-    icon: new URL("./assets/product-check.svg", import.meta.url).href,
+    icon: productCheckUrl,
     section: "best-practices",
   },
   "debug-errors": {
     description:
       "Learn about common 'graphql-http' errors and how to debug them.",
-    icon: new URL("./assets/construction.svg", import.meta.url).href,
+    icon: constructionUrl,
     section: "best-practices",
   },
   "naming-design": {
     description:
       "Learn how to establish naming conventions and design standards for your GraphQL schema.",
-    icon: new URL("./assets/pen.svg", import.meta.url).href,
+    icon: penUrl,
     section: "best-practices",
   },
   "governance-ownership": {
     description:
       "Explore different models for schema ownership and governance, including centralized, federated and hybrid approaches.",
-    icon: new URL("./assets/handshake.svg", import.meta.url).href,
+    icon: handshakeUrl,
     section: "schema-governance",
   },
   "governance-tooling": {
     description:
       "Learn about schema governance and best practices for managing your GraphQL schema.",
-    icon: new URL("./assets/wrench.svg", import.meta.url).href,
+    icon: wrenchUrl,
     section: "schema-governance",
   },
   "schema-review": {
     description:
       "Establish review processes and automated validation to keep your GraphQL schema consistent, safe, and easy to evolve.",
-    icon: new URL("./assets/checkbox.svg", import.meta.url).href,
+    icon: checkboxUrl,
     section: "schema-governance",
   },
   "governance-versioning": {
     description:
       "Learn how to manage schema changes and versioning in GraphQL, ensuring smooth evolution of your API.",
-    icon: new URL("./assets/mountain.svg", import.meta.url).href,
+    icon: mountainUrl,
     section: "schema-governance",
   },
 }

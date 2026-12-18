@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata } from "@/lib/metadata"
 
 export const SITE_URL = "https://graphql.org"
 

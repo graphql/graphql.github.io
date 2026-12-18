@@ -1,6 +1,3 @@
-import "server-only"
-
-// @ts-expect-error - we already have it in transitive deps and I want to avoid having a duplicate
 import { compile, run } from "@mdx-js/mdx"
 import * as runtime from "react/jsx-runtime"
 import { Root, Element } from "hast"
@@ -23,13 +20,9 @@ export async function ServerComponentMarkdown({
   markdown: string
   extractToc?: boolean
   render?: (props: {
-    mdx: ({
-      components,
-    }: {
-      components?: MdxComponents
-    }) => React.AwaitedReactNode
+    mdx: ({ components }: { components?: MdxComponents }) => React.ReactNode
     data: { toc: TableOfContents }
-  }) => React.AwaitedReactNode
+  }) => React.ReactNode
 }) {
   try {
     const rehypePlugins = extractToc ? [rehypeExtractTableOfContents] : []
@@ -46,7 +39,7 @@ export async function ServerComponentMarkdown({
       baseUrl: import.meta.url,
     })
 
-    return render({ data: vfile.data, mdx })
+    return render({ data: vfile.data as { toc: TableOfContents }, mdx })
   } catch (error) {
     console.error(error)
     if (process.env.NODE_ENV === "production") throw error

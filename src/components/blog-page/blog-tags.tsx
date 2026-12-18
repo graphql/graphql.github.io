@@ -1,4 +1,4 @@
-import NextLink from "next/link"
+import NextLink from "@/lib/link"
 
 import { Tag } from "@/app/conf/_design-system/tag"
 

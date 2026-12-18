@@ -7,8 +7,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { Buffer } from "buffer"
-
 import { makeExecutableSchema } from "@graphql-tools/schema"
 
 const typeDefs = /* GraphQL */ `
@@ -361,11 +359,11 @@ function getStarship(id) {
 }
 
 function toCursor(str) {
-  return Buffer("cursor" + str).toString("base64")
+  return btoa("cursor" + str)
 }
 
 function fromCursor(str) {
-  return Buffer.from(str, "base64").toString().slice(6)
+  return atob(str).slice(6)
 }
 
 const resolvers = {

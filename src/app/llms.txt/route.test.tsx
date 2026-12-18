@@ -4,12 +4,10 @@ import { describe, it } from "node:test"
 import { pagesBySection } from "@/components/learn-aggregator/learn-pages"
 
 import { renderLlmsTxt } from "./render-llms-txt"
-import { dynamic, GET } from "./route"
+import { GET } from "./route"
 
 describe("llms.txt", () => {
   it("is generated as a static plain-text response", async () => {
-    assert.strictEqual(dynamic, "force-static")
-
     const response = GET()
 
     assert.strictEqual(response.status, 200)

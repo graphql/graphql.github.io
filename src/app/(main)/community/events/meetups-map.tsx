@@ -7,7 +7,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react"
-import { useTheme } from "next-themes"
+import { useTheme } from "@/lib/theme"
 
 import { meetups } from "@/components/meetups"
 
@@ -16,10 +16,11 @@ import { MapTooltip } from "./map/map-tooltip"
 import { MapSkeleton } from "./map-skeleton"
 import { MeetupsList } from "./meetups-list"
 import { asRgbString, MAP_COLORS, MapColors } from "./map/map-colors"
+import landMaskUrl from "./map/land-mask.png?url"
 
 const CELL_SIZE = 8
 const SQUARE_SIZE = 6
-const LAND_MASK_URL = new URL("./map/land-mask.png", import.meta.url).toString()
+const LAND_MASK_URL = landMaskUrl
 const ASPECT_RATIO = 1.65
 
 type ThemeVariant = keyof typeof MAP_COLORS
@@ -34,7 +35,7 @@ type MapStatus = "loading" | "ready" | "error"
 
 export function MeetupsMap() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const handleRef = useRef<MapHandle>()
+  const handleRef = useRef<MapHandle | undefined>(undefined)
   const { resolvedTheme } = useTheme()
   const [activeMeetupIds, setActiveMeetupIds] = useState<string[]>([])
   const activeMeetupId = activeMeetupIds[0] ?? null
@@ -110,6 +111,9 @@ export function MeetupsMap() {
           return
         }
         handleRef.current = engine
+        // The theme is unknown during hydration and resolves while the
+        // engine boots, so the colors it started with can be stale.
+        engine.setThemeColors(initialThemeRef.current)
         setStatus("ready")
         setErrorMessage(null)
       } catch (error) {
