@@ -145,7 +145,7 @@
     "remark-lint-heading-increment": "3.1.2",
     "tsx": "^4.19.4",
     "typescript": "^5.9.2",
-    "vite": "8.4.0",
+    "vite": "8.4.4",
     "vite-plugin-svgr": "5.2.0",
     "yaml": "^2.9.0"
   },
