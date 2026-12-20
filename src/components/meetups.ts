@@ -80,19 +80,6 @@ export const meetups = [
   },
   {
     node: {
-      id: "delhi",
-      name: "GraphQL Delhi",
-      latitude: 28.7,
-      longitude: 77.1,
-      city: "Delhi",
-      state: "",
-      country: "India",
-      link: "https://guild.host/graphql-delhi",
-      official: true,
-    },
-  },
-  {
-    node: {
       id: "hyderabad",
       name: "GraphQL Hyderabad",
       latitude: 17.41,
@@ -114,7 +101,7 @@ export const meetups = [
       state: "",
       country: "India",
       link: "https://guild.host/graphql-kerala",
-      official: false,
+      official: true,
     },
   },
   {
@@ -127,19 +114,6 @@ export const meetups = [
       state: "",
       country: "UK",
       link: "https://guild.host/london-graphql",
-      official: true,
-    },
-  },
-  {
-    node: {
-      id: "lucknow",
-      name: "GraphQL Lucknow",
-      latitude: 26.84,
-      longitude: 80.94,
-      city: "Lucknow",
-      state: "",
-      country: "India ",
-      link: "https://guild.host/graphql-lucknow",
       official: true,
     },
   },
@@ -192,6 +166,19 @@ export const meetups = [
       state: "",
       country: "France",
       link: "https://www.meetup.com/fr-FR/parisgraphql/",
+      official: true,
+    },
+  },
+  {
+    node: {
+      id: "peshawar",
+      name: "GraphQL Peshawar",
+      latitude: 34,
+      longitude: 71.57,
+      city: "Peshawar",
+      state: "",
+      country: "Pakistan",
+      link: "https://guild.host/graphql-peshawar",
       official: true,
     },
   },
