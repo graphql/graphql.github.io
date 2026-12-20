@@ -142,8 +142,10 @@ export default defineConfig({
     clientPaint(),
     mdx({ processor: markdownProcessor, syntaxHighlight: false }),
     sitemap({
-      // Tools for people working on the site, on preview deployments only.
-      filter: page => !/\/(workroom|resources\/internal)\/$/.test(page),
+      // Tools for people working on the site, on preview deployments only,
+      // and the standalone Wrapped story.
+      filter: page =>
+        !/\/(workroom|resources\/internal|wrapped-2026)\/$/.test(page),
       // A last segment with a dot in it (`/speakers/jane.doe/`) reads as a
       // file name: Vercel serves that page without the slash and redirects
       // the other form, as Next.js did.
