@@ -61,7 +61,7 @@ export function TableOfContents({
     <div
       className={clsx(
         "nextra-scrollbar sticky top-16 overflow-y-auto px-4 pt-6 text-sm [hyphens:auto]",
-        "max-h-[calc(100vh-var(--nextra-navbar-height)-env(safe-area-inset-bottom))] ltr:-mr-4 rtl:-ml-4",
+        "max-h-[calc(100vh-var(--nextra-navbar-height)-env(safe-area-inset-bottom))] 2xl:ltr:-mr-4 2xl:rtl:-ml-4",
       )}
     >
       {hasHeadings && (
