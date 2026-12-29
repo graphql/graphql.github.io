@@ -43,7 +43,7 @@
     "@codemirror/lint": "6.9.8",
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.44.3",
-    "@graphql-tools/schema": "10.0.31",
+    "@graphql-tools/schema": "10.1.5",
     "@hasparus/lezer-json-shikified": "1.1.3",
     "@headlessui/react": "^2.2.4",
     "@igorkowalczyk/is-browser": "^5.1.0",
